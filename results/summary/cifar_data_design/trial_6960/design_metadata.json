@@ -1,0 +1,12 @@
+{
+  "trial": 6960,
+  "parquet_sha256": {
+    "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+    "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+  },
+  "shift_levels": [
+    0.0,
+    0.6,
+    1.0
+  ]
+}

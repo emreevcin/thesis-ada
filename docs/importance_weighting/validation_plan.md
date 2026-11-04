@@ -1,0 +1,150 @@
+# Step 4 weight validation
+
+Proposed checks for owner review. The calculations below define expected
+outputs. Evidence from the implementation is pending.
+
+Here $p_T$ denotes the full unlabelled pool and $p_A$ the acquired subset,
+as in the [scope's MIS reference](../scope.md#mis-reference).
+
+## Weighting estimand and assumptions
+
+Record two objectives for each comparison. The **training estimand**
+describes the risk the weighted loss approximates under stated assumptions.
+The **evaluation estimand** describes performance on the held-out target
+population for that drift condition. Use the same evaluation IDs and metric
+for every arm within a condition. Record whether the metric uses target
+class proportions or gives each class equal weight.
+
+Let $R_D$ be expected loss under distribution $D$ for a fixed model.
+The expressions below describe population objectives with exact densities
+and no additional weight transformation.
+
+| Arm | Training objective and conditions for interpretation |
+|---|---|
+| Equal | $(1-\beta)R_S+\beta R_A$. This is the risk of the source and acquired mixture. The actual count share $\beta$ determines the contribution of each group. |
+| Source IW | $(1-\beta)R_T+\beta R_A$ if source covers the target in the weighting feature space and the expected loss conditional on those features agrees between source and target. Only the source term is corrected. The acquired term retains the selection distribution. |
+| Platform MIS | $R_A$ if the mixture covers the acquired distribution and its conditional expected loss agrees with the acquired conditional expected loss wherever $p_A>0$. Use $p_A$ in the numerator and the actual source–acquired mixture in the denominator. |
+| MIS split | $(1-\alpha)\bar L_S+\alpha\bar L_A$ on the observed data, with $\alpha$ taken from the final MIS weights. This is the group-uniform control for the MIS share. Its population interpretation is a mixture of the two group risks for a given share. |
+
+The CNN sees images while the densities use fixed features. A shared label
+rule on images alone does not establish equality of expected loss conditional
+on the features. Inspect held-out overlap, pool versus acquisition coverage
+and fitted-ratio stability on development data. Record support gaps and
+label-rule changes by drift. A GMM can give positive scores in regions with
+few or no observed source examples. A label-blind score or high ESS cannot
+establish a risk identity. Scope conclusions to the empirical comparison
+when the assumptions are doubtful. Record any clipping or other transform
+that changes the weighting objective. See the [literature review](literature_review.md#four-reference-arms).
+
+For deterministic top-k, the selected subset has an empirical distribution
+and can supply the acquired GMM. Items outside that subset have zero
+inclusion probability under the fixed design. An acquired GMM therefore
+does not establish that the selected labels represent the full pool or
+enable inverse-probability correction on its own.
+
+Add a two-bin test with source, target-pool and acquired probabilities
+$(0.5,0.5)$, $(0.2,0.8)$ and $(0.9,0.1)$. Set $\beta=0.5$ and use a
+fixed loss of zero in the first bin and one in the second. Exact weighting
+gives expected losses 0.30 for Equal, 0.45 for Source IW and 0.10 for MIS.
+The common target risk is 0.80. The test checks which risk each formula
+produces even when densities and arithmetic are exact.
+
+## Checks and evidence
+
+| Check | How to run it | Evidence the owner can verify |
+|---|---|---|
+| 1. Data access | Give the weighting stage only ID-keyed features from the frozen source CNN. Use one common extraction procedure with the model in evaluation mode. Fit the source density on source training features. Fit the acquired density on selected IDs and, for the pool estimate, use unlabelled pool features. Test that the loader rejects official-test and development-evaluation IDs. Run it with target label fields absent and with changed dummy label fields at the input boundary. Freeze acquisition IDs before labels are available. | For each fit, show the role, image count, manifest and checkpoint hashes. Show that the weighting inputs and outputs stay identical when dummy labels change. The selection and weighting path cannot read target labels. |
+| 2. Known answers and numeric edge cases | Run the three-row example below against the actual weighting functions. Add equal densities, zero acquired density, large negative log densities and a constant shift to all log densities. Check invariance to row reordering and joint scaling of densities. An empty group, a row with an undefined ratio, or a zero-total-weight optimiser batch must have an explicit, tested policy. | Expected and actual values side by side. Use float64 for the independent calculation. Fix the test tolerance before running, including a separate tolerance for FP32 integration. |
+| 3. GMM fit and ratio quality | On frozen development features, compare a small set of feature dimensions, component counts and covariance structures. If using PCA or scaling, fit one shared transform on permitted features and record its fit IDs. Refit across seeds and data subsets at the intended smallest label counts. Where sample sizes support it, score held-out rows from the distribution the model claims to fit. Use the same feature dimension for likelihood comparisons. Use stability of the final weights and held-out coverage to compare dimensions. | For each fit show sample size, dimension, components, covariance type and regularisation, convergence, component occupancy and fit failures. Compare held-out log likelihood where available, ratio tails, rank stability, acquired share and ESS across refits. If a split leaves too few acquired images, show the limitation and use repeated development draws to assess stability. A fallback needs its own explicit method label. |
+| 4. IW and MIS distribution mapping | Label the three densities separately. Use $p_T/p_S$ on source rows and raw unit weights on acquired rows for IW. Use $p_A/[(1-\beta)p_S+\beta p_A]$ on both groups for MIS, with $\beta=n_A/(n_S+n_A)$ from unique update IDs. Compute the mixture in log space. Deliberately make $p_A$ and $p_T$ different in the fixture and check that swapping them changes the expected outputs. Check the raw MIS bound $1/\beta$. | Show which fit supplied each density, the two group counts, both formula outputs and a contrast with the intentional density swap. For IW, show low source support and extreme ratios separately. |
+| 5. MIS split and ESS | Calculate $\alpha$ from the final MIS weights and reproduce it with constant weights within each group. Calculate $ESS=(\sum w)^2/\sum w^2$ directly from final weights, independently of the density code. Check equal weights, one nonzero weight and invariance to positive rescaling. At the same group totals, split ESS must be at least MIS ESS up to numerical tolerance. | Show count share $\beta$, final weight share $\alpha$, ESS and ESS divided by sample count. A high ESS measures low weight concentration. Check target coverage separately. |
+| 6. Weight ledger | Export one row per update image per arm, joined by image ID. Record source or acquired membership, relevant log densities, raw and final weights, and any clipping or normalisation. Record split, selected IDs, checkpoint, fit and code versions once per run. Independently recompute the aggregate values from the exported rows. | Trace one source and one acquired image from ID to final weight. Counts, totals, $\alpha$ and ESS must reproduce the summary. Mark an unused density as such. |
+| 7. Loss and optimiser-step trace | Use a small CPU integration check through the same loss path intended for the CNN. Recompute the loss, gradient and one parameter change independently. Include batches with no acquired image, with a dominant acquired image and with a short final batch. Verify the weights align with the actual batch IDs after shuffling. Count repeated exposures if the sampler emits them. If a step accumulates several mini-batches, reconstruct the coefficients from their actual loss reductions. | Show the example IDs and effective coefficients, loss denominator, gradient and parameter change. For each optimiser step, save the number of examples, source and acquired counts, sum of coefficients, $\alpha_{\rm step}$, $ESS_{\rm step}$ and $ESS_{\rm step}/n_{\rm step}$. Keep the full-update and step summaries separate. |
+| 8. Coverage and review by condition | On development data, compare Random and one active selection at the same absolute budget. Hold checkpoint and acquired IDs fixed across weighting arms within each comparison. Use the supported development sizes and start with the smallest intended budget and a larger reference. Use split metadata only in the audit to examine fine-type coverage, and show full and step concentration by condition. | Show target-pool and acquired coverage, raw and final weight distributions, missing acquired groups, step concentration and failed fits. Use a histogram or quantiles to show low-ESS steps and steps with no acquired row. Keep selection, fit stability and CNN performance as separate questions. |
+
+## A calculation the owner can reproduce
+
+Use three synthetic rows. These densities are given values, independent
+of the GMM fitting code. Both source rows and the acquired row use
+the same feature space. Set $\beta=1/3$.
+
+| Row | $p_S$ | $p_T$ | $p_A$ | Per-image loss | IW raw | MIS raw | MIS final | MIS split final |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source 1 | 0.4 | 0.2 | 0.1 | 1 | 0.5 | $1/3$ | 0.3 | 0.6 |
+| Source 2 | 0.2 | 0.4 | 0.2 | 2 | 2 | 1 | 0.9 | 0.6 |
+| Acquired 1 | 0.1 | 0.3 | 0.4 | 3 | 1 | 2 | 1.8 | 1.8 |
+
+Normalise final weights to mean one across the full update. For MIS,
+the final weights sum to 3. The acquired share is $1.8/3=0.6$.
+MIS ESS is $50/23$ and split ESS is $25/11$. The full-data losses are
+2 for equal, $15/7$ for IW, 2.5 for MIS and 2.4 for MIS split.
+
+For one step with Source 1 and Acquired 1, the proposed loss rule for
+uniform mini-batch sampling is $\sum_i w_i\ell_i/n_{\rm step}$,
+using the globally normalised weights. The step loss is 2.85. Dividing
+by the sum of the step weights instead gives $19/7$ and changes the
+gradient scale. Use this as a negative control. The step ESS is $49/37$
+out of 2 and the acquired step share is $6/7$. In a scalar toy model
+with the two losses defined as $\theta^2$ and $3\theta^2$, the gradient
+at $\theta=1$ is 5.7. Plain SGD with a fixture learning rate of 0.1
+updates the parameter to 0.43. These are test values only. Step 5 chooses
+the CNN update recipe.
+
+Add a second formula fixture with fixed normal densities $p_S=N(0,1)$
+and $p_T=N(0.5,1)$. The exact log ratio is $0.5x-0.125$. Compare
+pointwise at several $x$ values. Use separately fitted densities to
+measure estimation error. Their agreement depends on the sample size
+and fit, so report it as a diagnostic. Report the empirical mean of
+raw source IW as a diagnostic as well.
+
+## Independent review
+
+[Claude Cloud's review](https://claude.ai/code/session_018MM6k1JjhbhhpYBN6xmx1y?from=cli&m=0)
+used a short protocol description. It supplied the analytic normal-ratio
+fixture, feature-cache hash check and extra loss-path counterexamples.
+Include these checks in the implementation review.
+
+- Hash the features used by each fit and record the shared feature
+  transform. Check a shuffled batch so row position alone cannot match
+  losses to weights. Use a fixture with different weights for two
+  examples of the same class to detect accidental class weighting.
+  Verify that the default uniform sampler does not also use the loss weights.
+- Add low quantiles of step ESS, the share held by the top 1% of weights
+  and the full raw-versus-final ESS comparison. For an overlap diagnostic,
+  compare target scores with the distribution of held-out source scores.
+  Call the result a low-source-density fraction. An estimated density
+  score alone cannot establish mathematical absence of support.
+- A global normalisation preserves equal acquired weights in the IW arm.
+  The raw acquired value must be one. The final acquired value may be a
+  different constant. Do not adopt the review's fixed numerical rules
+  for density fits, overlap or ESS without development evidence.
+- The [follow-up Claude Cloud review](https://claude.ai/code/session_018MM6k2G31fd82shpdG1xbh?from=cli&m=0)
+  recommended separating the training risk from common held-out scoring
+  and confirming the baselines even when no candidate is added.
+  The platform formula intentionally uses the acquired density. Use
+  support of the distribution named in the numerator when stating the
+  balance identity. The project's paired-repeat interval remains the
+  primary uncertainty summary.
+
+## What blocks approval
+
+- A mismatch between the documented training estimand and the implemented
+  formula blocks approval. If a risk-identity assumption is doubtful,
+  record the limitation and restrict what the results can establish.
+- A failure of access isolation, formula, sample mapping, normalisation,
+  group-share or optimiser-trace checks blocks Step 4 approval.
+- An undefined or non-finite fit or loss blocks use of that run as a
+  reference result. Preserve the failure, affected budget and attempted
+  configuration. Require an explicit decision before using a fallback
+  or removing a condition.
+- Low overlap, heavy weight tails, low ESS and sensitive refits are
+  scientific diagnostics. Define practical thresholds on development
+  data before confirmation. If the smallest budget cannot support the
+  planned estimator, record the budget as unresolved and bring the
+  alternatives to the owner. ESS alone cannot approve a fit.
+- The owner reviews a short evidence summary, the worked batch, the
+  density diagnostics and the optimiser trace before Step 4 closes.
+
+Keep artefacts under the common topic name `importance_weighting` in
+`results/summary/` and `figures/`. Use descriptive subfolders such as
+`formula_checks`, `density_stability` and `optimizer_steps`.
