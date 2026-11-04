@@ -78,6 +78,72 @@ class WeightFormulaTests(unittest.TestCase):
         self.assertAlmostEqual(pool[1], 0.8)
         self.assertFalse(np.allclose(raw, swapped))
 
+    def test_two_bin_population_risks(self):
+        """Validation plan: Equal 0.30, source IW 0.45, MIS 0.10, target risk 0.80."""
+        p_s, p_t, p_a = np.array([0.5, 0.5]), np.array([0.2, 0.8]), np.array([0.9, 0.1])
+        loss, beta = np.array([0.0, 1.0]), 0.5
+        iw = np.exp(source_iw_weights(np.log(p_s), np.log(p_t), 1).raw_log_weights)
+        iw_swapped = np.exp(source_iw_weights(np.log(p_s), np.log(p_a), 1).raw_log_weights)
+        mis = np.exp(acquired_mis_weights(np.log(p_s), np.log(p_a), 1).raw_log_weights)
+        mixture = (1 - beta) * p_s + beta * p_a
+
+        def source_plus_acquired(source_weights, acquired_weight):
+            return (1 - beta) * p_s @ (source_weights * loss) + beta * acquired_weight * p_a @ loss
+
+        self.assertAlmostEqual(source_plus_acquired(np.ones(2), 1), 0.30)
+        self.assertAlmostEqual(source_plus_acquired(iw[:2], iw[2]), 0.45)
+        self.assertAlmostEqual(mixture @ (mis * loss), 0.10)
+        self.assertAlmostEqual(p_t @ loss, 0.80)
+        self.assertAlmostEqual(source_plus_acquired(iw_swapped[:2], iw_swapped[2]), 0.10)
+
+    def test_three_row_full_update_losses(self):
+        """Validation plan: Equal 2, IW 15/7, MIS 2.5 and MIS split 2.4 with sum(w * loss) / N."""
+        loss = np.array([1.0, 2.0, 3.0])
+        iw = source_iw_weights(np.log([0.4, 0.2]), np.log([0.2, 0.4]), 1).final_weights
+        mis = acquired_mis_weights(np.log([0.4, 0.2, 0.1]), np.log([0.1, 0.2, 0.4]), 1).final_weights
+        split = mis_split_weights(mis, np.array([False, False, True]))
+        for weights, expected in ((np.ones(3), 2), (iw, 15 / 7), (mis, 2.5), (split, 2.4)):
+            self.assertAlmostEqual(weights @ loss / 3, expected, places=12)
+
+    def test_random_mis_bound_split_formula_and_ess(self):
+        """Raw MIS <= 1/beta, split = ((1-a)/(1-b), a/b) and split ESS >= MIS ESS."""
+        rng = np.random.default_rng(0)
+        for _ in range(200):
+            n_source, n_acquired = rng.integers(2, 60), rng.integers(1, 20)
+            acquired = np.arange(n_source + n_acquired) >= n_source
+            raw, mis = acquired_mis_weights(*rng.normal(scale=4, size=(2, acquired.size)), n_acquired)
+            split = mis_split_weights(mis, acquired)
+            beta, alpha = acquired.mean(), mis[acquired].sum() / mis.sum()
+            self.assertLessEqual(raw.max(), -np.log(beta) + 1e-12)
+            np.testing.assert_allclose(split[~acquired], (1 - alpha) / (1 - beta), rtol=0, atol=1e-12)
+            np.testing.assert_allclose(split[acquired], alpha / beta, rtol=0, atol=1e-12)
+            mis_stats, split_stats = weight_diagnostics(mis, acquired), weight_diagnostics(split, acquired)
+            self.assertAlmostEqual(split_stats["acquired_share"], mis_stats["acquired_share"], places=12)
+            self.assertGreaterEqual(split_stats["ess"], mis_stats["ess"] - 1e-9)
+            closed_form = 1 / ((1 - alpha) ** 2 / (1 - beta) + alpha**2 / beta)
+            self.assertAlmostEqual(split_stats["ess_share"], closed_form, places=12)
+
+    def test_row_order_scaling_and_empty_groups(self):
+        """Weights follow their rows; ESS ignores positive scale; empty groups are rejected."""
+        permutation = [2, 0, 1]
+        log_source, log_pool = np.log([0.4, 0.2, 0.1]), np.log([0.2, 0.4, 0.3])
+        iw = source_iw_weights(log_source, log_pool, 2).final_weights
+        moved = source_iw_weights(log_source[permutation] + 7, log_pool[permutation] + 7, 2)
+        np.testing.assert_allclose(moved.final_weights, iw[permutation + [3, 4]], rtol=0, atol=1e-12)
+        weights, acquired = np.array([0.2, 3.0, 0.5, 1.3]), np.array([False, True, False, True])
+        order = [3, 1, 0, 2]
+        np.testing.assert_allclose(mis_split_weights(weights[order], acquired[order]),
+                                   mis_split_weights(weights, acquired)[order], rtol=0, atol=1e-12)
+        for key, value in weight_diagnostics(weights, acquired).items():
+            self.assertAlmostEqual(weight_diagnostics(1e-7 * weights, acquired)[key], value, places=12)
+        with self.assertRaises(ValueError):
+            source_iw_weights([0], [0], 0)
+        for count in (0, 2):
+            with self.assertRaises(ValueError):
+                acquired_mis_weights([0, 0], [0, 0], count)
+        with self.assertRaises(ValueError):
+            mis_split_weights([1, 1], np.array([True, True]))
+
     def test_step_diagnostics(self):
         step = weight_diagnostics([0.3, 1.8], [False, True])
         self.assertAlmostEqual(step["ess"], 49 / 37)

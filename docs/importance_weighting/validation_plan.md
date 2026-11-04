@@ -1,7 +1,8 @@
 # Step 4 weight validation
 
 Proposed checks for owner review. The calculations below define expected
-outputs. Evidence from the implementation is pending.
+outputs. Implementation evidence so far, including the blocked and missing
+checks, is in the [Step 4 evidence table](step4_evidence.md).
 
 Here $p_T$ denotes the full unlabelled pool and $p_A$ the acquired subset,
 as in the [scope's MIS reference](../scope.md#mis-reference).
