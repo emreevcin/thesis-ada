@@ -1,5 +1,11 @@
 # Importance weighting for one-shot CNN adaptation
 
+> [!NOTE]
+> **Theoretical Foundations & Literature Reference (Governing Decisions [D-01](../decisions.md#d-01-thesis-scope) and [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool))**
+> - **Four Reference Arms:** Equal ($w=1$), IW ($w_S = p_T/p_S, w_A = 1$), GMM MIS reference ($w = p_T / [(1-\beta)p_S + \beta p_T]$), and MIS split (preserving group totals with uniform within-group weights).
+> - **Kish (1965) Effective Sample Size (ESS):** $\text{ESS} = (\sum w)^2 / \sum w^2$, evaluated at full-update, group, and optimizer-step levels.
+> - **Risk Bounds & Balance Heuristic:** Establishes the mathematical conditions under which the balance heuristic targets target risk $R_T$ under Random acquisition, and explains why writing $p_T$ for $p_A$ under selective active learning is an operational pool-informed approximation.
+
 4 November 2026. Step 4 research note. Literature and candidate decisions only.
 
 The [independent Claude Cloud search](https://claude.ai/code/session_018MM6jztqXTFkwysD3QNNFb?from=cli&m=0)

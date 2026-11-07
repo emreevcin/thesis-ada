@@ -17,7 +17,6 @@ Calculates:
 
 import argparse
 import json
-import math
 from pathlib import Path
 
 import numpy as np

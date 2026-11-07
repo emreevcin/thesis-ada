@@ -1,5 +1,11 @@
 # Step 4B — Reliability of the density estimates
 
+> [!NOTE]
+> **Governing Evidence for Decision [D-11](../decisions.md#d-11-reference-density-setting-conditional) (Operational Reference Density)**
+> - **Evaluation Scope:** 115,551 weight records evaluated across 17 GMM configurations, 2 exact nulls, $\rho \in \{0.6, 1.0\}$, in-sample vs 5-fold cross-fitting, across budgets 25–2,000.
+> - **Operational Choice ([D-11](../decisions.md#d-11-reference-density-setting-conditional)):** PCA-8 with 1 diagonal Gaussian was the ONLY setting reliably calibrated under the null ($\alpha/\beta \approx 1.00$, $\text{ESS} \ge 88.8\%$, domain AUC 0.503). All higher-dimensional, full-covariance, or multi-component models collapsed into false-alarm concentration under the null (ESS dropping to 15–58%).
+> - **Drift Sensitivity Trade-Off:** While PCA-8 is well-calibrated, it discards higher-order shift signals (domain AUC at $\rho=1$ is 0.65 on PCA-8 vs 0.80 on raw 512). This tension motivated retaining Raw-512 Ledoit-Wolf and Direct Logistic Ratio as candidate remedies evaluated in [density_audit.md](density_audit.md) and Stage 5 ([Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture)).
+
 > **Terms.** A *budget* of 25 (or 250, 1,000, 2,000) means the number of pool images whose labels are bought
 > and added to the update. It sets β = n_A / (n_S + n_A). No density is fitted on these images. p_S is fitted on
 > the 2,000 source training rows and p_T on the whole unlabelled pool (2,000 development images), as on the

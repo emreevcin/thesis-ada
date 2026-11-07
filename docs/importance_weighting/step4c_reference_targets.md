@@ -1,5 +1,11 @@
 # Step 4C — Which distribution does each weighting target?
 
+> [!NOTE]
+> **Key Findings & Invariance Checks (Governing Reference for Decision [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool))**
+> - **Invariance Law Verified:** Confirmed in code that pool densities $p_S$ and $p_T$ are strictly invariant to the acquisition function and budget (identities verified across all 9 cells).
+> - **Distribution Alignment (MMD):** In raw 512 space at $\rho=1$, MIS ($w_i \propto p_T/m$) consistently achieves lower weighted $\text{MMD}^2$ to the pool than Equal weighting across both small and large budgets.
+> - **Boundary Behavior:** At 100% pool acquisition ($B = N_P = 2,500$), all acquisition functions converge to the identical pool set, and weights mathematically collapse to identical values across selectors.
+
 > **Terms.** A *budget* of 25 (or 250, 1,000, 2,000) means the number of pool images whose labels are bought
 > and added to the update. It sets β = n_A / (n_S + n_A). No density is fitted on these images. p_S is fitted on
 > the 2,000 source training rows and p_T on the whole unlabelled pool (2,000 development images), as on the

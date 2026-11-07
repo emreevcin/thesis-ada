@@ -6,12 +6,12 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
-from src import figures as style
 import numpy as np
 import pyarrow.parquet as pq
 from scipy.special import logsumexp
 
 from scripts.importance_weighting.check_gmm_stability import write_csv
+from src import figures as style
 
 
 def prediction(path):

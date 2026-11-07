@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from generate import THESIS_CLASSES
+from scripts.cifar_data_design.generate import THESIS_CLASSES
 
 HISTORICAL_CLASSES = (1, 2, 6, 7, 14, 15, 17)
 

@@ -11,7 +11,6 @@ import io
 import json
 import os
 import shutil
-import time
 from pathlib import Path
 
 import numpy as np
@@ -19,10 +18,8 @@ import pyarrow.parquet as pq
 import torch
 from PIL import Image
 
-from scripts.cifar_source_validation.validate_source import BATCH
 from scripts.cifar_source_validation.validate_weighted_update import (
     _load_pool_ids,
-    _target_score_description,
     extract_features,
     load_checkpoint,
     sha256,
@@ -147,23 +144,9 @@ def run_package(
 
     eval_x = {g: image_tensors[np.searchsorted(all_needed_ids, ids)] for g, ids in evaluation.items()}
 
-    # 6. Method-to-family mapping
-    family_of = {
-        "random": "baseline",
-        "least_confidence": "uncertainty",
-        "margin": "uncertainty",
-        "entropy": "uncertainty",
-        "k_center_source": "coverage",
-        "k_center_pool": "coverage",
-        "kmeans": "coverage",
-        "typiclust": "coverage",
-        "badge": "hybrid",
-        "clue": "hybrid",
-    }
-
     initial_model = load_checkpoint(checkpoint, device)
 
-    # 7. Main execution loop across methods and budgets
+    # 6. Main execution loop across methods and budgets
     package_summary = []
     total_trajs = len(methods) * len(budgets)
     traj_idx = 0
@@ -187,7 +170,7 @@ def run_package(
                                 if line.strip():
                                     last_eval = json.loads(line)
                     package_summary.append(dict(
-                        method=method, family=family_of[method], budget=budget,
+                        method=method, family=select.FAMILY_OF.get(method, "unknown"), budget=budget,
                         status="complete",
                         target_accuracy=last_eval.get("target_accuracy"),
                         target_loss=last_eval.get("target_loss"),
@@ -195,7 +178,7 @@ def run_package(
                 else:
                     f_data = json.loads(failure_file.read_text())
                     package_summary.append(dict(
-                        method=method, family=family_of[method], budget=budget,
+                        method=method, family=select.FAMILY_OF.get(method, "unknown"), budget=budget,
                         status="failed", error=f_data.get("error"),
                     ))
                 continue
@@ -215,7 +198,7 @@ def run_package(
                 err_dict = dict(error=f"Selection failed: {str(e)}", method=method, budget=budget)
                 failure_file.write_text(json.dumps(err_dict, indent=2))
                 package_summary.append(dict(
-                    method=method, family=family_of[method], budget=budget,
+                    method=method, family=select.FAMILY_OF.get(method, "unknown"), budget=budget,
                     status="failed", error=f"Selection failed: {str(e)}",
                 ))
                 print(f"FAILED {traj_dir}: {e}", flush=True)
@@ -235,7 +218,7 @@ def run_package(
                 err_dict = dict(error=f"Oracle access failed: {str(e)}", method=method, budget=budget)
                 failure_file.write_text(json.dumps(err_dict, indent=2))
                 package_summary.append(dict(
-                    method=method, family=family_of[method], budget=budget,
+                    method=method, family=select.FAMILY_OF.get(method, "unknown"), budget=budget,
                     status="failed", error=f"Oracle access failed: {str(e)}",
                 ))
                 print(f"FAILED {traj_dir}: {e}", flush=True)
@@ -254,7 +237,7 @@ def run_package(
 
             extra_complete = dict(
                 method=method,
-                family=family_of[method],
+                family=select.FAMILY_OF.get(method, "unknown"),
                 budget=budget,
                 trial=trial,
                 rho=rho,
@@ -290,7 +273,7 @@ def run_package(
                         if line.strip():
                             last_eval = json.loads(line)
                 package_summary.append(dict(
-                    method=method, family=family_of[method], budget=budget,
+                    method=method, family=select.FAMILY_OF.get(method, "unknown"), budget=budget,
                     status="complete", target_accuracy=last_eval.get("target_accuracy"),
                     target_loss=last_eval.get("target_loss"),
                 ))
@@ -298,7 +281,7 @@ def run_package(
                 err_dict = dict(error=f"Training trajectory failed: {str(e)}", method=method, budget=budget)
                 failure_file.write_text(json.dumps(err_dict, indent=2))
                 package_summary.append(dict(
-                    method=method, family=family_of[method], budget=budget,
+                    method=method, family=select.FAMILY_OF.get(method, "unknown"), budget=budget,
                     status="failed", error=f"Training failed: {str(e)}",
                 ))
                 print(f"FAILED {traj_dir}: {e}", flush=True)

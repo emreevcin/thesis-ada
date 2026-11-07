@@ -1,5 +1,11 @@
 # How the platform's MIS maps onto the thesis setting
 
+> [!NOTE]
+> **Conceptual Mapping & Material Deviations from Fedeli (2021)**
+> - **Reference Density ($p_T$):** The platform fits its reference density on all post-drift data (Algorithm 1, §3.1.3); in the thesis active learning setting, the analogue is the whole unlabelled target pool ($N_P=2,500$), not the acquired batch ([Decision D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)).
+> - **Input Space vs Joint Space:** The platform modelled joint density $p(x, y)$ on low-dimensional tabular inputs (8–15D). In our one-shot active setting, pool labels are unlabelled, so the thesis models **feature density $p(z)$ only** on frozen ResNet-18 features.
+> - **Formal Claim Boundary:** MIS on feature density $p(z)$ targets the covariate-shift risk correction given support and matching $p(y|z)$, but gives no general unbiasedness guarantee under selective acquisition, label shift, or posterior drift.
+
 5 November 2026. Read from the platform source files shared by the owner: `multiple_importance_sampling.py`, the density-estimation strategies (`all_continuous_strategy.py`, `all_continuous_with_model_strategy.py`, `single_discrete_target_prior_strategy.py`, `multiple_discrete_target_conditional_strategy.py`, `base.py`, `factory.py`) and `utils.py`. The files are not stored in this repository.
 
 ## What the platform does

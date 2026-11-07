@@ -1,5 +1,11 @@
 # Archive mode-interaction review before Step 5
 
+> [!NOTE]
+> **Archival Provenance & Methodological Audit (Governing Reference for Decision [D-14](../decisions.md#d-14-step-5-scope-and-regime-specific-recipe-selection))**
+> - **Reconstruction Accuracy:** Reconstructed all 13,200 rows and 66 table cells from the legacy archive (`active_learning_pipeline`) with numerical difference $\le 7.11 \times 10^{-15}\text{ pp}$.
+> - **Exposed Confounders:** The audit uncovered that the archive's reported interaction confounded regime comparison with floating-point precision (BF16 in regime B vs FP32 in regime A) and unequal exposure (different step floors).
+> - **Methodological Resolution:** In accordance with [Decision D-14](../decisions.md#d-14-step-5-scope-and-regime-specific-recipe-selection) and [Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b), the thesis pipeline enforces identical deterministic FP32 execution across both regimes, tracks exposure per row, and brackets learning rates empirically on development splits.
+
 5 November 2026. Reconstructed from saved scalar rows without loading test
 images, predictions or labels. Historical seven-class evidence, not the current
 five-class experiment and not a pure source-replay contrast.

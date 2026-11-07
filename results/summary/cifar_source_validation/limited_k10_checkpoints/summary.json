@@ -1,0 +1,65 @@
+{
+  "total_seconds": 598.5799822089975,
+  "checkpoints": [
+    {
+      "variant": "limited_k10",
+      "trial": 76961,
+      "split_dir": "confirmation_split_02_76961",
+      "device": "mps",
+      "precision": "FP32",
+      "lr": 0.003,
+      "best_epoch": 8,
+      "stop_epoch": 18,
+      "val_loss": 0.22471601804097494,
+      "val_accuracy": 0.9233333333333333,
+      "checkpoint_sha256": "df98876911b28ffa7f274e227f79cd72a84f7138c66a9dd122a303be9dc4264f",
+      "manifest_sha256": "ef7f759e67da7b2797037467b2a66aca3f65cdf0ecd535c36bb2505894829d9a",
+      "elapsed_seconds": 108.56696791700233
+    },
+    {
+      "variant": "limited_k10",
+      "trial": 76962,
+      "split_dir": "confirmation_split_03_76962",
+      "device": "mps",
+      "precision": "FP32",
+      "lr": 0.003,
+      "best_epoch": 10,
+      "stop_epoch": 20,
+      "val_loss": 0.2969896634419759,
+      "val_accuracy": 0.89,
+      "checkpoint_sha256": "1ba6fcdce0008b3686c34399dfa39460d98e97dc1740f4c6105842caa11b9d79",
+      "manifest_sha256": "938926ef03b11eb04075fcdda81e1283b1d13fa1029280a2e82bd670a48e8f24",
+      "elapsed_seconds": 116.57681333399523
+    },
+    {
+      "variant": "limited_k10",
+      "trial": 76963,
+      "split_dir": "confirmation_split_04_76963",
+      "device": "mps",
+      "precision": "FP32",
+      "lr": 0.003,
+      "best_epoch": 14,
+      "stop_epoch": 24,
+      "val_loss": 0.19837657928466798,
+      "val_accuracy": 0.93,
+      "checkpoint_sha256": "ab16fecbc03c2c879ebceb5379bf7961b671469748fa6e2c24e56ddad664b2f4",
+      "manifest_sha256": "0610083f5b6f1621f9ccae97ca6d0e5a49f846f6f60b0024b39a054abef31ec8",
+      "elapsed_seconds": 137.39462733400433
+    },
+    {
+      "variant": "limited_k10",
+      "trial": 76964,
+      "split_dir": "confirmation_split_05_76964",
+      "device": "mps",
+      "precision": "FP32",
+      "lr": 0.003,
+      "best_epoch": 31,
+      "stop_epoch": 41,
+      "val_loss": 0.2881519317626953,
+      "val_accuracy": 0.9033333333333333,
+      "checkpoint_sha256": "a0bb488a99c28a9cca64b7f61320f7ec17033685e8391daf6ecac284145f7d4d",
+      "manifest_sha256": "c424fd187eadd75966ae52e64c1931c17b913375f88920b46edd3a83602c4936",
+      "elapsed_seconds": 235.94631504100107
+    }
+  ]
+}

@@ -20,8 +20,19 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def _find_train_parquet() -> Path:
+    candidates = [
+        *ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
+
+
 def main():
-    parquet = next(ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"))
+    parquet = _find_train_parquet()
     source_manifest = ROOT / "results/cifar_data_design/thesis/trial_6960/split_ids.npz"
     update_manifest = ROOT / "results/cifar_data_design/thesis/trial_6960/update_development_main_pool_ids.npz"
     checkpoint = ROOT / "results/cifar_source_validation/learning_rate/source_split_01_6960/lr_0.003/source_2000/best.pt"

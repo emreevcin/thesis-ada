@@ -13,6 +13,7 @@ python -m scripts.acquisition.screen_families
 """
 
 from itertools import combinations
+import os
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +27,6 @@ from scripts.importance_weighting.check_reference_targets import Kernel
 from src import select
 
 ROOT = Path(__file__).resolve().parents[2]
-import os
 BUDGETS = (MAIN_BUDGETS[:-1] if os.environ.get("POOLS") == "main"
            else tuple(int(b) for b in os.environ.get("SCREEN_BUDGETS", "25,250,1000").split(",")))
 
@@ -35,17 +35,27 @@ def probabilities(features, checkpoint):
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     logits = features @ state["fc.weight"].numpy().astype(float).T + state["fc.bias"].numpy()
     logits -= logits.max(1, keepdims=True)
-    return np.exp(logits) / np.exp(logits).sum(1, keepdims=True)
+    exp = np.exp(logits)
+    return exp / exp.sum(1, keepdims=True)
+
+
+def _find_train_parquet() -> Path:
+    candidates = [
+        *Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
 
 
 def main():
-    parquet = next(Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/"
-                                    "snapshots/*/cifar100/train-00000-of-00001.parquet"))
+    parquet = _find_train_parquet()
     table = pq.read_table(parquet, columns=["coarse_label", "fine_label"])
     coarse, fine = (table[c].to_numpy() for c in ("coarse_label", "fine_label"))
     methods = [(m, s) for family in select.FAMILIES.values() for m in family
                for s in ((0, 1, 2) if m == "random" else (0,))]
-    family_of = {m: f for f, members in select.FAMILIES.items() for m in members}
     records, overlaps = [], []
     for trial in (6960, 6961, 6962):
         ids, features, source, pools = load(trial)
@@ -67,7 +77,7 @@ def main():
                     np.fill_diagonal(distance, np.inf)
                     counts = np.bincount(coarse[ids[rows]], minlength=20)[classes]
                     records.append(dict(trial=trial, condition=f"rho_{rho}", budget=budget, method=method,
-                                        family=family_of[method], seed=seed,
+                                        family=select.FAMILY_OF[method], seed=seed,
                                         mmd2_to_pool=kernel.mmd2(rows, np.ones(budget)),
                                         mean_entropy=float(entropy[picked].mean()),
                                         pool_mean_entropy=float(entropy.mean()),

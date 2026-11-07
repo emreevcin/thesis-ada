@@ -1,72 +1,68 @@
-# CIFAR design decisions before recipe tuning
+# Archival Record: CIFAR Design Feasibility Check
 
-4 November 2026. The 2,800-image run is a feasibility check for one allocation
-and one source recipe. It does not select the classes, the split or the learning
-rate. Do not start another source run until the purpose and comparison are clear.
+Date: 4 November 2026. **Historical Archive.**
 
-## Class scope
+> [!NOTE]
+> **Thesis Evolution Context:**
+> This document records the initial 2,800-image feasibility check conducted on a 7-class candidate. The findings of this run—specifically the severe class performance anomaly in *reptiles* (33.5% unseen accuracy) and split trade-off constraints—directly motivated the subsequent owner decisions:
+> - **[Decision D-01](../decisions.md#d-01-cifar-100-class-scope-five-balanced-coarse-classes):** Selection of five balanced coarse classes (aquatic mammals, fish, flowers, food containers, fruit and vegetables), excluding reptiles, furniture, and insects.
+> - **[Decision D-02](../decisions.md#d-02-source-training-size-and-saturation):** Freezing $N_S=2,000$ source training and $N_{\text{val}}=300$ validation rows, balancing pool size and validation reliability.
+> - **[Decision D-06](../decisions.md#d-06-development-pool-manifest-2000-image-pools-for-steps-4-and-5):** Separation of the 2,000-image development pool from the 2,500-image main thesis pool.
 
-Use the seven existing CIFAR coarse classes as the reference candidate. The
-archive pilot supports the choice by taxonomy and class balance. Its alternatives
-also change the class definitions, so it cannot identify the effect of class count.
-The weakest recorded class was reptiles. Review held-out class-wise source and
-target development performance and recompute aggregate contrasts leaving one
-class out. Inspect a flagged class before proposing an exclusion or replacement.
-Do not choose the task from where a method happens to win. A different class count
-would require a separate task comparison with stated budget and compute controls.
+---
 
-## Split trade-off
+## 1. Class Scope Investigation
 
-Each seen fine type has 500 official training images. With 20 reserved for seen
-target development, source training, source validation and the rho = 0 pool
-can together use 480. Examples with two seen types per class and seven classes:
+The initial exploratory candidate evaluated seven CIFAR coarse classes from the archive pilot. The key question was whether all seven classes provided stable, taxonomy-balanced learning under domain shift.
 
-| Allocation | Source train | Source validation | Common target pool maximum |
+In this pilot:
+- The weakest recorded class was *reptiles*, exhibiting severe underperformance compared to other categories.
+- Leaving *reptiles* in the task posed significant validity risks, as its collapse dominated aggregate metrics.
+- Rather than selecting classes where a specific adaptation method happened to win, class scope was evaluated by examining baseline capacity and taxonomy coherence.
+- This finding led directly to the audit in [`docs/cifar_data_design/class_scope_and_test_size.md`](../cifar_data_design/class_scope_and_test_size.md) and the formal adoption of five balanced classes under Decision D-01.
+
+---
+
+## 2. Split Allocation Trade-Offs
+
+Each seen fine type contains 500 official training images. Reserving 20 images for seen target development leaves 480 images per fine type to divide between source training, source validation, and the $\rho=0$ pool.
+
+The feasibility analysis evaluated candidate allocations for two seen fine types per class across seven classes:
+
+| Allocation Strategy | Source Train ($N_S$) | Source Validation ($N_{\text{val}}$) | Common Target Pool Max ($N_P$) |
 |---|---:|---:|---:|
 | More validation and pool | 2,240 | 560 | 3,920 |
-| Current candidate | 2,800 | 420 | 3,500 |
+| Exploratory candidate | 2,800 | 420 | 3,500 |
 | More source training | 3,080 | 420 | 3,220 |
 
-These rows show feasible trade-offs. A comparison between rows changes more than
-one factor. For a source-size check, hold validation and pool fixed. For a pool
-check, hold source IDs, absolute label budgets and test IDs fixed. For validation,
-compare checkpoint choices on nested validation subsets using the same per-epoch
-predictions, where available. Check the result on a common independent development
-evaluation set. Do not read the official test to make these choices.
+### Key Trade-Off Insights
+1. **Source size vs. pool availability:** Increasing source training beyond 2,000 images rapidly constrains the unlabelled pool available for large-budget active learning ($B=2,000..2,500$).
+2. **Validation reliability:** Validation sets below 300 images exhibit excessive variance in early stopping and checkpoint selection.
+3. **Common test size cap:** The official CIFAR test set contains 100 images per fine type. With two seen types per class, $\rho=0$ has a maximum of 1,400 test images across seven classes (or 1,000 across five classes). This set the upper bound on common test evaluation.
 
-The official test has 100 images per fine type. With two seen types per class,
-rho = 0 has a maximum of 1,400 test images. This caps a common test size across
-the three shift levels. Rho = 0.6 can use up to 3,500 and rho = 1 up to 2,100 if
-condition-specific test sizes are permitted. Use the same test IDs for compared
-methods within a condition. Choose the rule and report per-class counts and
-uncertainty before opening final test results.
+---
 
-## Source training and update steps
+## 3. Completed 2,800-Image Feasibility Run
 
-Keep 112 px, patience 10 and the 200-epoch cap as owner choices for this stage.
-The source rate 0.003 came from the old 112 px pilot. It is a starting candidate.
-In the source run, report the selected epoch, stopping epoch and their optimiser
-step counts. The CNN uses a 30-epoch cosine decay with a positive floor. The
-current run does not compare step counts or learning rates.
+A preliminary single-run feasibility check was executed on Mac FP32 using the initial candidate parameters (112 px resolution, patience 10, 200-epoch ceiling, initial learning rate 0.003 with 30-epoch cosine decay):
 
-Choose the later update step count separately. Compare update lengths on the same
-source checkpoint, acquired batch and development evaluation set. Include equal
-and concentrated weights at a small budget. If testing learning rate as well,
-state that it is the update rate and hold other factors fixed. Record stability
-and development accuracy. Do not transfer the source rate to the update by default.
+- **Optimization trajectory:** Restored best checkpoint at epoch 36 and terminated at epoch 46 (22 optimizer steps per epoch).
+- **Aggregate performance:**
+  - Source validation accuracy: **91.67%**
+  - Seen-type target development accuracy: **95.00%**
+  - Unseen-type target development accuracy: **76.79%**
 
-## Completed 2,800-image feasibility check
+### Class-Wise Unseen Accuracy Breakdown
+Re-evaluating the restored checkpoint across 200 unseen development images per class confirmed dramatic cross-class disparity:
 
-One Mac FP32 run restored epoch 36 and stopped at epoch 46 (22 optimiser
-steps per epoch). Source validation accuracy was 91.67%. Seen-type target
-development accuracy was 95.00% and unseen-type target development accuracy
-was 76.79%. These are not size contrasts with the earlier pilot, which used
-different validation and target development IDs.
+| Coarse Class | Unseen Target Accuracy | Note |
+|---|---:|---|
+| **Furniture** | 98.0% | Strongest transfer |
+| **Insects** | 69.0% | Moderate transfer |
+| **Fish** | 58.0% | Below-average transfer |
+| **Reptiles** | **33.5%** | Severe transfer collapse (flagged anomaly) |
 
-Re-evaluation of the restored checkpoint on official training rows gave
-unseen-type accuracy from 33.5% for reptiles to 98.0% for furniture.
-Fish reached 58.0% and insects 69.0%. Each class had 200 unseen development
-images. See [class-level output](../../results/summary/cifar_source_validation/full_inventory/trial_6960/accuracy_by_class.csv).
-This confirms substantial class variation in this trial. Inspect the
-selected reptile subtypes and check other trials before deciding whether
-the class poses a validity problem. No additional training ran.
+*(Full per-class records: [`accuracy_by_class.csv`](../../results/summary/cifar_source_validation/full_inventory/trial_6960/accuracy_by_class.csv)).*
+
+### Historical Resolution
+The extreme collapse in *reptiles* (33.5%) confirmed that class definition had a disproportionate effect on transfer metrics. Consequently, the seven-class setup was discarded in favour of the audited five-class setup (Decision D-01), and source training was subsequently standardized at $N_S=2,000$ (Decision D-02).

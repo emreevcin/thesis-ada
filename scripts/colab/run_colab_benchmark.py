@@ -96,6 +96,7 @@ def resolve_paths(data_root: Path, trial: int = 6960) -> dict:
     parquet_candidates = [
         data_root / "train-00000-of-00001.parquet",
         data_root / "cifar100/train-00000-of-00001.parquet",
+        *data_root.glob("**/train-00000-of-00001.parquet"),
     ]
     parquet = next((p for p in parquet_candidates if p.exists()), None)
     if parquet is None:

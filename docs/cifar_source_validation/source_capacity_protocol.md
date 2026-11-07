@@ -1,5 +1,11 @@
 # Source size and validation capacity audit
 
+> [!NOTE]
+> **Governing Protocol & Evidence for Decision [D-09](../decisions.md#d-09-source-size-validation-size-and-budget-grid)**
+> - **Empirical Evaluation:** Evaluated nested source sizes 2,000 vs 3,000 on GB10 FP32 across three development trials (`6960–6962`).
+> - **Trade-Off & Finding:** While 3,000 source images yielded a +2.13 pp gain in unseen accuracy, unseen loss did not change (-0.001) and it consumed images from the seen-type inventory, shrinking the balanced target pool from 2,500 to 1,500 images.
+> - **Formal Decision ([D-09](../decisions.md#d-09-source-size-validation-size-and-budget-grid)):** Retained $N_S = 2,000$ source images and $N_{\text{val}} = 300$ validation images to protect the full $N_P = 2,500$ target pool capacity and the common 8-budget fractional grid (%1 to %100: 25 to 2,500 labels).
+
 5 November 2026. Owner requested a source-size check before fixing the weighted
 update. The historical 2,240/3,220 proposal concerned seven coarse classes and
 14 seen fine types. It is not a current five-class decision.
@@ -157,7 +163,7 @@ which matches the scope's low-budget candidates and high-budget grid:
 - 2,500-image target pool for the balanced input-drift conditions;
 - 25, 125, 250, 500, 1,000, 1,500, 2,000 and 2,500 acquired-label budgets;
 - the drift-specific official-test capacities already recorded in
-  `cifar_data_design/thesis_splits.md`.
+  [`thesis_splits.md`](../cifar_data_design/thesis_splits.md).
 
 The 3,000-image source checkpoint remains a development sensitivity result. It
 must not be mixed into the main weighting comparison, because changing source

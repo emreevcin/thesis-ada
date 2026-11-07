@@ -1,5 +1,11 @@
 # Step 2 — Data audit
 
+> [!NOTE]
+> **Data Audit & CIFAR-First Grounding (Governing Decisions [D-02](decisions.md#d-02-cifar-first-pacs-separate) and [D-03](decisions.md#d-03-cifar-class-scope))**
+> - **Audit Scope:** Audited 110 saved constructions from the archive (0073 ladder) across 11 conditions and 10 trials, confirming pairwise disjoint IDs and split integrity.
+> - **CIFAR-First Decision ([D-02](decisions.md#d-02-cifar-first-pacs-separate)):** CIFAR-100 carries the main controlled study because split integrity and subpopulation drift are verified by construction. PACS duplicate thresholds and image-feature alignment are unverified, relegating PACS to a separate exploratory role.
+> - **Five-Class Freeze ([D-03](decisions.md#d-03-cifar-class-scope)):** Superseded earlier 7-class candidate by adopting 5 coarse classes (Fish, Flowers, Furniture, Insects, Reptiles; 2 seen and 3 unseen fine types per class).
+
 ## Checks on the archived splits
 
 **CIFAR-100.** Checked 110 saved constructions from the 0073 ladder (11 conditions, 10 trials each).

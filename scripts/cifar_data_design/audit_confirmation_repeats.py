@@ -190,10 +190,19 @@ def generate_and_verify_confirmation_splits(dataset: Path) -> dict:
     }
 
 
+def _find_cifar100_dir() -> Path:
+    candidates = [
+        *ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100"),
+        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100"),
+        *(ROOT / "data").glob("**/cifar100"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError("cifar100 dataset directory not found.")
+
+
 def main():
-    dataset = next(
-        ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100")
-    )
+    dataset = _find_cifar100_dir()
     audit = scan_archive_trial_ids(ARCHIVE)
     if audit["confirmation_overlap_with_archive"]:
         raise RuntimeError(f"Confirmation trials collided with archive: {audit['confirmation_overlap_with_archive']}")

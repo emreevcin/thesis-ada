@@ -1,5 +1,10 @@
 # PoliMi DEIB Snake Sunucusu (Hesaplama Altyapısı)
 
+> [!NOTE]
+> **Aşama 1 ve 2 İş Yükü Dağılımı ([Decision D-20](decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture) ve [D-21](decisions.md#d-21-final-experiment-scope-full-weighting-matrix-and-source-exposure-ablation-k0-10-20))**
+> - **Görevli Çekirdek Tekrar:** Snake RTX A6000 GPU 0, 4 düğümlü paralel planda **Çekirdek Onay Tekrarı `76964`**'ü (750 trajektör) yürütmek üzere rezerve edilmiştir.
+> - **Çalışma Pencereleri:** DEIB politikalarına uygun olarak slot zamanlayıcı ile (örneğin 03:30 CET ve 15:00 CET pencereleri) soft-stop watchdog gözetiminde çalışır.
+
 **Son Güncelleme:** 7 Kasım 2026  
 **Erişim Durumu:** Doğrulandı ve Hazır (PoliMi GlobalProtect VPN + SSH)
 

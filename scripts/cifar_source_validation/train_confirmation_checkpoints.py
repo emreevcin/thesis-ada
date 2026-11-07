@@ -22,10 +22,19 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def _find_train_parquet() -> Path:
+    candidates = [
+        *ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
+
+
 def main():
-    parquet = next(
-        ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet")
-    )
+    parquet = _find_train_parquet()
     records = []
     started = time.monotonic()
     for idx, trial in enumerate(CONFIRMATION_TRIALS, start=1):

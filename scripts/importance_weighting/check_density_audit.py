@@ -64,10 +64,10 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--trials", type=int, nargs="+", default=[6960, 6961, 6962, 6963, 6964])
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "code_snapshot.py").write_text(Path(__file__).read_text())
     score_output = ROOT / "results/importance_weighting/density_audit" / args.output.name
-    score_output.mkdir(parents=True, exist_ok=False)
+    score_output.mkdir(parents=True, exist_ok=True)
     records, failures, provenance = [], [], []
     started = time.monotonic()
     for trial in args.trials:

@@ -1,5 +1,14 @@
 # Step 4A — Formula and code correctness
 
+> [!NOTE]
+> **Step 4A Closure & Implementation Verification**
+> - **Test Suite:** Verified with 31/31 unit and integration tests passing (`tests/test_weights.py`, `tests/test_weighted_loss.py`).
+> - **Mathematical Identities Verified:**
+>   - Exactly equal densities $p_T = p_S \implies w = 1.0$, $\alpha = \beta$, $\text{ESS} = N$, $\text{MIS split} = 1.0$.
+>   - $\alpha_{\text{MIS}} = \alpha_{\text{split}}$ held to 12 decimal places.
+>   - Weighted loss $\sum w_i \ell_i / n_{\text{batch}}$ and its gradient matched independent float64 calculations (tolerance $10^{-12}$).
+>   - ResNet-18 SGD update steps matched hand-written reference SGD with momentum 0.9 and weight decay 0.0005.
+
 5 November 2026. Ready for owner review. A failure here is an implementation error to fix, not a research finding.
 
 Run with `python -m pytest tests`. Result: 31 passed, 0 failed (after the D-10 revision below). Each comparison uses an independent calculation that does not call the code under test, unless the table says otherwise.

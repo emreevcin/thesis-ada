@@ -314,3 +314,11 @@ Record the date, decision, evidence and owner approval for each completed step.
     * `scripts/confirmation/run_source_exposure.py` deployed supporting $k=10$ and $k=20$ full matched learning curves.
     * `scripts/confirmation/analyze_source_exposure.py` deployed for paired contrasts and difference-of-differences weighting analysis.
     * Unit test suite updated (`tests/test_d20_unified_pipeline.py`) with all 72 repository unit tests passing (100%). Official-test scorer strictly locked.
+
+- 7 November 2026 — Owner adopted D-22: Mandatory Diagnostic Gate Before Stage 5 — Automated Remedy GPU Runs Prohibited, Pre-specified Error Analysis Protocol Frozen, and Strict Core Matrix Focus.
+  - Core confirmatory mandate: Stages 1, 2A, 2B, and Source Exposure $k=10, 20$ across the 5 confirmation repeats (`76960–76964`) are executed to completion.
+  - Ban on automatic Stage 5 launches: No alternative density estimator screens (PCA-8 vs Raw-512 vs Direct Ratio), MLLS + Guard, Contradiction Gate, class-aware adaptation, or FixMatch baselines may be launched automatically on any GPU without prior error analysis and explicit owner approval.
+  - Mandatory Error Analysis Protocol: Diagnostic evaluation (accuracy, CE, ESS, realized weight share $\alpha/\beta$, class balance, and selection composition) must be performed first on completed core results without new GPU training.
+  - Four-point candidate proposal standard enforced: observed deficit with empirical evidence, plausible causes and competing confounds, targeted mechanism, and formal verification plan (hypothesis, baseline, trajectory count).
+  - All hardware capacity dedicated exclusively to the core confirmatory matrix; upon matrix completion, the pipeline halts for owner review before any exploratory remedy runs or 8-repeat expansion.
+

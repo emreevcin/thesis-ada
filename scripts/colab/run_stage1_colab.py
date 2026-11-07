@@ -154,12 +154,21 @@ def main():
     print(gpu_info.get("summary"))
 
     # Resolve parquets
-    train_parquet = args.data_root / "cifar100/train-00000-of-00001.parquet"
-    if not train_parquet.exists():
-        train_parquet = next(args.data_root.glob("**/train-00000-of-00001.parquet"))
-    test_parquet = args.data_root / "cifar100/test-00000-of-00001.parquet"
-    if not test_parquet.exists():
-        test_parquet = next(args.data_root.glob("**/test-00000-of-00001.parquet"))
+    train_candidates = [
+        args.data_root / "cifar100/train-00000-of-00001.parquet",
+        *args.data_root.glob("**/train-00000-of-00001.parquet"),
+    ]
+    train_parquet = next((p for p in train_candidates if p.exists()), None)
+    if train_parquet is None:
+        raise FileNotFoundError(f"train-00000-of-00001.parquet not found under {args.data_root}")
+
+    test_candidates = [
+        args.data_root / "cifar100/test-00000-of-00001.parquet",
+        *args.data_root.glob("**/test-00000-of-00001.parquet"),
+    ]
+    test_parquet = next((p for p in test_candidates if p.exists()), None)
+    if test_parquet is None:
+        raise FileNotFoundError(f"test-00000-of-00001.parquet not found under {args.data_root}")
 
     print(f"Verifying dataset SHA-256 digests...")
     train_sha = sha256(train_parquet)

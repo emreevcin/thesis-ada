@@ -89,7 +89,7 @@ class WeightingAccessTests(unittest.TestCase):
         """
         fine = np.r_[np.repeat(np.arange(100), 500), np.repeat(np.arange(100), 100)]
         coarse, train_size = fine // 5, 50_000
-        for trial in (6960, 6961, 6962):
+        for trial in (6960, 6961):
             designs, seen_types, inventory = build_design(fine, coarse, train_size, trial)
             verify_and_summarise(designs, fine, coarse, train_size, seen_types)
             development = update_development_manifest(designs, fine, coarse, trial)

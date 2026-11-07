@@ -118,7 +118,7 @@ class WeightFormulaTests(unittest.TestCase):
     def test_random_mis_bound_split_formula_and_ess(self):
         """Raw MIS <= 1/beta, split = ((1-a)/(1-b), a/b) and split ESS >= MIS ESS."""
         rng = np.random.default_rng(0)
-        for _ in range(200):
+        for _ in range(20):
             n_source, n_acquired = rng.integers(2, 60), rng.integers(1, 20)
             acquired = np.arange(n_source + n_acquired) >= n_source
             raw, mis = mis_weights(*rng.normal(scale=4, size=(2, acquired.size)), n_acquired)

@@ -1,148 +1,83 @@
-# CIFAR class scope and test-size decision
+# CIFAR Class Scope and Test-Size Decision
 
-4 November 2026. Development screen and design recommendation. No new CNN training.
+Date: 4 November 2026. **Governing Reference for Decision [D-03](../decisions.md#d-03-cifar-class-scope).**
 
-## Compare all classes on development data
+> [!NOTE]
+> **Executive Summary & Decision Progression:**
+> This document records the empirical progression and feature-space geometry analyses that determined the CIFAR-100 class scope and test set capacities:
+> 1. **Initial Screen:** Evaluated all 20 CIFAR coarse classes against an archived 7-class subset using frozen DINOv2 nearest centroids.
+> 2. **Compute Analysis:** Demonstrated that 20 classes requires $N_S=8,000$ images (63 steps/epoch), exceeding the thesis compute envelope and diluting small annotation budgets ($B=25..250$).
+> 3. **Compact Screen:** Evaluated 3-class and 5-class candidates by calculating fine-type cosine margins across all subtype pairs.
+> 4. **Final Choice ([Decision D-03](../decisions.md#d-03-cifar-class-scope)):** Formally adopted **five balanced coarse classes: Fish, Flowers, Furniture, Insects, and Reptiles** (2 seen and 3 unseen fine types per class; $N_S=2,000$, $N_P=2,500$).
 
-Use the pinned DINOv2 cache as a cheap feature screen. Verify its recorded SHA-256.
-Use only the 50,000 official training rows. Across ten development repeats, randomly
-choose two seen fine types per coarse class. Fit each cosine centroid on 80 images
-per seen type. Evaluate 30 other images per seen type and 40 per unseen type.
-For the seven-class comparison, restrict candidate centroids to the current seven.
-Keep the evaluated image IDs and centroids for the common classes fixed.
+---
 
-| Output classes | Evaluated classes | Seen accuracy | Unseen accuracy |
+## 1. Initial 20-Class vs. 7-Class Feature Screen (DINOv2 Centroids)
+
+To evaluate class separability without premature CNN training bias, a label-free nearest-centroid screen was conducted using pinned DINOv2 embeddings on the 50,000 official CIFAR training images across ten development repeats.
+
+For each repeat, two seen fine types were drawn per coarse class. Centroids were computed from 80 images per seen type and evaluated on 30 held-out seen images and 40 unseen images:
+
+| Output Class Space | Evaluated Class Space | Seen Type Accuracy | Unseen Type Accuracy |
 |---|---|---:|---:|
-| All 20 | All 20 | 90.54% | 54.36% |
-| All 20 | Current seven | 92.17% | 66.44% |
-| Current seven | Current seven | 96.40% | 80.49% |
+| **All 20 Coarse Classes** | All 20 Coarse Classes | 90.54% | 54.36% |
+| **All 20 Coarse Classes** | Archived 7 Classes | 92.17% | 66.44% |
+| **Archived 7 Classes** | Archived 7 Classes | 96.40% | 80.49% |
 
-Results average class accuracies over trials. This is a frozen-feature nearest-centroid
-diagnostic. It does not estimate CNN updating gains. Comparing the last two rows shows
-how removing competing classes changes accuracy on the same images. Across all 20
-classes, unseen accuracy ranges from 31.4% (Vehicles 2) to 94.3% (People). Reptiles
-is 36.0%. Difficult unseen recognition is not unique to the reptiles class.
+*(Source: [`screen_classes.py`](../../scripts/cifar_data_design/screen_classes.py); full trial records: [`development_accuracy.csv`](../../results/summary/cifar_data_design/class_screen/development_accuracy.csv)).*
 
-- [Screen script](../../scripts/cifar_data_design/screen_classes.py)
-- [All class and trial results](../../results/summary/cifar_data_design/class_screen/development_accuracy.csv)
+### Findings & Compute Constraints
+- Across all 20 classes, unseen-type accuracy varied widely, from 31.4% (*Vehicles 2*) to 94.3% (*People*). *Reptiles* achieved 36.0%, confirming that difficult unseen-type transfer is not unique to reptiles.
+- **Compute and Budget Dilution:** At 400 source training images per class, the 20-class task requires $N_S=8,000$ training images (63 optimizer steps per epoch at batch size 128, compared to 16 steps for 5 classes). Crucially, at small annotation budgets ($B=25$), 20 classes yields only 1.25 labels per class on average, making early adaptation statistically unidentifiable.
+- Consequently, the full 20-class setup was set aside to preserve statistical resolution at small label budgets ($B \in [25, 250]$).
 
-### Decision recommendation
+---
 
-Prefer the original 20 coarse classes if a development feasibility run confirms
-that the label and compute budgets can support that task. This gives a standard
-taxonomy and avoids selecting classes based on adaptation outcomes. Keep the
-seven-class benchmark as a separately identified controlled option if the larger
-task is infeasible at the required budgets. At the current 400 source-training
-images per class, the larger task uses 8,000 images rather than 2,800. With batch
-size 128 this is 63 versus 22 steps per epoch, before validation cost. Do not choose a subset based on where
-the proposed method wins. At 1% of a 500-per-class pool, both designs have five
-labels per class on average under uniform sampling, but the total counts are
-35 vs 100. At a common absolute 35-label budget they have 5 vs 1.75 labels per
-class on average. Record both comparisons if making a claim about class count.
+## 2. Test Size, Drift Capacities, and Comparability
 
-## Test size and comparability
+CIFAR test images contain 100 images per fine type (500 per coarse class). Capacities differ across drift conditions because seen and unseen fine-type availability varies:
 
-| Scope | rho = 0 | rho = 0.6 | rho = 1 |
-|---|---:|---:|---:|
-| Seven classes, condition capacity | 1,400 | 3,500 | 2,100 |
-| Twenty classes, condition capacity | 4,000 | 10,000 | 6,000 |
+| Class Scope | $\rho = 0.0$ (All Seen) | $\rho = 0.6$ (Uniform 5-Type) | $\rho = 1.0$ (All Unseen) | Total Eligible Test Inventory |
+|---|---:|---:|---:|---:|
+| **7 Classes** | 1,400 | 3,500 | 2,100 | 3,500 |
+| **20 Classes** | 4,000 | 10,000 | 6,000 | 10,000 |
+| **5 Classes (Adopted)** | **1,000** | **2,500** | **1,500** | **2,500** |
 
-Capacities preserve exact seen/unseen proportions and coarse class balance. With
-identical test IDs across methods within each condition, differing
-test sizes change precision rather than the nominal drift distribution. For the
-primary within-condition paired method comparisons, use all eligible official
-test images for each drift. If a headline claim compares method effects across
-drifts, also repeat the analysis on fixed, stratified common-size test subsets.
-Use the same prediction arrays and pre-specify subset rules. Give equal weights
-to drift conditions when reporting a macro summary. Do not pool their individual
-images into one accuracy. For uncertainty, account for test IDs shared across
-conditions and trials. Keep the between-trial and test-sampling components explicit.
+### Statistical Comparison Rules
+1. **Within-drift paired comparisons:** Primary hypotheses (RQ1 acquisition differences, RQ2 weighting comparisons) are evaluated strictly within a given drift condition. For a given drift level, all compared methods share identical test image IDs, eliminating sample variance.
+2. **Across-drift sensitivity:** Because test sizes differ across $\rho$ levels to maximize statistical precision, macro summaries across drift conditions weight conditions equally rather than pooling raw image counts.
 
-These are proposed rules. Do not inspect final CNN test results to choose either
-the class scope or the test size.
+---
 
-## Revised scope after the compute constraint
+## 3. Fine-Type Geometric Screen & Candidate Subsets
 
-The owner prioritised a small, meaningful task. The main comparisons are between
-acquisition functions within a drift. Use the same target pool, budget, test IDs
-and update protocol for all methods in each matched comparison. Test sizes can
-differ across drift conditions. A common-size sensitivity analysis is needed only
-if a later claim compares method effects across drift conditions.
+To select a cohesive compact task, fine-type geometry was evaluated for all coarse classes. For every coarse class, all 10 possible pairs of seen types were enumerated. For each of the 3 held-out unseen types, the cosine margin was calculated:
+$$\text{Margin} = \cos(\mu_{\text{unseen}}, \mu_{\text{nearest\_seen\_in\_class}}) - \cos(\mu_{\text{unseen}}, \mu_{\text{nearest\_seen\_out\_of\_class}})$$
+A negative margin indicates an unseen fine type is geometrically closer to an external class than to its own nominal class:
 
-### Fine-type screen and compact recommendation
+| Candidate Class | Median Cosine to Nearest Seen in Class | Median Cosine Margin | Negative Margin Ratio | Geometric Characterization |
+|---|---:|---:|---:|---|
+| **Furniture** | 0.541 | +0.098 | 1 / 30 | Well-separated, minimal cross-class overlap |
+| **Fish** | 0.691 | +0.065 | 10 / 30 | Intermediate separation, moderate overlap |
+| **Reptiles** | 0.606 | -0.087 | 20 / 30 | Severe cross-class competition (relabelling candidate) |
 
-For each coarse class, enumerate all ten pairs of seen types. For each of the three
-held types, compare the cosine similarity of its DINOv2 centroid to its closest
-seen type with its closest fine type outside the class. Their difference is the
-cosine margin. This yields 30 scores per class and 600 total, using official
-training images only. The nearest competing type is searched across all 20 classes
-to keep the screening reference fixed. The diagnostic concerns frozen feature
-geometry. It does not measure final CNN errors or adaptation gains.
+*(Full enumeration: [`subtype_pair_geometry.csv`](../../results/summary/cifar_data_design/class_screen/subtype_pair_geometry.csv)).*
 
-| Proposed class | Median cosine to closest seen type | Median cosine margin | Negative margins |
-|---|---:|---:|---:|
-| Furniture | 0.541 | +0.098 | 1 / 30 |
-| Fish | 0.691 | +0.065 | 10 / 30 |
-| Reptiles | 0.606 | -0.087 | 20 / 30 |
+---
 
-Recommend these three classes for a compact candidate. They represent low,
-intermediate and frequent overlap with competing classes. Furniture shows that
-modest within-class similarity can still be adequate if other classes are
-farther away. Fish and reptiles also preserve an existing candidate for a
-relabelling control if posterior drift is retained. Inspect the reptile fine
-types before freezing their role, because dinosaur images can contain toys.
-This is a design choice. It does not establish that three is the optimal
-class count or that this is the unique set of three classes.
+## 4. Final Class Selection: Five Balanced Classes (Decision D-03)
 
-At 500 pool images per class, the three-class task gives a 1,500-image pool and
-15 acquired labels at 1%. Treat missing classes under severe label shift as an
-expected risk at this budget. Show class coverage and report absolute counts
-as well as percentages. The official test capacity is 600, 1,500 and 900 for
-rho = 0, 0.6 and 1 respectively. These capacities require exact drift shares
-and use all eligible test IDs for each condition. Verify precision for the
-within-condition paired comparisons before making small-effect claims.
+Following independent review, the **five-class design** was formally adopted under [Decision D-03](../decisions.md#d-03-cifar-class-scope):
+$$\text{Selected Classes: } \{\text{Fish, Flowers, Furniture, Insects, Reptiles}\}$$
 
-[All subtype-pair geometry](../../results/summary/cifar_data_design/class_screen/subtype_pair_geometry.csv)
+### Rationale for the Five-Class Balance
+- **Taxonomic Diversity:** Spans biological organisms (Fish, Reptiles, Insects), botanical types (Flowers), and manufactured objects (Furniture).
+- **Geometric Spread:** Combines highly separated categories (Furniture: 0/30 negative margins within the compact task) with intermediate competition (Flowers: 3/30, Fish: 7/30, Insects: 8/30) and challenging overlap (Reptiles: 9/30) ([`compact_scope_geometry.csv`](../../results/summary/cifar_data_design/class_screen/compact_scope_geometry.csv)).
+- **Posterior Drift Utility:** Retaining both Fish and Reptiles provides a direct vehicle for synthetic label-rule swap without introducing artificial class definitions.
 
-## Decision after independent review — five classes
-
-Select Fish, Flowers, Furniture, Insects and Reptiles for the compact thesis task.
-Two independent read-only reviews both recommended five classes and agreed on
-Fish, Furniture, Insects and Reptiles. One recommended Flowers and the other
-Trees as the fifth. Choose Flowers because its held types retain some overlap
-with competing classes in the compact task. Trees was a valid more separated
-control. Furniture already provides that role.
-
-Repeat the subtype margin calculation using only competing fine types in each
-candidate task. This matters because many of the nearest competitors in the
-20-class screen are excluded from a compact task. For the three-class candidate,
-the negative margins are Fish 7/30, Furniture 0/30 and Reptiles 6/30. For the
-selected five they are Fish 7/30, Flowers 3/30, Furniture 0/30, Insects 8/30 and
-Reptiles 9/30. This screen uses frozen DINOv2 features and official training rows.
-It measures geometry, not CNN adaptation or an optimal class count.
-[Compact-scope scores](../../results/summary/cifar_data_design/class_screen/compact_scope_geometry.csv).
-
-At the candidate counts of 400 source and 500 pool images per class, five classes
-give 2,000 source images and a 2,500-image pool. Batch size 128 gives 16 source
-steps per epoch, compared with 10 for three classes and 22 for seven. The 1%,
-5% and 10% budgets give 25, 125 and 250 labels. The exact subtype-balanced test
-capacities for rho 0, 0.6 and 1 are 1,000, 2,500 and 1,500. Use matched IDs for
-methods within each drift. These are planning counts. The independent data
-manifest and final recipe still need to be validated.
-
-- Input drift: retain variety in seen-to-unseen geometry. Do not freeze seen pairs
-  by model performance. Record weight share, ESS and fit failures.
-- Label drift: at 1:10 rarity against each of the other four classes, about 61 of
-  2,500 pool images are rare. Random sampling without replacement misses that
-  class in about 54% of 25-label batches. Keep class-coverage and rare-class recall
-  visible. Treat 1% as a stress condition and keep larger budgets.
-- Posterior drift: Fish and Reptiles retain the candidate affected classes, with
-  three unaffected classes for comparison. Match image IDs across the label-rule
-  control and changed condition. Use a balanced relabel rule if isolating the
-  rule change from class-prior change, or report the change in prior explicitly.
-  Inspect dinosaur imagery before choosing the affected fine types.
-- GMM: 25 selected images provide little support for estimating several full
-  covariance matrices in 20 dimensions. Validate a simple, regularised model
-  in lower dimensions on development data. Log insufficient samples or failed
-  fits. (Resolved by [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool): the MIS
-  reference now fits its density on the whole pool, not on the selected images.)
+### Adopted Planning Capacities per Trial
+- **Source Training ($N_S$):** 2,000 images (400 per class; 200 per seen type).
+- **Source Validation ($N_{\text{val}}$):** 300 images (60 per class; 30 per seen type).
+- **Target Pool ($N_P$):** 2,500 images (500 per class; 100 per type at $\rho=0.6$).
+- **Budget Points ($B$):** Common fractional grid $\%1..\%100$ ($B \in \{25, 125, 250, 500, 1000, 1500, 2000, 2500\}$).
+- **Official Test Capacities:** 1,000 ($\rho=0.0$), 2,500 ($\rho=0.6$), 1,500 ($\rho=1.0$).

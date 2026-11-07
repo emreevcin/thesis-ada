@@ -72,7 +72,15 @@ Consider this extension only after the core CNN comparisons and their checks are
 
 Compare FixMatch-style and supervised updates at the same small budget, using the same source checkpoint, acquired IDs and test split. Then compare against the supervised budget curve for the same acquisition function. Record the unlabelled data used, paired accuracy uncertainty, purchased label counts and update time. State the smallest measured supervised budget that reaches the accuracy target. If the tested budgets or uncertainty cannot resolve a saving, report it as unresolved. Check saved archive results before proposing any new runs. Keep this extension separate from RQ1 and RQ2.
 
-## Decisions still open
+## Decisions still open (historical status at Step 0; resolved in D-01–D-21)
+
+> [!NOTE]
+> All open decisions listed below were subsequently investigated with empirical evidence, reviewed with the owner, and formally frozen across [Decisions D-01 through D-21](decisions.md):
+> - **Class Scope:** 5 coarse classes ([Decision D-03](decisions.md#d-03-cifar-class-scope)).
+> - **Split Sizes:** 2,000 source, 300 validation, 2,500 pool ([Decisions D-05](decisions.md#d-05-split-allocation-and-test-use) & [D-09](decisions.md#d-09-source-size-validation-size-and-budget-grid)).
+> - **Source & Update Recipes:** ResNet-18 SGD 0.003 for source ([Decisions D-07](decisions.md#d-07-source-learning-rate) & [D-08](decisions.md#d-08-other-source-settings)); AdamW 0.0003, 512 steps for update ([Decision D-18](decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b)).
+> - **Acquisition Set & Budget Grid:** 7 target methods, common 8-budget fractional grid (%1 to %100) ([Decision D-20](decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture)).
+> - **Statistical Standard:** 5 core independent confirmation repeats (`76960–76964`) with 8 expansion repeats (`76960–76967`) ([Decisions D-20](decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture) & [D-21](decisions.md#d-21-final-experiment-scope-full-weighting-matrix-and-source-exposure-ablation-k0-10-20)).
 
 Before freezing the main experiments, decide the exact acquisition functions, shift conditions, low-budget subset, split sizes, repeats, training settings and acceptance rules, additional weighting competitors and run order. These choices do not need to be settled before building the local skeleton and checking the archive. Treat archive results as evidence with their original settings. Track any code or result carried over. Keep exploratory reviews separate from the final test. The scope approval opens Step 1. New training requires approval under the plan.
 

@@ -1,5 +1,10 @@
 # Source CNN recipe audit
 
+> [!NOTE]
+> **Governing Audit for Decisions [D-07](../decisions.md#d-07-source-learning-rate) and [D-08](../decisions.md#d-08-other-source-settings)**
+> - **Audit Scope:** Audited seven saved source runs across three development splits (`6960–6962`), verified 204 prediction files, and confirmed model saturation on 2,000 source images (98.6–99.5% train accuracy, validation loss plateau).
+> - **Frozen Settings:** ImageNet V1 ResNet-18, 112 px, initial SGD learning rate 0.003, momentum 0.9, weight decay 0.0005, batch 128, cosine schedule over 480 steps to 0.00003, early stopping patience 10 (200-epoch cap), Mac MPS FP32.
+
 4 November 2026. Audited seven saved source-rate runs across three five-class
 development splits. Recomputed loss and accuracy from 204 saved prediction
 files and checked learning-rate progression, stopping and checkpoint choice.

@@ -81,19 +81,27 @@ def verify_archive(bundle_path: Path, expected: dict) -> int:
     return len(members)
 
 
+def find_parquet(split: str) -> Path:
+    name = f"{split}-00000-of-00001.parquet"
+    candidates = [
+        *ARCHIVE.glob(f"image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/{name}"),
+        *Path.home().glob(f".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/{name}"),
+        *(ROOT / "data").glob(f"**/{name}"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError(f"{name} not found.")
+
+
 def main():
     out_dir = ROOT / "results/colab"
     out_dir.mkdir(parents=True, exist_ok=True)
     bundle_path = out_dir / "thesis_ada_colab_bundle.tar.gz"
-    parquet = next(
-        ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet")
-    )
+    parquet = find_parquet("train")
     parquet_hash = sha256(parquet.resolve(strict=True))
     if parquet_hash != EXPECTED_PARQUET_SHA256:
         raise ValueError(f"train parquet SHA-256 mismatch: {parquet_hash}")
-    test_parquet = next(
-        ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/test-00000-of-00001.parquet")
-    )
+    test_parquet = find_parquet("test")
     test_parquet_hash = sha256(test_parquet.resolve(strict=True))
     if test_parquet_hash != EXPECTED_TEST_PARQUET_SHA256:
         raise ValueError(f"test parquet SHA-256 mismatch: {test_parquet_hash}")

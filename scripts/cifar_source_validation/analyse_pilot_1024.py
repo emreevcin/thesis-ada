@@ -153,7 +153,7 @@ def main():
     ]
 
     print("\n### Paired Contrasts (Mean Difference & 95% t-interval over Repeats)")
-    print(f"{'Contrast':<38} | {'$\Delta$ Acc (pp)':<18} | {'Reps Up':<8} | {'$\Delta$ CE (nats)':<20} | {'Reps Down':<9}")
+    print(f"{'Contrast':<38} | {'Δ Acc (pp)':<18} | {'Reps Up':<8} | {'Δ CE (nats)':<20} | {'Reps Down':<9}")
     print("-" * 100)
 
     for name_a, name_b, (rate_a, step_a), (rate_b, step_b) in comparisons:

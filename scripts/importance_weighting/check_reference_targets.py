@@ -24,7 +24,6 @@ Checks
 python -m scripts.importance_weighting.check_reference_targets
 """
 
-import json
 import os
 from pathlib import Path
 
@@ -40,7 +39,6 @@ from sklearn.preprocessing import StandardScaler
 
 from scripts.cifar_source_validation.validate_weighted_update import make_weights, raw512_crossfit_logs
 from scripts.importance_weighting.check_density_candidates import MAIN_BUDGETS, load_for_diagnostics as load
-from scripts.importance_weighting.check_density_reliability import auc
 from scripts.importance_weighting.check_gmm_stability import write_csv
 from src.weights import weight_diagnostics
 
@@ -125,13 +123,31 @@ def bic_choice(x, rows, rng):
     return min(results)
 
 
+def _find_train_parquet() -> Path:
+    candidates = [
+        *Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
+
+
+def _find_run(trial: int) -> Path:
+    lr_root = ROOT / "results/cifar_source_validation/learning_rate"
+    matches = list(lr_root.glob(f"source_split_*_{trial}")) or list(lr_root.glob(f"*_{trial}"))
+    if not matches:
+        raise FileNotFoundError(f"No source split run found for trial {trial}")
+    return matches[0] / "lr_0.003"
+
+
 def main():
-    parquet = next(Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/"
-                                    "snapshots/*/cifar100/train-00000-of-00001.parquet"))
+    parquet = _find_train_parquet()
     records, composition, bic_rows, checks = [], [], [], []
     for trial in (6960, 6961, 6962):
         ids, features, source, pools = load(trial)
-        run = next((ROOT / "results/cifar_source_validation/learning_rate").glob(f"source_split_*_{trial}")) / "lr_0.003"
+        run = _find_run(trial)
         checkpoint = run / "source_2000/best.pt"
         rng = np.random.default_rng(trial + 61000)
         pca8 = PCA(n_components=8, random_state=0).fit(features[source]).transform(features)
@@ -197,11 +213,13 @@ def main():
                                             acquired_unseen_share=float((~np.isin(fine[picked], seen)).mean()),
                                             class_total_variation=float(0.5 * np.abs(share - pool_class).sum()),
                                             classes_missing=int(((share == 0) & (pool_class > 0)).sum())))
-    out = ROOT / "results/summary/importance_weighting/reference_targets" / ("main_pool" if os.environ.get("POOLS") == "main" else "")
-    write_csv(ROOT / "results/importance_weighting/reference_targets" / ("main_pool" if os.environ.get("POOLS") == "main" else "") / "records.csv", records)
-    write_csv(out / "composition.csv", composition)
-    write_csv(out / "bic_choice.csv", bic_rows)
-    write_csv(out / "checks.csv", checks)
+    subfolder = "main_pool" if os.environ.get("POOLS") == "main" else ""
+    summary_out = ROOT / "results/summary/importance_weighting/reference_targets" / subfolder
+    raw_out = ROOT / "results/importance_weighting/reference_targets" / subfolder
+    write_csv(raw_out / "records.csv", records)
+    write_csv(summary_out / "composition.csv", composition)
+    write_csv(summary_out / "bic_choice.csv", bic_rows)
+    write_csv(summary_out / "checks.csv", checks)
 
 
 if __name__ == "__main__":

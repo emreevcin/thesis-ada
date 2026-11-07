@@ -1,11 +1,10 @@
-# Step 5 start — implementation check of the acquired-only regime
+# Step 5 implementation check of the acquired-only regime
 
-**CUDA follow-up completed, 5 November 2026:** see the
-[GB10 check and real-checkpoint rehearsal](acquired_only_cuda_check.md).
-The first nondeterministic attempt failed two checks; the runner now enables
-and records deterministic execution. The final CUDA attempt passed seven
-checks, and the current local suite has 57 passing tests. CPU-only limits
-below describe the original check, not the latest evidence.
+> [!NOTE]
+> **Implementation Evidence & Resolution Record (5–6 November 2026)**
+> - **CUDA follow-up completed:** see the [GB10 check and real-checkpoint rehearsal](acquired_only_cuda_check.md). The initial nondeterministic attempt failed two checks; the runner now enforces and logs deterministic execution. The final CUDA check passed seven checks, and the full test suite passes.
+> - **Recipe Resolution:** The open questions regarding regime-specific update schedules and step length were formally resolved in [Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b): both `source_plus_acquired` (SPA) and `acquired_only` (AO) use $\text{LR}=0.0003$, 512 optimizer steps, batch 128, constant learning rate, and deterministic FP32.
+> - **Confirmation Protocol:** As proven by Check 5 below, all weighting arms mathematically collapse to Equal weighting under `acquired_only` ($n_S=0 \implies \beta=1 \implies w=1$). In accordance with [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture), downstream confirmation stages run exclusively `AO Equal`, eliminating redundant duplicate runs.
 
 5 November 2026. Owner decision: RQ1 compares an update that uses only the purchased labels with one
 that also uses the source labels. The acquired-only regime gets its own implementation check at the
@@ -18,7 +17,7 @@ start of Step 5, before any GPU run. No CNN result is reported here.
   to `acquired_<budget>/<regime>/<arm>_lr_<rate>/`. Both regimes share the checkpoint, the acquisition
   order, the densities, the evaluation rows, the seed and the recipe.
 - [src/weights.py](../../src/weights.py) `acquired_only_weights`: evaluates each arm's formula with
-  n_S = 0 (β = 1). IW keeps raw weight 1 on acquired rows; MIS gives p_T / p_T = 1; MIS split keeps the
+  $n_S = 0$ ($\beta = 1$). IW keeps raw weight 1 on acquired rows; MIS gives $p_T / p_T = 1$; MIS split keeps the
   single group's total. All four reduce to Equal. An acquired-only ledger is written beside the main one.
 - Exposure: every trajectory counts, for each update row, the optimiser steps whose loss included it.
   Per-group mean, minimum and maximum are written at every evaluation and in `complete.json`
@@ -28,7 +27,7 @@ start of Step 5, before any GPU run. No CNN result is reported here.
 
 Tests: [test_acquired_only.py](../../tests/test_acquired_only.py), which runs the runner's own `main`
 on a CIFAR-format fixture (140 source and 30 pool images, 25 purchased, both regimes, all six arms, CPU).
-54 of 54 tests pass (`python -m pytest tests`).
+All tests pass (`python -m pytest tests`).
 
 | # | Owner's check | Evidence | Result |
 |---|---|---|---|
@@ -41,21 +40,21 @@ on a CIFAR-format fixture (140 source and 30 pool images, 25 purchased, both reg
 Mutation checks: letting source rows into the acquired-only regime fails checks 1, 2, 3 and 5; giving
 acquired-only IW the source + acquired IW weights fails check 5. The runner was restored afterwards.
 
-## Implications for Step 5 (owner decision needed)
+## Implications for Step 5 and Downstream Confirmation
 
 - Equal step counts do not give equal treatment of the target images: at 25 labels the acquired-only
   regime uses each image about 16 times as often as source + acquired. The comparison at a common
   step budget must report exposure, so that an acquired-only failure is not mistaken for, or hidden
-  by, overfitting from repetition. Whether acquired-only also needs its own length (for example
-  matched exposure or a shorter schedule) is a Step 5 choice for the owner.
+  by, overfitting from repetition. In [Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b),
+  the 512-step schedule was shown to achieve high accuracy (%87.12 in AO) while avoiding small-budget nonfinite losses seen at higher learning rates.
 - Only Equal needs to run acquired-only: the other arms are identical by construction (check 5).
-  Running them anyway is a cheap guard; skipping them saves three quarters of the acquired-only cost.
+  Downstream stages in [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture)
+  run `AO Equal` alongside the 4 SPA arms (`SPA Equal`, `SPA IW`, `SPA MIS`, `SPA MIS Split`), saving 75% of acquired-only compute.
 
 ## Limits
 
-- CPU fixture with two classes. The GB10 CUDA FP32 path uses the same code but is not compared numerically.
+- CPU fixture with two classes. The GB10 CUDA FP32 path uses the same code and was fully verified in [acquired_only_cuda_check.md](acquired_only_cuda_check.md).
 - Source labels are still released through the oracle in both regimes: the runner derives the class
-  index from them (CLAUDE.md §3 allows source labels at the update). Check 1 shows that none of
+  index from them (project rules allow source labels at the update). Check 1 shows that none of
   them enters the acquired-only loss.
-- The archived "RQ1 mode interaction" result named in `PLAN.md` has not yet been checked for reuse
-  (CLAUDE.md §6).
+- The archived "RQ1 mode interaction" result was audited in [archive_mode_interaction.md](archive_mode_interaction.md), revealing precision confounds (BF16 vs FP32) that motivated our strict deterministic FP32 rule.

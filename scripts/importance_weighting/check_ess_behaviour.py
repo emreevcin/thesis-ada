@@ -45,12 +45,20 @@ def step_batches(rows, seed):
     return batches[:STEPS]
 
 
+def _find_run(trial: int) -> Path:
+    lr_root = ROOT / "results/cifar_source_validation/learning_rate"
+    matches = list(lr_root.glob(f"source_split_*_{trial}")) or list(lr_root.glob(f"*_{trial}"))
+    if not matches:
+        raise FileNotFoundError(f"No source split run found for trial {trial}")
+    return matches[0] / "lr_0.003"
+
+
 def main():
     records = []
     methods = [m for family in select.FAMILIES.values() for m in family]
     for trial in (6960, 6961, 6962):
         ids, features, source, pools = load(trial)
-        run = next((ROOT / "results/cifar_source_validation/learning_rate").glob(f"source_split_*_{trial}")) / "lr_0.003"
+        run = _find_run(trial)
         for rho, pool in pools.items():
             p = probabilities(features[pool], run / "source_2000/best.pt")
             raw512 = raw512_crossfit_logs(features, source, pool)
@@ -84,7 +92,9 @@ def main():
                             steps_without_acquired=float((steps[:, 2] == 0).mean()),
                             zero_weight_steps=int(sum(w32[b].sum() <= 0 for b in batches))))
             print(f"trial {trial} rho {rho}: {len(records)} records", flush=True)
-    write_csv(ROOT / "results/summary/importance_weighting/ess_behaviour" / ("main_pool" if os.environ.get("POOLS") == "main" else "") / "records.csv", records)
+    subfolder = "main_pool" if os.environ.get("POOLS") == "main" else ""
+    out_dir = ROOT / "results/summary/importance_weighting/ess_behaviour" / subfolder
+    write_csv(out_dir / "records.csv", records)
 
 
 if __name__ == "__main__":

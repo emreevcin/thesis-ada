@@ -1,5 +1,11 @@
 # Step 4E — ESS and weight behaviour
 
+> [!NOTE]
+> **Key Empirical Findings on Weight Dynamics & Effective Sample Size**
+> - **Source-Group Concentration:** Under covariate shift ($\rho=1.0$), MIS weight concentration resides overwhelmingly within the source group (downweighting source samples far from the target), while the acquired group's ESS remains high (66–91%).
+> - **Exposure at Small Budgets:** In batches of 128 rows with $B=25$ acquired labels, approximately 20% of minibatches contain zero acquired images ($[1 - 25/2025]^{128} \approx 0.20$), proving that acquired signal arrives intermittently in ~4 out of 5 steps.
+> - **Numerical Safety:** In 1,674 simulated trajectories $\times$ 512 optimizer steps (over 850,000 steps), zero batches had total weight 0.
+
 5 November 2026. Ready for owner review. Weight diagnostics only: no CNN was updated.
 
 > **Terms.** The budget is the number of labelled pool images added to the update. The densities are always p_S (2,000 source rows) and p_T (whole pool), as in D-10 and D-11.

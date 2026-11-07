@@ -1,5 +1,11 @@
 # Results carried over from the archive
 
+> [!NOTE]
+> **Archival Provenance Ledger (Governed by AGENTS.md §6)**
+> This ledger records all empirical results carried over from the exploratory archive (`~/Projects/active_learning_pipeline`).
+> Every carried-over result was independently recomputed or hash-verified before use.
+> None of these results serves as primary confirmatory evidence; all serve strictly as development, diagnostic, or design evidence under their original settings.
+
 The archive is `~/Projects/active_learning_pipeline`. Each entry gives the source
 files, the code or record that produced them, the check run here and the role
 the result may play. None of these results is main evidence for the thesis

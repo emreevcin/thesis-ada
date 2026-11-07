@@ -1,9 +1,10 @@
 # Density candidates: reliability and paired CNN development effects
 
-5 November 2026. **Owner revision D-16 supersedes the old frozen two-candidate
-rule.** The mandatory +1 pp benefit, −1 pp safety, sign-consistency/half-budget
-replacement rule and result-dependent repeat extension are withdrawn. No
-estimator is preselected because it uses or avoids PCA.
+> [!NOTE]
+> **Stage 5 Targeted Density Remedies Protocol (Governing Decisions [D-16](../decisions.md#d-16-remove-the-universal-1-pp-rule-evaluate-reliability-and-cnn-effects), [D-17](../decisions.md#d-17-frozen-selection-criteria-full-drift-coverage-confirmation-repeats-and-colab-compute-protocol), and [D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture))**
+> - **Methodological Framework:** Evaluates density estimator sensitivity across PCA-8 diagonal Gaussian, Raw-512 Ledoit-Wolf, and Direct Logistic Ratio estimation.
+> - **Metric Standard:** Evaluates paired differences in **R13 target accuracy (primary)** and target CE (secondary) alongside the label-free reliability profiles established in [density_audit.md](density_audit.md).
+> - **Execution Schedule:** Formalized in [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture) as **Stage 5 (Targeted Remedies)** with 1,056 trajectories scheduled following the completion of Stage 1 confirmation.
 
 ## A. Reliability of the estimator
 

@@ -1,4 +1,4 @@
-"""Record hardware, determinism, data hashes, and code identity for Stage B."""
+"""Record hardware, determinism, data hashes, and code identity for reproducible benchmarking."""
 
 import hashlib
 import json
@@ -10,7 +10,8 @@ from pathlib import Path
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-TRIALS = (6960, 6961, 6962, 6963, 6964)
+TRIALS_DEVELOPMENT = (6960, 6961, 6962, 6963, 6964)
+TRIALS_CONFIRMATION = tuple(range(76960, 76968))
 CODE_FOLDERS = ("src", "scripts", "tests")
 
 
@@ -63,7 +64,6 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cudnn.benchmark = False
 
-    # SMI info
     smi = subprocess.run(
         ["nvidia-smi", "--query-gpu=name,uuid,driver_version,memory.total,power.limit", "--format=csv,noheader"],
         capture_output=True, text=True, check=False,
@@ -72,25 +72,18 @@ def main():
     _, tree_hash = compute_code_tree_hash()
     git_info = get_git_info()
 
-    # Checkpoint & split hashes (development 6960-6964 and confirmation 76960-76967)
     ckpt_hashes = {}
     split_hashes = {}
     pool_hashes = {}
-    for trial in TRIALS:
-        repeat = trial - 6959
-        ckpt = ROOT / f"results/cifar_source_validation/learning_rate/source_split_{repeat:02d}_{trial}/lr_0.003/source_2000/best.pt"
-        manifest_dir = ROOT / f"results/cifar_data_design/thesis/trial_{trial}"
-        split = manifest_dir / "split_ids.npz"
-        pool = manifest_dir / "update_development_main_pool_ids.npz"
-        if ckpt.exists():
-            ckpt_hashes[trial] = sha256(ckpt)
-        if split.exists():
-            split_hashes[trial] = sha256(split)
-        if pool.exists():
-            pool_hashes[trial] = sha256(pool)
-    for trial in range(76960, 76968):
-        repeat = trial - 76959
-        ckpt = ROOT / f"results/cifar_source_validation/learning_rate/confirmation_split_{repeat:02d}_{trial}/lr_0.003/source_2000/best.pt"
+
+    trial_specs = [
+        (t, f"source_split_{t - 6959:02d}_{t}") for t in TRIALS_DEVELOPMENT
+    ] + [
+        (t, f"confirmation_split_{t - 76959:02d}_{t}") for t in TRIALS_CONFIRMATION
+    ]
+
+    for trial, split_name in trial_specs:
+        ckpt = ROOT / f"results/cifar_source_validation/learning_rate/{split_name}/lr_0.003/source_2000/best.pt"
         manifest_dir = ROOT / f"results/cifar_data_design/thesis/trial_{trial}"
         split = manifest_dir / "split_ids.npz"
         pool = manifest_dir / "update_development_main_pool_ids.npz"

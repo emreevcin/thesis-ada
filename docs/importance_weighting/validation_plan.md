@@ -1,7 +1,10 @@
 # Step 4 weight validation
 
-Proposed checks for owner review. The calculations below define expected
-outputs. Evidence from the implementation is pending.
+> [!NOTE]
+> **Step 4 Execution & Closure Record (Governing Decisions [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool) and [D-11](../decisions.md#d-11-reference-density-setting-conditional))**
+> - **Execution:** All proposed checks in this plan were implemented, tested, and unconditionally validated across [4A](step4a_correctness.md), [4B](step4b_density_reliability.md), [4C](step4c_reference_targets.md), [4D](step4d_implementation_check.md), [4E](step4e_ess_behaviour.md), and closed in the [4F Decision Report](step4f_decision_report.md).
+> - **Core Reference Standard ([Decision D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)):** Formally proved that MIS reference density $p_T$ must be fitted on the whole unlabelled target pool ($N_P=2,500$), eliminating the catastrophic in-sample collapse of the superseded acquired-batch density.
+> - **Operational Reference ([Decision D-11](../decisions.md#d-11-reference-density-setting-conditional)):** Adopted PCA-8 diagonal Gaussian ($p_S$ on source training, $p_T$ on target pool) as the primary operational reference density.
 
 Here $p_T$ denotes the density of the full unlabelled pool and $p_A$ the sampling density of the acquired rows. The MIS reference fits only $p_S$ and $p_T$ ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)),
 as in the [scope's MIS reference](../scope.md#mis-reference).

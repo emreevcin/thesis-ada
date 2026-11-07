@@ -1,5 +1,10 @@
 # Acquired-only CUDA verification and small real-checkpoint rehearsal
 
+> [!NOTE]
+> **Engineering Outcome & Methodological Impact**
+> - **PyTorch Determinism Resolution:** This check uncovered subtle CUDA nondeterminism on GB10 under identical seeds. Enabling deterministic algorithms (`torch.use_deterministic_algorithms(True)`), setting `CUBLAS_WORKSPACE_CONFIG=:4096:8`, disabling cuDNN benchmark, and keeping TF32 disabled completely eliminated discrepancies (7/7 checks passed). This established the strict deterministic execution standard mandated across all GB10, Colab A100/L4, and Mac MPS runs in `AGENTS.md` §4, [Decision D-17](../decisions.md#d-17-frozen-selection-criteria-full-drift-coverage-confirmation-repeats-and-colab-compute-protocol), and [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture).
+> - **Execution Validation:** The preliminary 630-trajectory estimate below was historical; in [Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b) and [Decision D-19](../decisions.md#d-19-selection-of-stage-b-family-representatives-and-completion-of-step-6a), Stage B was executed at 1,050 trajectories across GB10 and Colab A100 with zero failures and verified hash parity.
+
 5 November 2026. Additional implementation evidence at the start of Step 5.
 Step 4 remains owner-closed. This is not a recipe-selection result.
 

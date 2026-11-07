@@ -1,83 +1,52 @@
-# CIFAR full inventory option
+# Archival Record: CIFAR Full Inventory Architecture
 
-4 November 2026. Owner direction: use the data more fully, settle the split design
-and move to CNN recipe validation. The class scope still needs confirmation.
+Date: 4 November 2026. **Historical Design Note.**
 
-## Separate data allocation from a controlled experiment
+> [!NOTE]
+> **Architectural Contribution:**
+> This document records the conceptual design that separated fixed data allocation from condition-specific drift sampling. The principle established here—assigning every eligible training image to a single mutually exclusive role (`source_train`, `source_validation`, or `target_inventory`) and official test images to `test_inventory`—became the foundational architecture for the final **[five-class thesis splits](thesis_splits.md)**.
+> 
+> *Status:* The illustrative seven-class allocation in Section 2 was superseded on 4 November 2026 when the five-class design was formally adopted ([Decision D-03](../decisions.md#d-03-cifar-class-scope)).
 
-In each trial, assign every included official training image to source training,
-source validation or target inventory. Reserve all included official test images
-as test inventory. Build each drift condition by drawing matched-size subsets from
-the target and test inventories. Keep the source IDs fixed across conditions.
-An image outside a condition's draw stays in its inventory. It is not moved into
-source training or used to tune settings. Reserve target development evaluation
-within the training inventory before drawing any main pools.
+---
 
-The same fixed source and complete target inventory cannot yield both rho = 0 and
-rho = 1. The first requires only seen types, the second only unseen types. Using
-the entire inventory for each condition would require changing the source or the
-drift definition. A full-inventory run can be a separate scale condition.
+## 1. Decoupling Global Data Allocation from Condition Sampling
 
-## Illustrative allocation with five fine types per class
+In finite benchmark datasets, domain adaptation studies frequently confound drift definitions by redrawing source data or varying validation sets across drift conditions. To guarantee strict experimental isolation, the thesis implements a two-tier inventory architecture:
 
-The following counts use the earlier capacity check. They are a feasible example,
-not an approved split. Reserve 230 source train and 20 validation images for each
-of the two seen types per coarse class. This leaves 250 target-inventory images
-from each seen type and all 500 from each of the three unseen types. Reserve all
-500 official test images per coarse class as test inventory.
+1. **Trial-Level Global Partitioning:**
+   - In each trial $t$, every eligible image is deterministically assigned to exactly one primary role: `source_train`, `source_validation`, or `target_inventory`.
+   - All eligible official test images form `test_inventory`.
+   - Source training and validation IDs remain strictly invariant across all drift conditions within a trial.
+2. **Condition-Specific Matched Sampling:**
+   - Specific drift conditions ($\rho=0$, $\rho=0.6$, $\rho=1$, class-dependent input drift, label shift, posterior shift) are constructed by sampling subsets from the common `target_inventory` and `test_inventory`.
+   - Target images not drawn for a particular condition remain quarantined in the inventory; they are never leaked into source training or used for setting selection.
+   - Target development evaluation sets are reserved within the inventory before drawing any adaptation pools.
 
-| Scope | Source train | Source validation | Target inventory | Official test inventory |
-|---|---:|---:|---:|---:|
-| Current seven coarse classes | 3,220 | 280 | 14,000 | 3,500 |
-| All 20 coarse classes | 9,200 | 800 | 40,000 | 10,000 |
+---
 
-With this allocation, before development reservations, the common maximum across
-rho = 0 and rho = 1 is 500 pool and 200 test images per class, because the seen
-types limit rho = 0. Test counts for other contrasts can use more of the test
-inventory if they do not require these matched sizes. Recompute feasibility after
-reserving development IDs and before selecting budgets. The 20-class option
-changes the classification task, absolute label budgets and training cost. Earlier
-seven-class results stay development evidence for their own task.
+## 2. Historical Seven-Class Allocation (Retired)
 
-## Priority once class scope is fixed
+The original exploratory example evaluated a seven-class allocation across 21,000 eligible images (400 source training, 60 validation, and 500 test images per class):
 
-1. Write and verify the split manifest. Record every image's inventory role,
-   condition-specific draws, class counts and allowed label access.
-2. Validate the source CNN recipe on development data. Record training length,
-   patience, selected epoch and stopping epoch. Use the running source-size
-   check as evidence about the old candidate sizes, not as a reason for another
-   broad size sweep.
-3. Validate the update learning rate and step count on matched equal-weight and
-   concentrated-weight arms, including a small annotation budget. Freeze the
-   recipe and proceed to main training.
+| Role | Total Images | Images per Coarse Class | Allocation Purpose |
+|---|---:|---:|---|
+| **Source Training** | 2,800 | 400 | Frozen source model training |
+| **Source Validation** | 420 | 60 | Early stopping and checkpoint selection |
+| **Seen Target Development** | 280 | 40 | Source transfer validation (seen types) |
+| **Unseen Target Development** | 1,400 | 200 | Source transfer validation (unseen types) |
+| **Main Target Inventory** | 12,600 | 1,800 | Pool from which drift conditions are drawn |
+| **Official Test Inventory** | 3,500 | 500 | Quarantined test evaluation |
 
-## Implemented seven-class allocation
+*Note: This seven-class allocation was retired due to class-balance anomalies in reptiles and compute constraints, leading to the five-class design.*
 
-Keep the current seven coarse classes for CNN recipe validation. Class composition
-remains subject to class-wise checks. For each trial, choose two seen fine types per
-class and allocate 200 training, 30 source-validation and 20 seen-type target
-development images per seen type. Set aside 200 unseen-type target development
-images per class. The remaining training images form the target inventory.
-Keep all official test images in a separate test inventory.
+---
 
-| Role | Images | Images per coarse class |
-|---|---:|---:|
-| Source training | 2,800 | 400 |
-| Source validation | 420 | 60 |
-| Seen target development | 280 | 40 |
-| Unseen target development | 1,400 | 200 |
-| Main target inventory | 12,600 | 1,800 |
-| Official test inventory | 3,500 | 500 |
+## 3. Transition to the Five-Class Thesis Design
 
-The 21,000 eligible IDs have exactly one inventory role. For each shift draw,
-use a 3,500-image pool and a 1,400-image official test subset to keep counts
-constant across shift levels. The 500 pool images per class at rho = 0 use
-all remaining seen images. Each source size was chosen to leave enough
-images for this pool and for both validation and development evaluation.
-The official test inventory is not loaded by the CNN recipe validation.
-
-The seven-class generator option has been retired. Its saved counts and fingerprints remain historical evidence. The current generator implements the [five-class design](thesis_splits.md).
-The first source training check uses the fixed 112 px, 0.003, 200 cap and
-patience 10 recipe, with cosine decay over 30 epochs. It checks the new
-allocation. It does not select the final resolution, source learning rate
-or weighted update steps.
+The inventory architecture formulated above was directly implemented for the five chosen coarse classes in [`thesis_splits.md`](thesis_splits.md) ($N_{\text{total}}=15,000$ images per trial):
+- $N_S = 2,000$ source training images (400 per class; 200 per seen fine type).
+- $N_{\text{val}} = 300$ source validation images (60 per class; 30 per seen fine type).
+- $N_{\text{dev}} = 1,200$ target development images (200 seen + 1,000 unseen).
+- $N_{\text{target\_inv}} = 9,000$ main target inventory images.
+- $N_{\text{test\_inv}} = 2,500$ official test inventory images.

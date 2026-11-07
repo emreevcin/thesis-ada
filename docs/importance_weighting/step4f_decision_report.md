@@ -1,6 +1,12 @@
 # Step 4F — Decision report: weighting rules frozen before Step 5
 
-5 November 2026. For owner approval. Every weighting rule and limitation in one place. Step 5 (update settings) and Step 6 use exactly these rules unless a later owner decision changes them.
+> [!NOTE]
+> **Master Governing Reference for Rules R1–R13 (Unconditionally Closed & Frozen)**
+> - **Closure & Validation:** Closed unconditionally with owner approval following the 2,500-pool label-free reruns of Stage A, 4C, and 4E.
+> - **Frozen Standard Rules (R1–R13):** Establishes the 13 fundamental mathematical and procedural rules of the thesis pipeline (arms, pool reference, mean-one batch loss, `LabelOracle` isolation, R13 true-estimand evaluation, common 8-budget grid).
+> - **Aligned Status:** Incorporates [Decision D-16](../decisions.md#d-16-remove-the-universal-1-pp-rule-evaluate-reliability-and-cnn-effects) (withdrawal of universal 1 pp margin), [Decision D-17](../decisions.md#d-17-frozen-selection-criteria-full-drift-coverage-confirmation-repeats-and-colab-compute-protocol) (primary selection criteria and Colab compute protocol), [Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b) (frozen update recipes), and [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture) (6-stage confirmation sequence).
+
+5 November 2026. Master weighting record. Step 5 (update settings) and Step 6 use exactly these rules unless a later owner decision changes them.
 
 > **Latest owner revision, D-16 (5 November 2026):** the Step 4 formulas,
 > access checks and validation remain closed. Estimator selection is reopened:

@@ -1,5 +1,10 @@
 # CIFAR source size development check
 
+> [!NOTE]
+> **Historical 7-Class Exploration (Pre-Freeze Development Evidence)**
+> This document records the preliminary source size exploration on 4 November 2026 under the archived 7-class configuration (14 seen fine types; 1,120 vs 2,240 vs 3,220 candidates).
+> It has been superseded by the five-class [Source Capacity Protocol](source_capacity_protocol.md) and [Decision D-09](../decisions.md#d-09-source-size-validation-size-and-budget-grid), which froze source training at $N_S = 2,000$ images across five coarse classes to protect the $N_P = 2,500$ target pool.
+
 Historical seven-class development evidence. The 2,240 and 3,220 candidates
 below are not the current five-class allocation. See the [5 November source
 capacity audit](source_capacity_protocol.md) before using these counts.

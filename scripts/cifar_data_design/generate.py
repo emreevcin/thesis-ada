@@ -48,6 +48,7 @@ def draw_group(orders, types, total, offset=0):
 
 
 def build_design(fine, coarse, train_size, trial):
+    """Partition the 5 thesis classes into source, validation, target pool, and test splits."""
     rng = np.random.default_rng(trial)
     designs = {rho: [[] for _ in PARTS] for rho in SHIFT_LEVELS}
     seen_types = {}
@@ -97,6 +98,7 @@ def build_design(fine, coarse, train_size, trial):
 
 
 def verify_and_summarise(designs, fine, coarse, train_size, seen_types):
+    """Verify partition properties and return class/subtype count tuples."""
     rows = []
     reference_source = designs[0.0][:2]
     for rho, parts in designs.items():

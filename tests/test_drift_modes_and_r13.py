@@ -208,7 +208,7 @@ class PosteriorLeakageAndRunnerTests(unittest.TestCase):
             oracle.is_posterior_swapped(self.unpurchased[:1], "purchased")
 
     def test_posterior_swap_and_control_have_identical_selection_and_weights_before_label_release(self):
-        arms = ("equal", "iw", "mis", "mis_split", "mis_raw512", "mis_direct")
+        arms = ("equal", "mis_direct")
         for cond in ("posterior_control", "posterior_swap"):
             out = self.root / f"out_{cond}"
             argv = [

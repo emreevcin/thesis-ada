@@ -1,13 +1,10 @@
 # Independent label-free density-ratio audit
 
-**Latest owner decisions (D-16, D-17):** the audit feeds a common reliability plus
-five-repeat paired CNN development comparison of PCA 8, raw 512 and direct
-ratio estimation (`6960–6964`). No 1 pp benefit/safety gate remains; ten separate repeats
-are used for later frozen confirmation. Under D-17, the label-free audit is now
-completed across all **five development repeats (`6960–6964`)**, and direct logistic
-ratio estimation is integrated into the CNN update runner with calibration tests.
-In the subsequent CNN comparison, **R13 target CNN accuracy is primary**, with
-target CE and this label-free reliability profile reported alongside.
+> [!NOTE]
+> **Audit Status & Empirical Findings (Governing Decisions [D-15](../decisions.md#d-15-reassess-the-density-choice-without-delaying-the-equal-screen) and [D-17](../decisions.md#d-17-frozen-selection-criteria-full-drift-coverage-confirmation-repeats-and-colab-compute-protocol))**
+> - **Execution:** Completed across all **5 development repeats (`6960–6964`)** with 3,060 diagnostic records and zero failed fits.
+> - **Direct Logistic Density-Ratio Performance:** Standardized logistic regression with inner CV regularization selection achieves **99.4% ESS under the null** (vs 95.6% for PCA-8 and 60.8% for Raw-512) while detecting strong drift ($\rho=1.0$) with aggressive focus ($\alpha/\beta = 4.96$ at $B=25$).
+> - **Integration into Thesis Plan:** Direct logistic estimation (`mis_direct`, `mis_split_direct`) was integrated into the runner under D-17 and forms part of the Stage 5 targeted density remedies in [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture).
 
 5 November 2026. Owner requested PCA 8, raw 512 and direct density-ratio
 estimation to be reassessed without assuming PCA 8 wins. No CNN was updated

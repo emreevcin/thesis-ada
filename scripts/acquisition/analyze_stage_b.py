@@ -19,47 +19,24 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from src.figures import (
-    ARM_NAMES,
-    ARMS,
-    DIMENSION,
-    LEARNING_RATE,
-    NEUTRAL,
-    RHO,
-    SEEN,
-    SOURCE_SIZE,
-    UNSEEN,
-    UPDATE_RATE,
-    UPDATE_STEPS,
-    WIDTH,
-)
+from src.figures import ACQUISITION, NEUTRAL, UNSEEN, WIDTH
+from src.select import FAMILY_OF
 
-# Color specifications from docs/figure_style.md
+# Color specifications from docs/figure_style.md with fallbacks
 METHOD_COLORS = {
-    "random": "#000000",           # black
-    "margin": "#D55E00",           # vermillion
-    "least_confidence": "#E66101", # darker vermillion / orange
-    "entropy": "#FDB863",          # lighter vermillion / peach
-    "k_center_source": "#009E73",  # green
-    "k_center_pool": "#2CA25F",    # emerald green
-    "kmeans": "#66C2A4",           # light green
-    "typiclust": "#0072B2",        # blue
-    "badge": "#CC79A7",            # pink
-    "clue": "#E69F00",             # orange
+    "random": "#000000",
+    "margin": "#D55E00",
+    "least_confidence": "#E66101",
+    "entropy": "#FDB863",
+    "k_center_source": "#009E73",
+    "k_center_pool": "#2CA25F",
+    "kmeans": "#66C2A4",
+    "typiclust": "#0072B2",
+    "badge": "#CC79A7",
+    "clue": "#E69F00",
 }
-
-METHOD_FAMILIES = {
-    "random": "baseline",
-    "least_confidence": "uncertainty",
-    "margin": "uncertainty",
-    "entropy": "uncertainty",
-    "k_center_source": "coverage",
-    "k_center_pool": "coverage",
-    "kmeans": "coverage",
-    "typiclust": "coverage",
-    "badge": "hybrid",
-    "clue": "hybrid",
-}
+for m, c in ACQUISITION.items():
+    METHOD_COLORS.setdefault(m, c)
 
 BUDGET_TICKS = [25, 125, 250, 500, 1000, 1500, 2000]
 POOL_SIZE = 2500
@@ -102,7 +79,7 @@ def collect_evaluations(stage_b_dir: Path) -> pd.DataFrame:
                 "repeat": repeat,
                 "rho": rho,
                 "method": method,
-                "family": METHOD_FAMILIES.get(method, "unknown"),
+                "family": FAMILY_OF.get(method, "unknown"),
                 "budget": budget,
                 "pool_fraction": budget / POOL_SIZE,
                 "step0_target_acc": e0.get("target_accuracy", float("nan")),
@@ -341,7 +318,6 @@ def main():
     parser.add_argument("--figures-out", type=Path, default=Path("figures/acquisition"))
     args = parser.parse_args()
 
-    args.summaryOut = args.summary_out
     args.figures_out.mkdir(parents=True, exist_ok=True)
     args.summary_out.mkdir(parents=True, exist_ok=True)
 

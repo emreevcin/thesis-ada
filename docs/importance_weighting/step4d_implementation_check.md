@@ -1,5 +1,11 @@
 # Step 4D — Final implementation check
 
+> [!NOTE]
+> **Implementation Closure & Data Isolation Verification**
+> - **End-to-End Verification:** 41/41 unit and runner tests passed (`tests/test_runner_end_to_end.py`).
+> - **`LabelOracle` Isolation ([Rule R8](step4f_decision_report.md#frozen-rules)):** Guaranteed that unpurchased pool images carry invalid labels and are completely unreachable by selectors, density models, or update routines. Label counts are logged to `label_access.json`.
+> - **Weight-to-Update Integrity:** Verified that ledger weights match per-step batch weights, gradient norms, and parameter displacement exactly.
+
 5 November 2026. Ready for owner review. 41 of 41 tests pass (`python -m pytest tests`).
 
 4A tested the formulas, the loss and the ResNet-18 training loop in isolation. 4D tests the runner's own `main` path: [validate_weighted_update.py](../../scripts/cifar_source_validation/validate_weighted_update.py), run end to end on a CIFAR-format fixture:

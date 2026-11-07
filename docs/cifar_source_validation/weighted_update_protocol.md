@@ -1,12 +1,13 @@
 # Development protocol for the CNN update
 
-> **Latest owner direction, 5 November 2026:** Step 5 uses **five** repeats,
-> both acquired-only and source-plus-acquired, all eight budgets and rho 0/0.6/1.
-> Select with Equal, then check MIS compatibility. The configuration below
-> supersedes the earlier stress-screen launch order. CUDA validation and archive
-> review have been carried out. The **720-trajectory Equal screen is running on
-> GB10**. The owner approved separate recipes per regime in chat. No recipe is
-> frozen yet; MIS compatibility and acquisition robustness have not started.
+> [!NOTE]
+> **Step 5 Execution, Outcome & Frozen Update Recipes (Governing Decision [D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b))**
+> - **Screen Completion:** The Step 5 Equal screen (720 trajectories across 5 repeats `6960–6964`, 3 rhos, 8 budgets, 2 regimes, 3 learning rates) and the targeted 1024-step pilot (54 trajectories) were fully executed on GB10 CUDA FP32 (total 774 trajectories; 7,779 evaluation records).
+> - **Frozen Update Recipes ([Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b)):**
+>   - **`source_plus_acquired` (SPA):** $\text{LR}=0.0003$, 512 optimizer steps, SGD momentum 0.9, weight decay 0.0005, batch 128, constant learning rate, deterministic FP32.
+>   - **`acquired_only` (AO):** $\text{LR}=0.0003$, 512 optimizer steps (identical SGD hyperparameters).
+> - **Primary Metric & Rationale:** Step 5 selection prioritized R13 target accuracy evaluated jointly with cross-entropy, gradient stability, and budget robustness. While $\text{LR}=0.001$ achieved 0.56 pp higher accuracy in SPA, $\text{LR}=0.0003$ had significantly calmer gradient dynamics (P95 gradient spike ratio 5.78 vs 10.48; 0% vs 5.8% spikes >10) and lower uncalibrated CE (0.524 vs 0.588), providing safe stability for weighted arms. In AO, $\text{LR}=0.0003 \times 512$ was the global accuracy winner at %87.12 (120/120 valid cells; $\text{LR}=0.003$ crashed at $B=25$).
+> - **Downstream Execution:** Step 5 is owner-closed. Stage B completed 1,050 trajectories under this frozen recipe ([Decision D-19](../decisions.md#d-19-selection-of-stage-b-family-representatives-and-completion-of-step-6a)), and Stage 1 confirmation is actively training across 4 parallel nodes ([Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture)).
 
 ## Equal screen configuration and proposed follow-up
 
@@ -130,7 +131,10 @@ PCA 8 is the current compatibility reference, not the predeclared audit winner.
 The audit neither blocks the Equal screen nor automatically adds/replaces a
 CNN method. Any downstream change requires a separate owner decision.
 
-## Earlier bounded screen (historical proposal)
+## Earlier bounded screen (historical preliminary proposal)
+
+> [!NOTE]
+> This section preserves the initial 1-repeat exploratory proposal formulated on 5 November 2026 before Step 5 was expanded to the 5-repeat 720-trajectory screen detailed in Section 1 and resolved in [Decision D-18](../decisions.md#d-18-frozen-step-5-update-recipes-and-transition-to-stage-b).
 
 5 November 2026. The owner authorised finding the density and weighted-update
 recipe. This opens the bounded Step 5 comparison alongside the remaining Step

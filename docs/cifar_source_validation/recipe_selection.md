@@ -1,7 +1,10 @@
 # Step 3 — Source CNN recipe selection
 
-4 November 2026. Planned checks for the five-class split. No recipe has been
-selected from this comparison yet.
+> [!NOTE]
+> **Step 3 Closure & Governing Decisions (4 November 2026)**
+> Step 3 was formally closed with owner approval on 4 November 2026:
+> - **[Decision D-07](../decisions.md#d-07-source-learning-rate):** Selected source learning rate $\text{LR}=0.003$ based on lower mean source validation loss (0.2473 vs 0.2537) and substantially faster stopping (mean 18.7 epochs vs 44.3 epochs) across three matched development trials (`6960–6962`).
+> - **[Decision D-08](../decisions.md#d-08-other-source-settings):** Froze ImageNet V1 ResNet-18, 112 px, SGD momentum 0.9, weight decay 0.0005, batch 128, reflection/crop/flip, cosine decay over 480 steps to 0.00003, early stopping patience 10 (200-epoch cap), Mac MPS FP32.
 
 ## Fixed for the first comparison
 

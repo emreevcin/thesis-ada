@@ -1,5 +1,11 @@
 # Archived matched-share comparison by condition and budget
 
+> [!NOTE]
+> **Archival Provenance & Recomputation Record (TR-0083)**
+> - **Recomputation:** Recomputed paired accuracy contrasts across 120 matched cells from the legacy archive (`active_learning_pipeline`) on Mac MPS FP32.
+> - **Matched Share Evidence:** Provided initial empirical motivation for the share hypothesis: under full subpopulation shift ($\rho=1.0$), both MIS arms assigned 30.3% weight to acquired rows (vs 13.5% in Equal) and gained +0.91 pp and +0.87 pp over Equal, while differing by only 0.04 pp from each other.
+> - **Historical Exposure Disclosure:** Section 3 audits the historical test overlap, confirming that historical update-length selection had viewed test accuracy, reinforcing our strict isolation of the official test set in the current thesis pipeline.
+
 4 November 2026. This check recomputes the paired accuracy differences from
 the saved Mac FP32 outputs for [TR-0083](../../../active_learning_pipeline/notes/evidence/cifar_cnn_iw_mac_1104.md).
 It is development evidence for the old seven-class task, with 1,120 source

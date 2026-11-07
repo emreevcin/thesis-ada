@@ -6,7 +6,7 @@ pool row indices.
 
 Families
   uncertainty      least confidence 1 - max p; margin p(1) - p(2) (smallest first); entropy
-                   -sum p log p.  Settles (2009), Active Learning Literature Survey, sec. 3.1.
+                   -sum p log p. Settles (2009), Active Learning Literature Survey, sec. 3.1.
   coverage         k-center greedy core-set, centres starting at the labelled source rows
                    (Sener and Savarese, ICLR 2018); the same from an empty set (pool-only
                    coverage); k-means centre representatives; TypiClust (Hacohen et al., ICML
@@ -20,6 +20,7 @@ Families
                    k-means, the row nearest each centre; UHerding (Bae et al., ICLR 2025):
                    uncertainty-weighted kernel herding with author minimum-labelled-distance
                    bandwidth (`uherding`) and adapted pool-bandwidth variant (`uherding_pool_bw`).
+
 Deviations from the papers: features come from the frozen source CNN (TypiClust uses a
 self-supervised representation); selection is one-shot (no retraining between rounds).
 """
@@ -31,41 +32,63 @@ from sklearn.cluster import KMeans
 
 
 def _top(scores, budget):
+    """Return indices of the `budget` highest scores, breaking ties stably."""
     return np.argsort(-scores, kind="stable")[:budget]
 
 
+def _entropy_scores(probabilities):
+    """Shannon entropy H(p) = - sum_c p_c log(p_c)."""
+    return -(probabilities * np.log(np.clip(probabilities, 1e-300, None))).sum(axis=1)
+
+
+def _margin_scores(probabilities):
+    """Margin difference between the two most probable classes: p_(1) - p_(2)."""
+    ordered = np.sort(probabilities, axis=1)
+    return ordered[:, -1] - ordered[:, -2]
+
+
+def _margin_uncertainty(probabilities):
+    """U(x) = 1 - (p_(1)(x) - p_(2)(x)) in [0, 1] (Bae et al., ICLR 2025, Sec. 3.2)."""
+    return 1.0 - _margin_scores(probabilities)
+
+
 def least_confidence(probabilities, budget):
-    return _top(1 - probabilities.max(1), budget)
+    """Least confidence: select samples with lowest maximum class probability (Settles 2009)."""
+    return _top(1.0 - probabilities.max(axis=1), budget)
 
 
 def margin(probabilities, budget):
-    ordered = np.sort(probabilities, axis=1)
-    return _top(-(ordered[:, -1] - ordered[:, -2]), budget)
+    """Margin sampling: select samples with smallest gap between top two classes (Settles 2009)."""
+    return _top(-_margin_scores(probabilities), budget)
 
 
 def entropy(probabilities, budget):
-    return _top(-(probabilities * np.log(np.clip(probabilities, 1e-300, None))).sum(1), budget)
+    """Entropy sampling: select samples with highest Shannon entropy (Settles 2009)."""
+    return _top(_entropy_scores(probabilities), budget)
 
 
 def k_center(pool_features, budget, centres=None, seed=0):
-    """Greedy k-center: repeatedly take the pool row farthest from all current centres."""
+    """Greedy k-center: iteratively select the pool point farthest from existing centres (Sener & Savarese 2018)."""
     if centres is None or len(centres) == 0:
         first = int(np.random.default_rng(seed).integers(len(pool_features)))
         distance = np.linalg.norm(pool_features - pool_features[first], axis=1)
         chosen = [first]
     else:
-        distance = cdist(pool_features, centres).min(1)
+        distance = cdist(pool_features, centres).min(axis=1)
         chosen = []
+
     distance[chosen] = -np.inf
     while len(chosen) < budget:
         pick = int(np.argmax(distance))
         chosen.append(pick)
         distance = np.minimum(distance, np.linalg.norm(pool_features - pool_features[pick], axis=1))
         distance[chosen] = -np.inf
+
     return np.array(chosen)
 
 
 def _nearest_to_centres(features, centres):
+    """Assign each cluster centre to its nearest available feature row."""
     chosen, distance = [], cdist(centres, features)
     for row in distance:
         row = row.copy()
@@ -75,11 +98,13 @@ def _nearest_to_centres(features, centres):
 
 
 def kmeans_representatives(pool_features, budget, seed=0, sample_weight=None):
+    """Cluster pool features with k-means and pick the nearest point to each centre."""
     model = KMeans(budget, n_init=1, random_state=seed).fit(pool_features, sample_weight=sample_weight)
     return _nearest_to_centres(pool_features, model.cluster_centers_)
 
 
 def typiclust(pool_features, budget, seed=0, neighbours=20):
+    """TypiClust (Hacohen et al., ICML 2022): highest typicality in each k-means cluster."""
     clusters = KMeans(budget, n_init=1, random_state=seed).fit_predict(pool_features)
     chosen = []
     for cluster in range(budget):
@@ -89,13 +114,13 @@ def typiclust(pool_features, budget, seed=0, neighbours=20):
             continue
         distance = cdist(pool_features[members], pool_features[members])
         k = min(neighbours, len(members) - 1)
-        typicality = 1 / (np.sort(distance, axis=1)[:, 1:k + 1].mean(1) + 1e-12)
+        typicality = 1.0 / (np.sort(distance, axis=1)[:, 1:k + 1].mean(axis=1) + 1e-12)
         chosen.append(int(members[np.argmax(typicality)]))
     return np.array(chosen)
 
 
 def badge(pool_features, probabilities, budget, seed=0):
-    r"""k-means++ seeding on hallucinated last-layer gradient embeddings (Ash et al., ICLR 2020).
+    r"""BADGE (Ash et al., ICLR 2020): k-means++ seeding on gradient embeddings.
 
     Factored Kronecker dot-product formulation:
       g_i = p_i - e_{\hat{y}_i} in R^C (gradient of cross-entropy wrt logits)
@@ -104,7 +129,7 @@ def badge(pool_features, probabilities, budget, seed=0):
       ||E_i - E_j||^2 = ||g_i||^2 ||f_i||^2 + ||g_j||^2 ||f_j||^2 - 2 (g_i . g_j) (f_i . f_j)
     Computes exact Euclidean distances with zero CD-dimensional memory allocations.
     """
-    onehot = np.eye(probabilities.shape[1])[probabilities.argmax(1)]
+    onehot = np.eye(probabilities.shape[1])[probabilities.argmax(axis=1)]
     grad = np.asarray(probabilities - onehot, dtype=np.float64)
     feat = np.asarray(pool_features, dtype=np.float64)
     norm_sq = np.sum(grad**2, axis=1) * np.sum(feat**2, axis=1)
@@ -130,7 +155,8 @@ def badge(pool_features, probabilities, budget, seed=0):
 
 
 def clue(pool_features, probabilities, budget, seed=0):
-    weights = -(probabilities * np.log(np.clip(probabilities, 1e-300, None))).sum(1)
+    """CLUE (Prabhu et al., ICCV 2021): weighted k-means with Shannon entropy sample weights."""
+    weights = _entropy_scores(probabilities)
     return kmeans_representatives(pool_features, budget, seed, sample_weight=weights + 1e-12)
 
 
@@ -163,9 +189,8 @@ def maxherding_kernel_and_floor(pool_features, source_features=None, k_nn=15):
 def uherding_author_kernel_and_floor(pool_features, source_features):
     """Original UHerding kernel (Bae et al., ICLR 2025, Sec. 3.2 & Alg. 1).
 
-    Features are L2-normalised to the unit hypersphere. When the labelled set L = source_features
-    is nonempty, the bandwidth h is the minimum positive pairwise Euclidean distance among L:
-    h = min_{s_i != s_j in L, d > 0} ||s_i - s_j||_2, and k(u, v) = exp(-||u - v||_2^2 / h^2).
+    Features are L2-normalised to the unit hypersphere. Bandwidth h is the minimum positive
+    pairwise Euclidean distance among source features: h = min_{s_i != s_j in S, d > 0} ||s_i - s_j||_2.
     """
     if source_features is None or len(source_features) < 2:
         raise ValueError("Original uherding requires at least two labelled source_features rows")
@@ -190,8 +215,8 @@ def lazy_greedy_coverage(kernel, budget, initial_cover=None, weights=None):
     """Lazy submodular greedy maximisation of sum_u w_u max(cover_u, max_{q in Q} kernel_{u,q}).
 
     Because the marginal gain is monotone submodular, a stale gain in the priority queue is a
-    valid upper bound on the current gain (Minoux, 1978). Ties are broken deterministically by
-    lowest pool index `(-gain, j)`. Matches archive `dimension_controls.query_lazy_coverage`.
+    valid upper bound on the current gain (Minoux 1978). Ties are broken deterministically by
+    lowest pool index (-gain, j). Matches archive dimension_controls.query_lazy_coverage.
     """
     kernel = np.asarray(kernel, dtype=np.float64)
     n_pool = len(kernel)
@@ -229,12 +254,6 @@ def maxherding(pool_features, budget, source_features=None):
     return lazy_greedy_coverage(kernel, budget, initial_cover=floor, weights=None)
 
 
-def _margin_uncertainty(probabilities):
-    """U(x) = 1 - (p_(1)(x) - p_(2)(x)) in [0, 1] (Bae et al., ICLR 2025, Sec. 3.2)."""
-    ordered = np.sort(probabilities, axis=1)
-    return 1.0 - (ordered[:, -1] - ordered[:, -2])
-
-
 def uherding(pool_features, probabilities, budget, source_features=None):
     """Faithful original UHerding (Bae et al., ICLR 2025, Alg. 1) with minimum-labelled-distance bandwidth."""
     kernel, floor, _ = uherding_author_kernel_and_floor(pool_features, source_features)
@@ -253,8 +272,12 @@ def select(method, pool_features, probabilities, budget, source_features=None, s
     """Dispatch by method name; returns indices into the pool rows."""
     if method == "random":
         return np.random.default_rng(seed).permutation(len(pool_features))[:budget]
-    if method in ("least_confidence", "margin", "entropy"):
-        return globals()[method](probabilities, budget)
+    if method == "least_confidence":
+        return least_confidence(probabilities, budget)
+    if method == "margin":
+        return margin(probabilities, budget)
+    if method == "entropy":
+        return entropy(probabilities, budget)
     if method == "k_center_source":
         return k_center(pool_features, budget, centres=source_features)
     if method == "k_center_pool":

@@ -1,5 +1,11 @@
 # MIS reference density: whole pool versus acquired batch
 
+> [!NOTE]
+> **Primary Empirical Basis for Decision [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)**
+> - **Core Finding:** In synthetic and CIFAR experiments across 21,600 records, fitting reference density $p_A$ on the acquired batch ($B=25$) suffered massive in-sample optimism, inflating acquired weight share $\alpha$ up to $81 \times \beta$ (assigning ~100% weight to acquired rows even under the null).
+> - **Empirical Resolution:** Fitting $p_T$ on the whole unlabelled pool ($N_P=2,500$) completely resolved the collapse: under the null ($\rho=0$), pool-reference $\alpha/\beta$ stayed near $1.00$ ($1.10$ median) and ESS stayed at $97.9\%$ ($8\text{D}$ diagonal). Under drift, $\alpha$ scaled smoothly with shift severity.
+> - **Decision ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)):** $w(x) = \frac{p_T(x)}{(1-\beta)p_S(x) + \beta p_T(x)}$ where $p_T$ is fitted on the whole unlabelled target pool.
+
 5 November 2026. Step 4 check supporting [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool). Weight diagnostic only: no CNN was updated and no accuracy was measured.
 
 ## Why the reference changed

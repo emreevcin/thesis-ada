@@ -109,6 +109,25 @@ def domain_auc(x, s_rows, t_rows, seed):
 MAIN_BUDGETS = (25, 125, 250, 500, 1000, 1500, 2000, 2500)  # D-09 grid on the 2,500-image pool
 
 
+def _find_train_parquet() -> Path:
+    candidates = [
+        *Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
+        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
+    ]
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
+
+
+def _find_run(trial: int) -> Path:
+    lr_root = ROOT / "results/cifar_source_validation/learning_rate"
+    matches = list(lr_root.glob(f"source_split_*_{trial}")) or list(lr_root.glob(f"*_{trial}"))
+    if not matches:
+        raise FileNotFoundError(f"No source split run found for trial {trial}")
+    return matches[0] / "lr_0.003"
+
+
 def load_main(trial, device="mps"):
     """Like load(), but with the main-design 2,500-image pools of a development trial (no labels read).
 
@@ -116,7 +135,7 @@ def load_main(trial, device="mps"):
     """
     from scripts.importance_weighting.check_cifar_density import extract_features, sha256
 
-    run = next((ROOT / "results/cifar_source_validation/learning_rate").glob(f"source_split_*_{trial}")) / "lr_0.003"
+    run = _find_run(trial)
     with np.load(ROOT / f"results/cifar_data_design/thesis/trial_{trial}/split_ids.npz") as manifest:
         source_ids = manifest["source_train"]
         pool_ids = {name: manifest[f"rho_{name}_target_pool"] for name in ("0", "0.6", "1")}
@@ -134,8 +153,7 @@ def load_main(trial, device="mps"):
                 raise ValueError("cached main-pool features do not match")
             features = saved["features"]
     else:
-        parquet = next(Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--"
-                                        "cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"))
+        parquet = _find_train_parquet()
         features = extract_features(parquet, ids, checkpoint, device)
         np.savez(cache, ids=ids, features=features, checkpoint_sha256=sha256(checkpoint))
     position = lambda rows: np.searchsorted(ids, rows)
@@ -149,8 +167,7 @@ def load_for_diagnostics(trial):
 
 
 def load(trial):
-    run = ROOT / f"results/cifar_source_validation/learning_rate"
-    run = next(p for p in run.glob("source_split_*") if p.name.endswith(str(trial))) / "lr_0.003"
+    run = _find_run(trial)
     manifests = ROOT / f"results/cifar_data_design/thesis/trial_{trial}"
     with np.load(manifests / "split_ids.npz") as manifest:
         source_ids = manifest["source_train"]
@@ -166,8 +183,7 @@ def load(trial):
 
 def main():
     config = json.loads((ROOT / "results/summary/importance_weighting/density_reliability/metadata.json").read_text())
-    parquet = next(Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/"
-                                    "snapshots/*/cifar100/train-00000-of-00001.parquet"))
+    parquet = _find_train_parquet()
     weights_rows, classifier_rows, spectrum_rows, audit_rows = [], [], [], []
     for checkpoint in config["checkpoints"]:
         trial = checkpoint["trial"]

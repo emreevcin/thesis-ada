@@ -1,58 +1,65 @@
-# Setup validation queue
+# Archival Record: Step 4 Setup & Validation Queue
 
-5 November 2026. The owner requested continued setup work while GPU capacity is available. Step 4 remains open. Source training settings remain the owner-approved Step 3 recipe.
+Date: 5 November 2026. **Historical Archive.**
 
-## Available evidence and compute
+> [!NOTE]
+> **Execution Status:**
+> This queue was drafted on 5 November 2026 during the transition into Step 4 (GMM density estimation and stability checks). All items listed below were executed and resolved across Step 4 and Step 5:
+> - **[Decision D-08](../decisions.md#d-08-gmm-density-stability-under-covariance-regularisation):** Covariance regularisation analysis.
+> - **[Decision D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool):** Adoption of the entire unlabelled target pool as the reference density ($p_{\text{ref}} = p_T$).
+> - **[Decision D-11](../decisions.md#d-11-primary-density-estimator-pca-8-one-component-diagonal):** Selection of PCA-8 diagonal Gaussian as the primary density model.
+> - **[Decisions D-18 & D-19](../decisions.md#d-18-step-5-update-recipe-screen-and-acquired-only-regime-validation):** Step 5 update recipe selection (SPA Equal $\text{LR}=0.0003 \times 512$ steps; AO Equal $\text{LR}=0.0003 \times 512$ steps).
 
-- Three five-class source checkpoints at LR 0.003 are available for development trials 6960–6962. Reuse these checkpoints.
-- The GB10 reported 0% GPU utilisation and 52 °C at the check. Other users retain GPU contexts. The owner's thermal watcher remains in place. No owner CNN/PACS training process was found.
-- No Mac Python training process was found. The desktop GPU had activity, so the Mac was not described as fully idle.
-- Reviewed the Cloud branch 47ffe157e328a09cebaf6cb2640c64c57200d758. Integrated its GMM diagnostic and formula/access/loss tests without merging the branch wholesale.
-- Twenty-four local tests passed after the source-capacity addition. These include the regression test that rejects a development-evaluation ID before feature extraction, a covariance-floor test and the nested source-size role check. The existing CIFAR probe now checks its role boundary.
-- These are software checks and diagnostics. The full CNN update path and density choice are still open.
+---
 
-## Current bounded diagnostic
+## 1. Context and Available Compute at Check
 
-Use frozen source checkpoints on GB10 in FP32, with TF32 disabled. Extract features once per trial. Fit GMMs on CPU in one process with one numerical-library thread. The source fit uses all 2,000 source training rows. The allowed input development pools contain 2,000 rows each. The official test and development evaluation rows are excluded.
+At the opening of Step 4:
+- Three five-class source checkpoints at learning rate 0.003 were validated for development trials `6960–6962`.
+- GB10 was verified idle (0% GPU utilization, 52 °C thermal state, background watcher running).
+- Software integration: Unit and regression test suite expanded to 24 local tests, verifying data access isolation, covariance floors, and split integrity.
+- Methodological boundary: GMM fits and software diagnostics were executed on frozen source features; full CNN update dynamics and weighting were addressed sequentially.
 
-| Factor | Values |
+---
+
+## 2. Completed GMM Diagnostic Specification
+
+The bounded diagnostic battery evaluated density behavior across frozen ResNet-18 features on GB10 (FP32, TF32 disabled, CPU-based scikit-learn GMM fits with single-thread libraries):
+
+| Factor | Parameter Grid |
 |---|---|
-| Development source checkpoints | 6960, 6961, 6962 |
-| Acquired absolute counts | 25, 125 |
-| Input conditions | rho 0, 0.6, 1 |
-| PCA dimensions | 8, 16, 32 |
-| Components | 1, 2, 4 |
-| Covariance | diagonal, full |
-| Density fit seeds | 0, 1, 2 |
-| Random acquired draws | 10 |
-| Held-out acquired-density probe | 200 pool rows, disjoint from the acquired batch |
+| **Development checkpoints** | `6960`, `6961`, `6962` |
+| **Source sample size** | All 2,000 source training rows |
+| **Acquired sample size** | $B \in \{25, 125\}$ |
+| **Drift conditions** | $\rho \in \{0, 0.6, 1.0\}$ |
+| **PCA dimensions** | 8, 16, 32 |
+| **Components** | 1, 2, 4 |
+| **Covariance structures** | Diagonal, Full |
+| **Fit seeds & draws** | 3 fit seeds $\times$ 10 random draws = 30 fits per setting |
+| **Held-out probe** | 200 pool rows disjoint from the acquired batch |
 
-This produces 3,240 setting/draw/seed records per checkpoint. The 128-row shuffled batches are a diagnostic using the source batch size. They do not freeze the update batch size or replace ESS logging inside the future CNN update.
+*Total volume: 3,240 records per checkpoint (9,720 records per screen, 38,880 across four regularisation levels; reported in [TR-0084](../importance_weighting/gmm_density_stability.md)).*
 
-Record convergence, occupancy, fit/probe log likelihood, acquired loss share, global/group/batch concentration and failures. Record IW raw source-ratio mean because IW's realised acquired share can differ from the count share.
+### Core Metrics Recorded
+- EM convergence status and smallest component occupancy.
+- In-sample vs. held-out log likelihood gap (evaluating small-sample overfitting).
+- Realised acquired loss share ($\alpha$) and effective sample size share ($\text{ESS} / N$) for full update and per optimizer step.
 
-Compare likelihoods within the same dimension. Across dimensions, use stability and downstream weight behaviour. Do not pick the final density setting from final-test accuracy or impose an arbitrary ESS threshold.
+---
 
-The GB10 feature results form their own FP32 diagnostic. Do not pool them with older Mac 800-source probe results as one matched comparison. Record feature, checkpoint and code hashes.
+## 3. Historical Action Queue & Eventual Resolutions
 
-## Next decisions in order
+The queue items below guided the sequential execution of Steps 4 and 5:
 
-> Superseded on 5 November 2026 by the owner-approved Step 4 plan (4A–4F, see `PLAN.md`) and by
-> [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool). The MIS reference now fits its
-> density on the whole pool. The "pool-numerator candidate" in item 6 is therefore the reference, not
-> a separate proposal. The list below is kept as the record of the earlier queue.
-
-The matched four-ridge density screen is complete (38,880 records). See
-[TR-0084](gmm_density_stability.md). The owner then requested the
-[source-capacity audit](../cifar_source_validation/source_capacity_protocol.md)
-before launching weighted updates. The update runner is prepared; its training
-waits for this source-size evidence. Frozen source manifests remain intact.
-
-1. Review actual GMM outputs. Decide which dimensions/covariances have adequate held-out behaviour at the smallest intended budget. Preserve failed fits.
-2. Produce an image-ID weight ledger for the selected setting and independently reconstruct group sums, alpha and ESS.
-3. Define the zero-total-weight batch policy and trace actual CNN loss, gradient and optimiser steps. Keep repeated exposures and BatchNorm policy explicit.
-4. Prepare the Step 5 update comparison using development data. Compare a small learning-rate/length set on Equal and a concentrated-weight arm, then check the chosen recipe on all four reference arms. Reuse saved evidence where the inputs and settings match.
-5. Validate small, 250-label and high-budget updates. The development input pool contains 2,000 rows. It cannot directly validate the 2,500-label main endpoint. Keep that limit visible.
-6. After owner review closes the required stages, run development acquisition and weighting baselines. A pool-numerator or cross-fit candidate remains a separate proposal.
-
-The known formula fixtures, current GMM diagnostic and density estimator decision belong to Step 4. A source recipe does not by itself establish a stable weighted-update recipe.
+1. **Review GMM outputs across dimensions and covariances:**  
+   *Resolution:* Full covariance suffered severe held-out degradation at small budgets ($B=25$). Single-component diagonal Gaussian was selected ([Decision D-11](../decisions.md#d-11-primary-density-estimator-pca-8-one-component-diagonal)).
+2. **Weight ledger and diagnostic reconstruction:**  
+   *Resolution:* Implemented in [`src/weights.py`](../../src/weights.py) with exact Kish ESS, group-level ESS, and step-level tracking ([`check_ess_behaviour.py`](../../scripts/importance_weighting/check_ess_behaviour.py)).
+3. **Zero-weight batch policy and BatchNorm protocol:**  
+   *Resolution:* Verified in Step 4D; frozen BatchNorm policy adopted for domain update stability.
+4. **Step 5 update recipe comparison:**  
+   *Resolution:* Executed on 774 trajectories (720-trajectory Equal screen + 54-trajectory pilot); frozen under [Decision D-18](../decisions.md#d-18-step-5-update-recipe-screen-and-acquired-only-regime-validation).
+5. **Budget scaling and validation:**  
+   *Resolution:* Extended from initial development pool (2,000) to common fractional 8-budget grid on main pool (2,500) under [Decision D-20](../decisions.md#d-20-final-thesis-experiment-plan-8-confirmation-repeats-7-acquisition-candidates-6-stage-sequence-3-device-execution-and-unified-codebase-architecture).
+6. **Pool reference vs. acquired reference:**  
+   *Resolution:* Pool reference was adopted as the reference density ([Decision D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)).
