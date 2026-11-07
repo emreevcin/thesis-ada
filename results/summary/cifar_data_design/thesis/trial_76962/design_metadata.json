@@ -1,0 +1,59 @@
+{
+  "trial": 76962,
+  "role": "confirmation",
+  "parquet_sha256": {
+    "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+    "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+  },
+  "shift_levels": [
+    0.0,
+    0.6,
+    1.0
+  ],
+  "inventory_counts": {
+    "source_train": 2000,
+    "source_validation": 300,
+    "target_development_seen": 200,
+    "target_development_unseen": 1000,
+    "target_inventory": 9000,
+    "test_inventory": 2500
+  },
+  "classes": {
+    "1": "Fish",
+    "2": "Flowers",
+    "6": "Furniture",
+    "7": "Insects",
+    "15": "Reptiles"
+  },
+  "seen_fine_types": {
+    "Fish": [
+      1,
+      73
+    ],
+    "Flowers": [
+      54,
+      70
+    ],
+    "Furniture": [
+      25,
+      94
+    ],
+    "Insects": [
+      14,
+      18
+    ],
+    "Reptiles": [
+      27,
+      93
+    ]
+  },
+  "class_dependent_unseen_shares": {
+    "Fish": 0.9,
+    "Flowers": 1.0,
+    "Furniture": 0.0,
+    "Insects": 0.4,
+    "Reptiles": 0.7
+  },
+  "label_shift_changed_class": "Furniture",
+  "split_ids_sha256": "7f2a04dbd8d44a27f3b868d837d530b014b1ce1c5ce8ff88838fc80bc913e820"
+}

@@ -26,14 +26,18 @@ pipeline uses ResNet-18 only.
    - α = acquired (target) images' share of the total training weight; β = n_A / N, their count share
      (Ben-David et al. 2010, Theorem 3).
    - IW = classic importance weighting (source rows p_T/p_S, acquired rows 1).
-   - The MIS reference uses separate GMMs fitted on source training features and acquired target features.
-     Use the actual counts of those two groups in the balance formula. See [MIS reference](docs/scope.md#mis-reference).
+   - The MIS reference uses separate GMMs fitted on source training features (p_S) and on the whole
+     unlabelled target pool (p_T): w = p_T / [(1−β) p_S + β p_T] on source and acquired rows. The platform
+     fits its reference density on all post-drift data; it has no acquisition step. The pool is the analogue
+     here. Never fit the reference density on the acquired batch alone. Use the actual counts of the
+     source and acquired groups for β. See [MIS reference](docs/scope.md#mis-reference) and decision D-10.
    - ESS = (Σw)² / Σw² and ESS share = ESS / N (Kish 1965). Compute these separately from the
      density ratio, on the final full-update weights and the weights used in each optimiser step.
      Record the realised target weight share at each step.
 5. **Small, readable code.** Plain functions, flat modules, docstrings that state the formula and its source.
 6. **Uncertainty.** Paired differences over repeats with 95 % t intervals; budgets on the x-axis as % of the pool
-   with label counts beside them; mean + 95 % CI bands; fixed colours per method.
+   with label counts beside them; mean + 95 % CI bands; fixed colours per method. Every thesis figure follows
+   [the figure style](docs/figure_style.md) and is drawn with `src/figures.py`.
 7. **Commits.** Small commits per approved step, made when the owner asks. Never commit data, model weights or
    large result files (see `.gitignore`); results live under `results/` and are summarised in tracked CSV/JSON.
 
@@ -51,12 +55,13 @@ pipeline uses ResNet-18 only.
   by exact PID, never change fans, clocks or power limits, keep the thermal watcher (tmux `al0073`, window `thermal`)
   running, respect `~/al_runs/STOP`, never handle credentials. Throughput does not rise with parallel jobs.
 - **Mac (M3 Pro, MPS):** analyses and FP32 runs; one comparison never mixes machines or precisions.
-- **Claude Cloud sessions:** for independent reviews and CPU work where available. Verify the hardware before scheduling compute.
+- **Google Colab (CUDA GPUs: A100, L4, G4, T4):** every Colab run must verify and record the exact git commit, dataset parquet and source-checkpoint SHA-256 hashes, deterministic FP32 execution (`TF32=False`, `cudnn.benchmark=False`, `torch.use_deterministic_algorithms(True)`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`), and exact GPU device identity (`nvidia-smi` and PyTorch device name) before training. Measure and record wall time per trajectory and Compute Units (CCU) consumed from a small matched benchmark before launching large screens. Write outputs to persistent storage with trajectory-level resume (`complete.json` / `failure.json` skip-on-restart) so interrupted sessions lose no completed work. When distributing a multi-repeat stage between Colab and GB10, allocate only complete repeat blocks (all compared arms, conditions and budgets of a repeat on the same device) and verify cross-device compatibility first.
+- **Cloud / subagent sessions:** for independent reviews and CPU work where available. Verify the hardware before scheduling compute.
 
 ## 5. Layout
 
 ```
-CLAUDE.md, PLAN.md       rules and the step plan (PLAN.md records each step's outcome)
+CLAUDE.md, AGENTS.md, PLAN.md  rules and the step plan (PLAN.md records each step's outcome)
 src/                     data.py, train.py, select.py, weights.py, evaluate.py
 scripts/<topic>/         runnable scripts grouped by broad research topic
 tests/                   known-answer tests for every formula and split

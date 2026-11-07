@@ -1,0 +1,733 @@
+{
+  "scanned_files": 3560,
+  "archive_named_trials_and_seeds": [
+    10,
+    12,
+    14,
+    17,
+    20,
+    21,
+    25,
+    30,
+    40,
+    43,
+    50,
+    53,
+    80,
+    81,
+    85,
+    89,
+    95,
+    100,
+    159,
+    200,
+    201,
+    321,
+    790,
+    864,
+    1000,
+    1001,
+    3001,
+    4900,
+    5600,
+    6900,
+    6905,
+    6910,
+    6920,
+    6922,
+    6930,
+    6960,
+    6961,
+    6962,
+    6963,
+    6964,
+    6965,
+    6966,
+    6967,
+    6968,
+    6969,
+    6970,
+    6980,
+    6990,
+    6991,
+    6992,
+    6995,
+    8462
+  ],
+  "archive_69xx_found_in_code_and_docs": [
+    6900,
+    6901,
+    6902,
+    6903,
+    6904,
+    6905,
+    6906,
+    6907,
+    6908,
+    6909,
+    6910,
+    6913,
+    6919,
+    6920,
+    6921,
+    6922,
+    6923,
+    6924,
+    6925,
+    6926,
+    6927,
+    6928,
+    6929,
+    6930,
+    6932,
+    6934,
+    6939,
+    6940,
+    6949,
+    6950,
+    6951,
+    6952,
+    6954,
+    6955,
+    6959,
+    6960,
+    6961,
+    6962,
+    6963,
+    6964,
+    6965,
+    6966,
+    6967,
+    6968,
+    6969,
+    6970,
+    6979,
+    6980,
+    6989,
+    6990,
+    6991,
+    6992,
+    6994,
+    6995,
+    6999
+  ],
+  "confirmation_trials_reserved": [
+    76960,
+    76961,
+    76962,
+    76963,
+    76964,
+    76965,
+    76966,
+    76967,
+    76968,
+    76969
+  ],
+  "confirmation_overlap_with_archive": [],
+  "confirmation_trials": [
+    {
+      "trial": 76960,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          1,
+          91
+        ],
+        "Flowers": [
+          54,
+          92
+        ],
+        "Furniture": [
+          5,
+          94
+        ],
+        "Insects": [
+          14,
+          24
+        ],
+        "Reptiles": [
+          27,
+          29
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.0,
+        "Flowers": 0.4,
+        "Furniture": 0.7,
+        "Insects": 0.9,
+        "Reptiles": 1.0
+      },
+      "label_shift_changed_class": "Fish",
+      "split_ids_sha256": "9462407e102ea17b289cabce5f79f81fad6aeb80e14e59553d5ea8cbba3999b4"
+    },
+    {
+      "trial": 76961,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          32,
+          67
+        ],
+        "Flowers": [
+          70,
+          92
+        ],
+        "Furniture": [
+          25,
+          84
+        ],
+        "Insects": [
+          14,
+          24
+        ],
+        "Reptiles": [
+          29,
+          44
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 1.0,
+        "Flowers": 0.0,
+        "Furniture": 0.4,
+        "Insects": 0.7,
+        "Reptiles": 0.9
+      },
+      "label_shift_changed_class": "Flowers",
+      "split_ids_sha256": "786e6ad7d149558b89d9d1429adb2419405e8f71e458b198b007005405ae28bd"
+    },
+    {
+      "trial": 76962,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          1,
+          73
+        ],
+        "Flowers": [
+          54,
+          70
+        ],
+        "Furniture": [
+          25,
+          94
+        ],
+        "Insects": [
+          14,
+          18
+        ],
+        "Reptiles": [
+          27,
+          93
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.9,
+        "Flowers": 1.0,
+        "Furniture": 0.0,
+        "Insects": 0.4,
+        "Reptiles": 0.7
+      },
+      "label_shift_changed_class": "Furniture",
+      "split_ids_sha256": "7f2a04dbd8d44a27f3b868d837d530b014b1ce1c5ce8ff88838fc80bc913e820"
+    },
+    {
+      "trial": 76963,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          1,
+          32
+        ],
+        "Flowers": [
+          82,
+          92
+        ],
+        "Furniture": [
+          25,
+          94
+        ],
+        "Insects": [
+          6,
+          7
+        ],
+        "Reptiles": [
+          44,
+          78
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.7,
+        "Flowers": 0.9,
+        "Furniture": 1.0,
+        "Insects": 0.0,
+        "Reptiles": 0.4
+      },
+      "label_shift_changed_class": "Insects",
+      "split_ids_sha256": "330b58e49ec7245b05a9168a611b3049d4b18ea34f1b3cb4a012f6f7c6e3a4a9"
+    },
+    {
+      "trial": 76964,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          1,
+          67
+        ],
+        "Flowers": [
+          70,
+          92
+        ],
+        "Furniture": [
+          25,
+          84
+        ],
+        "Insects": [
+          14,
+          18
+        ],
+        "Reptiles": [
+          44,
+          78
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.4,
+        "Flowers": 0.7,
+        "Furniture": 0.9,
+        "Insects": 1.0,
+        "Reptiles": 0.0
+      },
+      "label_shift_changed_class": "Reptiles",
+      "split_ids_sha256": "11065c9ff53b8f2fc14f1201778869575d695f894ab3091bad3ba7a2dd9481dc"
+    },
+    {
+      "trial": 76965,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          32,
+          73
+        ],
+        "Flowers": [
+          70,
+          82
+        ],
+        "Furniture": [
+          25,
+          84
+        ],
+        "Insects": [
+          7,
+          24
+        ],
+        "Reptiles": [
+          44,
+          93
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.0,
+        "Flowers": 0.4,
+        "Furniture": 0.7,
+        "Insects": 0.9,
+        "Reptiles": 1.0
+      },
+      "label_shift_changed_class": "Fish",
+      "split_ids_sha256": "28c7e7d549b09b00fe63b87186037bec8c3057bf3f1ea7c0aa1f632fdab692ae"
+    },
+    {
+      "trial": 76966,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          32,
+          67
+        ],
+        "Flowers": [
+          62,
+          70
+        ],
+        "Furniture": [
+          25,
+          94
+        ],
+        "Insects": [
+          6,
+          18
+        ],
+        "Reptiles": [
+          27,
+          29
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 1.0,
+        "Flowers": 0.0,
+        "Furniture": 0.4,
+        "Insects": 0.7,
+        "Reptiles": 0.9
+      },
+      "label_shift_changed_class": "Flowers",
+      "split_ids_sha256": "4b6c7dd1c2339f9d2dff3db8e701915168de25d008593350de71ff92172bbef3"
+    },
+    {
+      "trial": 76967,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          32,
+          73
+        ],
+        "Flowers": [
+          82,
+          92
+        ],
+        "Furniture": [
+          20,
+          94
+        ],
+        "Insects": [
+          6,
+          7
+        ],
+        "Reptiles": [
+          27,
+          78
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.9,
+        "Flowers": 1.0,
+        "Furniture": 0.0,
+        "Insects": 0.4,
+        "Reptiles": 0.7
+      },
+      "label_shift_changed_class": "Furniture",
+      "split_ids_sha256": "cb99c33d853dd117f0ea25430402c06132a6e09818400dc4a2b3b2934c9d44ed"
+    },
+    {
+      "trial": 76968,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          1,
+          91
+        ],
+        "Flowers": [
+          62,
+          92
+        ],
+        "Furniture": [
+          5,
+          25
+        ],
+        "Insects": [
+          7,
+          24
+        ],
+        "Reptiles": [
+          44,
+          78
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.7,
+        "Flowers": 0.9,
+        "Furniture": 1.0,
+        "Insects": 0.0,
+        "Reptiles": 0.4
+      },
+      "label_shift_changed_class": "Insects",
+      "split_ids_sha256": "f24b5cea0ec269bbb00e3eff92df8976af0569f3766957c9082215baeac1cfbc"
+    },
+    {
+      "trial": 76969,
+      "role": "confirmation",
+      "parquet_sha256": {
+        "train": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+        "test": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+      },
+      "shift_levels": [
+        0.0,
+        0.6,
+        1.0
+      ],
+      "inventory_counts": {
+        "source_train": 2000,
+        "source_validation": 300,
+        "target_development_seen": 200,
+        "target_development_unseen": 1000,
+        "target_inventory": 9000,
+        "test_inventory": 2500
+      },
+      "classes": {
+        "1": "Fish",
+        "2": "Flowers",
+        "6": "Furniture",
+        "7": "Insects",
+        "15": "Reptiles"
+      },
+      "seen_fine_types": {
+        "Fish": [
+          32,
+          67
+        ],
+        "Flowers": [
+          82,
+          92
+        ],
+        "Furniture": [
+          20,
+          94
+        ],
+        "Insects": [
+          7,
+          24
+        ],
+        "Reptiles": [
+          29,
+          44
+        ]
+      },
+      "class_dependent_unseen_shares": {
+        "Fish": 0.4,
+        "Flowers": 0.7,
+        "Furniture": 0.9,
+        "Insects": 1.0,
+        "Reptiles": 0.0
+      },
+      "label_shift_changed_class": "Reptiles",
+      "split_ids_sha256": "0e2a96a7f9d24044d046f9bc54e7f559d25053c554faca2b40b5931b9944d285"
+    }
+  ],
+  "rotation_counts_per_class": {
+    "Fish": 2,
+    "Flowers": 2,
+    "Furniture": 2,
+    "Insects": 2,
+    "Reptiles": 2
+  },
+  "source_train_size": 2000,
+  "cross_dev_conf_source_overlap_median": 315.5,
+  "cross_dev_conf_source_overlap_min": 77,
+  "cross_dev_conf_source_overlap_max": 560,
+  "within_conf_source_overlap_median": 313.0,
+  "within_conf_source_overlap_min": 77,
+  "within_conf_source_overlap_max": 564
+}

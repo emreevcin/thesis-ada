@@ -3,7 +3,7 @@
 Proposed checks for owner review. The calculations below define expected
 outputs. Evidence from the implementation is pending.
 
-Here $p_T$ denotes the full unlabelled pool and $p_A$ the acquired subset,
+Here $p_T$ denotes the density of the full unlabelled pool and $p_A$ the sampling density of the acquired rows. The MIS reference fits only $p_S$ and $p_T$ ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)),
 as in the [scope's MIS reference](../scope.md#mis-reference).
 
 ## Weighting estimand and assumptions
@@ -23,7 +23,7 @@ and no additional weight transformation.
 |---|---|
 | Equal | $(1-\beta)R_S+\beta R_A$. This is the risk of the source and acquired mixture. The actual count share $\beta$ determines the contribution of each group. |
 | Source IW | $(1-\beta)R_T+\beta R_A$ if source covers the target in the weighting feature space and the expected loss conditional on those features agrees between source and target. Only the source term is corrected. The acquired term retains the selection distribution. |
-| Platform MIS | $R_A$ if the mixture covers the acquired distribution and its conditional expected loss agrees with the acquired conditional expected loss wherever $p_A>0$. Use $p_A$ in the numerator and the actual source–acquired mixture in the denominator. |
+| MIS reference | $R_T$ if source covers the pool, the acquired rows are drawn from $p_T$ (Random acquisition), and the expected loss conditional on the features agrees between source and pool. Use $p_T$ in the numerator and $(1-\beta)p_S+\beta p_T$ in the denominator. For selective acquisition $p_A\ne p_T$, and the training risk is only an approximation to $R_T$. |
 | MIS split | $(1-\alpha)\bar L_S+\alpha\bar L_A$ on the observed data, with $\alpha$ taken from the final MIS weights. This is the group-uniform control for the MIS share. Its population interpretation is a mixture of the two group risks for a given share. |
 
 The CNN sees images while the densities use fixed features. A shared label
@@ -36,27 +36,32 @@ establish a risk identity. Scope conclusions to the empirical comparison
 when the assumptions are doubtful. Record any clipping or other transform
 that changes the weighting objective. See the [literature review](literature_review.md#four-reference-arms).
 
-For deterministic top-k, the selected subset has an empirical distribution
-and can supply the acquired GMM. Items outside that subset have zero
-inclusion probability under the fixed design. An acquired GMM therefore
-does not establish that the selected labels represent the full pool or
-enable inverse-probability correction on its own.
+For deterministic top-k, items outside the selected subset have zero
+inclusion probability under the fixed design. The acquired rows then do
+not follow $p_T$, and the MIS denominator mis-states their sampling
+density. Neither the pool density nor a density fitted on the selected
+images establishes that the selected labels represent the full pool, or
+enables inverse-probability correction on its own. An earlier version fitted
+the reference on the acquired batch; see the [pool-reference check](pool_reference_check.md)
+for why that variant fails at 25 images.
 
-Add a two-bin test with source, target-pool and acquired probabilities
-$(0.5,0.5)$, $(0.2,0.8)$ and $(0.9,0.1)$. Set $\beta=0.5$ and use a
-fixed loss of zero in the first bin and one in the second. Exact weighting
-gives expected losses 0.30 for Equal, 0.45 for Source IW and 0.10 for MIS.
-The common target risk is 0.80. The test checks which risk each formula
-produces even when densities and arithmetic are exact.
+Add a two-bin test with source and target-pool probabilities $(0.5,0.5)$
+and $(0.2,0.8)$. Set $\beta=0.5$ and use a fixed loss of zero in the first
+bin and one in the second. The target risk is 0.80.
+- **Random acquisition** ($p_A=p_T$): exact weighting gives 0.65 for Equal, 0.80 for Source IW and 0.80 for MIS.
+- **Selective acquisition** ($p_A=(0.9,0.1)$): Equal 0.30, Source IW 0.45, MIS $0.3\times16/13=0.369$. The superseded acquired-density variant gives 0.10, which is $R_A$.
+
+The test checks which risk each formula produces even when the densities
+and arithmetic are exact.
 
 ## Checks and evidence
 
 | Check | How to run it | Evidence the owner can verify |
 |---|---|---|
-| 1. Data access | Give the weighting stage only ID-keyed features from the frozen source CNN. Use one common extraction procedure with the model in evaluation mode. Fit the source density on source training features. Fit the acquired density on selected IDs and, for the pool estimate, use unlabelled pool features. Test that the loader rejects official-test and development-evaluation IDs. Run it with target label fields absent and with changed dummy label fields at the input boundary. Freeze acquisition IDs before labels are available. | For each fit, show the role, image count, manifest and checkpoint hashes. Show that the weighting inputs and outputs stay identical when dummy labels change. The selection and weighting path cannot read target labels. |
+| 1. Data access | Give the weighting stage only ID-keyed features from the frozen source CNN. Use one common extraction procedure with the model in evaluation mode. Fit the source density on source training features and the target density on unlabelled pool features. Do not fit a density on the selected IDs alone. Test that the loader rejects official-test and development-evaluation IDs. Run it with target label fields absent and with changed dummy label fields at the input boundary. Freeze acquisition IDs before labels are available. | For each fit, show the role, image count, manifest and checkpoint hashes. Show that the weighting inputs and outputs stay identical when dummy labels change. The selection and weighting path cannot read target labels. |
 | 2. Known answers and numeric edge cases | Run the three-row example below against the actual weighting functions. Add equal densities, zero acquired density, large negative log densities and a constant shift to all log densities. Check invariance to row reordering and joint scaling of densities. An empty group, a row with an undefined ratio, or a zero-total-weight optimiser batch must have an explicit, tested policy. | Expected and actual values side by side. Use float64 for the independent calculation. Fix the test tolerance before running, including a separate tolerance for FP32 integration. |
 | 3. GMM fit and ratio quality | On frozen development features, compare a small set of feature dimensions, component counts and covariance structures. If using PCA or scaling, fit one shared transform on permitted features and record its fit IDs. Refit across seeds and data subsets at the intended smallest label counts. Where sample sizes support it, score held-out rows from the distribution the model claims to fit. Use the same feature dimension for likelihood comparisons. Use stability of the final weights and held-out coverage to compare dimensions. | For each fit show sample size, dimension, components, covariance type and regularisation, convergence, component occupancy and fit failures. Compare held-out log likelihood where available, ratio tails, rank stability, acquired share and ESS across refits. If a split leaves too few acquired images, show the limitation and use repeated development draws to assess stability. A fallback needs its own explicit method label. |
-| 4. IW and MIS distribution mapping | Label the three densities separately. Use $p_T/p_S$ on source rows and raw unit weights on acquired rows for IW. Use $p_A/[(1-\beta)p_S+\beta p_A]$ on both groups for MIS, with $\beta=n_A/(n_S+n_A)$ from unique update IDs. Compute the mixture in log space. Deliberately make $p_A$ and $p_T$ different in the fixture and check that swapping them changes the expected outputs. Check the raw MIS bound $1/\beta$. | Show which fit supplied each density, the two group counts, both formula outputs and a contrast with the intentional density swap. For IW, show low source support and extreme ratios separately. |
+| 4. IW and MIS distribution mapping | Label the three densities separately. Use $p_T/p_S$ on source rows and raw unit weights on acquired rows for IW. Use $p_T/[(1-\beta)p_S+\beta p_T]$ on both groups for MIS, with $\beta=n_A/(n_S+n_A)$ from unique update IDs. Compute the mixture in log space. Check that the runner fits $p_T$ on the pool, not on the acquired rows, and that MIS does not change when a different subset of the pool is acquired. Check the raw MIS bound $1/\beta$. | Show which fit supplied each density, the two group counts, both formula outputs and a contrast with the intentional density swap. For IW, show low source support and extreme ratios separately. |
 | 5. MIS split and ESS | Calculate $\alpha$ from the final MIS weights and reproduce it with constant weights within each group. Calculate $ESS=(\sum w)^2/\sum w^2$ directly from final weights, independently of the density code. Check equal weights, one nonzero weight and invariance to positive rescaling. At the same group totals, split ESS must be at least MIS ESS up to numerical tolerance. | Show count share $\beta$, final weight share $\alpha$, ESS and ESS divided by sample count. A high ESS measures low weight concentration. Check target coverage separately. |
 | 6. Weight ledger | Export one row per update image per arm, joined by image ID. Record source or acquired membership, relevant log densities, raw and final weights, and any clipping or normalisation. Record split, selected IDs, checkpoint, fit and code versions once per run. Independently recompute the aggregate values from the exported rows. | Trace one source and one acquired image from ID to final weight. Counts, totals, $\alpha$ and ESS must reproduce the summary. Mark an unused density as such. |
 | 7. Loss and optimiser-step trace | Use a small CPU integration check through the same loss path intended for the CNN. Recompute the loss, gradient and one parameter change independently. Include batches with no acquired image, with a dominant acquired image and with a short final batch. Verify the weights align with the actual batch IDs after shuffling. Count repeated exposures if the sampler emits them. If a step accumulates several mini-batches, reconstruct the coefficients from their actual loss reductions. | Show the example IDs and effective coefficients, loss denominator, gradient and parameter change. For each optimiser step, save the number of examples, source and acquired counts, sum of coefficients, $\alpha_{\rm step}$, $ESS_{\rm step}$ and $ESS_{\rm step}/n_{\rm step}$. Keep the full-update and step summaries separate. |
@@ -66,18 +71,18 @@ produces even when densities and arithmetic are exact.
 
 Use three synthetic rows. These densities are given values, independent
 of the GMM fitting code. Both source rows and the acquired row use
-the same feature space. Set $\beta=1/3$.
+the same feature space. Set $\beta=1/3$. IW and MIS use the same $p_T$.
 
-| Row | $p_S$ | $p_T$ | $p_A$ | Per-image loss | IW raw | MIS raw | MIS final | MIS split final |
+| Row | $p_S$ | $p_T$ | Per-image loss | IW raw | IW final | MIS raw | MIS final | MIS split final |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Source 1 | 0.4 | 0.2 | 0.1 | 1 | 0.5 | $1/3$ | 0.3 | 0.6 |
-| Source 2 | 0.2 | 0.4 | 0.2 | 2 | 2 | 1 | 0.9 | 0.6 |
-| Acquired 1 | 0.1 | 0.3 | 0.4 | 3 | 1 | 2 | 1.8 | 1.8 |
+| Source 1 | 0.4 | 0.1 | 1 | 0.25 | $1/3$ | $1/3$ | 0.3 | 0.6 |
+| Source 2 | 0.2 | 0.2 | 2 | 1 | $4/3$ | 1 | 0.9 | 0.6 |
+| Acquired 1 | 0.1 | 0.4 | 3 | 1 | $4/3$ | 2 | 1.8 | 1.8 |
 
 Normalise final weights to mean one across the full update. For MIS,
 the final weights sum to 3. The acquired share is $1.8/3=0.6$.
 MIS ESS is $50/23$ and split ESS is $25/11$. The full-data losses are
-2 for equal, $15/7$ for IW, 2.5 for MIS and 2.4 for MIS split.
+2 for equal, $7/3$ for IW, 2.5 for MIS and 2.4 for MIS split.
 
 For one step with Source 1 and Acquired 1, the proposed loss rule for
 uniform mini-batch sampling is $\sum_i w_i\ell_i/n_{\rm step}$,
@@ -121,9 +126,10 @@ Include these checks in the implementation review.
 - The [follow-up Claude Cloud review](https://claude.ai/code/session_018MM6k2G31fd82shpdG1xbh?from=cli&m=0)
   recommended separating the training risk from common held-out scoring
   and confirming the baselines even when no candidate is added.
-  The platform formula intentionally uses the acquired density. Use
-  support of the distribution named in the numerator when stating the
-  balance identity. The project's paired-repeat interval remains the
+  The platform formula fits its reference on all post-drift data; here that
+  is the pool ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)).
+  Use the support of the distribution named in the numerator when stating
+  the balance identity. The project's paired-repeat interval remains the
   primary uncertainty summary.
 
 ## What blocks approval

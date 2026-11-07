@@ -1,0 +1,39 @@
+{
+  "decision": "D-16",
+  "date": "2026-11-05",
+  "status": "planned_not_launched",
+  "development_trials": [
+    6960,
+    6961,
+    6962,
+    6963,
+    6964
+  ],
+  "paired_repeats": 5,
+  "methods": 10,
+  "conditions": 3,
+  "selection_relevant_budgets": [
+    25,
+    125,
+    250,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "trajectories": 1050,
+  "main_confirmation_repeats": 10,
+  "confirmation_ids": null,
+  "confirmation_ids_status": "must reserve outside development and audit prior use before training/test scoring",
+  "universal_practical_margin": null,
+  "official_test_for_selection": false,
+  "density_candidates": [
+    "pca8_diag",
+    "raw512_lw",
+    "direct_logistic"
+  ],
+  "reliability_diagnostic_repeats_already_completed": 3,
+  "proposed_ranking": "equal-cell mean R13 target CE primary; paired target accuracy secondary; owner review before launch",
+  "prior_630_trajectory_plan": "superseded; retained in earlier immutable launch/configuration snapshots",
+  "current_step5_equal_screen_changed": false
+}

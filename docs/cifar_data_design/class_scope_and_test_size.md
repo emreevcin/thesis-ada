@@ -144,4 +144,5 @@ manifest and final recipe still need to be validated.
 - GMM: 25 selected images provide little support for estimating several full
   covariance matrices in 20 dimensions. Validate a simple, regularised model
   in lower dimensions on development data. Log insufficient samples or failed
-  fits. Keep a full-pool density variant separate.
+  fits. (Resolved by [D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool): the MIS
+  reference now fits its density on the whole pool, not on the selected images.)

@@ -1,0 +1,54 @@
+{
+  "pilot": "step5_pilot_1024_20261106",
+  "status": "launched on GB10; owner approved Option 2 on 2026-11-06",
+  "purpose": "targeted evaluation of SPA 1024-step horizon (LR 0.0003 and 0.0001) across 27 matched cells to resolve plateau vs continuous learning before freezing recipe",
+  "trials": [
+    6960,
+    6961,
+    6962
+  ],
+  "rho": [
+    0,
+    0.6,
+    1
+  ],
+  "budgets": [
+    25,
+    500,
+    2500
+  ],
+  "rates": [
+    0.0003,
+    0.0001
+  ],
+  "milestones": [
+    0,
+    1,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "schedule": "constant",
+  "arms": [
+    "equal"
+  ],
+  "regimes": [
+    "source_plus_acquired"
+  ],
+  "trajectories": 54,
+  "code_hashes": {
+    "scripts/cifar_source_validation/run_step5_pilot_1024.sh": "5b585ad638d2ffd96f5ea16bf7489fed973e36bea8cbd94af9b8bbdb74998f3b",
+    "scripts/cifar_source_validation/validate_weighted_update.py": "7b50664035572d89eff308e0f7905325bf652e9765cccff7bf41519d00c17774",
+    "src/weights.py": "3c820026a1a36d67517b661433335aac049670723fb0621a340291e067ec27da",
+    "src/train.py": "e15e8c1d4a0cb6347dcc5b7131e8c5c39f9e0506dc915888bc935c8affa1a867"
+  },
+  "remote_workspace": "/home/emreevcin/al_runs/thesis_ada/step5_pilot_1024_20261106/workspace",
+  "remote_output": "/home/emreevcin/al_runs/thesis_ada/step5_pilot_1024_20261106/pilot",
+  "tmux_window": "al0073:pilot1024"
+}

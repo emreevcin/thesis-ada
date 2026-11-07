@@ -58,7 +58,7 @@ def evaluate(model, x, y, device, *, logits_path=None):
     return loss / len(y), hits / len(y)
 
 
-def train(x, y, val_x, val_y, trial, device, output, rate):
+def train(x, y, val_x, val_y, trial, device, output, rate, *, decay_steps=None, audit=None, stop_file=None):
     torch.manual_seed(trial)
     generator = torch.Generator().manual_seed(trial)
     model = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
@@ -66,7 +66,7 @@ def train(x, y, val_x, val_y, trial, device, output, rate):
     model.to(device)
     optimiser = torch.optim.SGD(model.parameters(), lr=rate, momentum=.9, weight_decay=.0005)
     steps_per_epoch = math.ceil(len(x) / BATCH)
-    decay_steps = DECAY_EPOCHS * steps_per_epoch
+    decay_steps = DECAY_EPOCHS * steps_per_epoch if decay_steps is None else decay_steps
     predictions = output / "source_validation_predictions"
     predictions.mkdir()
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -77,6 +77,8 @@ def train(x, y, val_x, val_y, trial, device, output, rate):
         model.train()
         total_loss = 0.
         for ids in torch.randperm(len(x), generator=generator).split(BATCH):
+            if stop_file is not None and stop_file.exists():
+                raise RuntimeError("Owner compute STOP file is present")
             optimiser.zero_grad()
             scores = model(image_batch(x[ids], generator).to(device))
             loss = F.cross_entropy(scores, y[ids].to(device))
@@ -90,6 +92,12 @@ def train(x, y, val_x, val_y, trial, device, output, rate):
         val_loss, val_accuracy = evaluate(
             model, val_x, val_y, device, logits_path=predictions / f"epoch_{epoch:03}.npz"
         )
+        if audit is not None:
+            audit_x, audit_y = audit
+            audit_predictions = output / "validation_audit_predictions"
+            audit_predictions.mkdir(exist_ok=True)
+            evaluate(model, audit_x, audit_y, device,
+                     logits_path=audit_predictions / f"epoch_{epoch:03}.npz")
         if not math.isfinite(val_loss):
             raise RuntimeError(f"Non-finite validation loss at epoch {epoch}")
         if val_loss < best_loss:

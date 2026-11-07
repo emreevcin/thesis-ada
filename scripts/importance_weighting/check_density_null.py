@@ -1,5 +1,9 @@
 """Measure small-sample density bias on synthetic data with known densities.
 
+Historical diagnostic of the superseded acquired-batch MIS variant: the MIS target density
+is fitted on the acquired rows only. The thesis reference now fits it on the whole pool
+(docs/decisions.md, D-10). Kept unchanged so the recorded results stay reproducible.
+
 Run from the repository root with
 python -m scripts.importance_weighting.check_density_null
 """
@@ -9,7 +13,7 @@ from statistics import median
 
 import numpy as np
 
-from src.weights import acquired_mis_weights, weight_diagnostics
+from src.weights import mis_weights, weight_diagnostics
 
 
 SOURCE_COUNT = 2000
@@ -30,7 +34,7 @@ def fitted_log_density(rows, fit_rows):
 
 
 def diagnostics(log_source, log_acquired, acquired):
-    result = acquired_mis_weights(log_source, log_acquired, int(acquired.sum()))
+    result = mis_weights(log_source, log_acquired, int(acquired.sum()))
     return weight_diagnostics(result.final_weights, acquired)
 
 

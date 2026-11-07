@@ -278,103 +278,89 @@ def update_development_manifest(designs, fine, coarse, trial):
 
 
 def plot(rows, output):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    from src import figures as style
 
-    fig, ax = plt.subplots(figsize=(9, 4))
     names = list(dict.fromkeys(row[2] for row in rows))
     x = np.arange(len(names))
-    for index, part in enumerate(PARTS):
+    part_colours = ("#4D4D4D", "#8C8C8C", "#C7C7C7", "white")  # roles are not entities with a colour
+    fig, ax = style.figure(1, 1, 2.6)
+    for index, (part, colour) in enumerate(zip(PARTS, part_colours)):
         counts = [sum(n for rho, split, label, _, _, n in rows
                       if rho == 0 and split == part and label == name) for name in names]
-        bars = ax.bar(x + (index - 1.5) * .19, counts, .18, label=part)
-        ax.bar_label(bars, fontsize=7, padding=2)
-    ax.set(xticks=x, xticklabels=names, ylabel="Images", ylim=(0, 580),
-           title="Five-class CIFAR-100 task: split sizes at ρ = 0")
-    fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=8)
-    fig.tight_layout(rect=(0, .09, 1, 1))
-    fig.savefig(output / "cifar_split_sizes.png", dpi=200)
-    plt.close(fig)
+        bars = ax.bar(x + (index - 1.5) * .2, counts, .18, color=colour, edgecolor="#4D4D4D", linewidth=.6,
+                      label=part)
+        ax.bar_label(bars, fontsize=6, padding=1)
+    ax.set(xticks=x, xticklabels=names, ylabel="Images", ylim=(0, 560))
+    style.legend_below(fig, columns=4)
+    style.save(fig, output / "cifar_split_sizes.png")
 
-    fig, axes = plt.subplots(1, 3, figsize=(11, 4), sharey=True)
+    fig, axes = style.figure(1, 3, 2.6, sharey=True)
     for rho, ax in zip(SHIFT_LEVELS, axes):
         shares = [100 * sum(n for r, split, _, _, seen, n in rows if r == rho and split == part and not seen)
                   / sum(n for r, split, _, _, _, n in rows if r == rho and split == part) for part in PARTS]
         positions = np.arange(len(PARTS))
-        ax.bar(positions, [100 - share for share in shares], color="#356e94", label="Seen in source")
-        ax.bar(positions, shares, bottom=[100 - share for share in shares],
-               color="#d88b36", label="Unseen in source")
-        ax.set(xticks=positions, xticklabels=["Train", "Validation", "Pool", "Test"],
-               title=f"ρ = {rho:g} · {THESIS_TEST_PER_CLASS[rho] * len(THESIS_CLASSES):,} test images",
-               ylim=(0, 108))
-        for x_pos, share in zip(positions, shares):
-            ax.text(x_pos, 102, f"{share:g}%", ha="center", fontsize=9)
+        ax.bar(positions, [100 - share for share in shares], color=style.SEEN, label="Fine type seen in source")
+        ax.bar(positions, shares, bottom=[100 - share for share in shares], color=style.UNSEEN,
+               label="Fine type unseen in source")
+        ax.set(xticks=positions, xticklabels=["Train", "Validation", "Pool", "Test"], ylim=(0, 100),
+               title=f"rho {rho:g} ({THESIS_TEST_PER_CLASS[rho] * len(THESIS_CLASSES):,} test images)")
+        ax.grid(False)
     axes[0].set_ylabel("Share of images (%)")
-    fig.suptitle("Subpopulation shift: measured share of unseen fine types")
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2)
-    fig.tight_layout(rect=(0, .10, 1, .94))
-    fig.savefig(output / "cifar_subpopulation_shift.png", dpi=200)
-    plt.close(fig)
+    style.legend_below(fig, columns=2)
+    style.save(fig, output / "cifar_subpopulation_shift.png")
 
 
 def plot_label_changes(rows, output):
-    import matplotlib.pyplot as plt
+    from src import figures as style
 
     names = list(THESIS_CLASSES.values())
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    fig, axes = style.figure(1, 2, 2.8, sharey=True)
     positions = np.arange(len(names))
     for ax, conditions, title in zip(
         axes, (("label_rare_10_control", "label_rare_10"), ("posterior_control", "posterior_swap")),
-        ("Label shift", "Posterior drift"),
+        ("Label shift, 1:10", "Posterior drift, label swap"),
     ):
-        for index, condition in enumerate(conditions):
-            counts = [assigned for c, part, _, _, assigned, _ in rows
-                      if c == condition and part == "target_pool"]
-            ax.bar(positions + (index - .5) * .35, counts, width=.35,
-                   label="Control" if index == 0 else "Changed")
+        for index, (condition, colour, name) in enumerate(zip(conditions, (style.SEEN, style.UNSEEN),
+                                                               ("Control", "Changed condition"))):
+            counts = [assigned for c, part, _, _, assigned, _ in rows if c == condition and part == "target_pool"]
+            ax.bar(positions + (index - .5) * .36, counts, width=.34, color=colour, label=name)
         if conditions[1] == "posterior_swap":
-            changed = [number for c, part, _, _, _, number in rows
-                       if c == "posterior_swap" and part == "target_pool"]
-            ax.bar(positions + .175, changed, width=.35, color="#744b8f",
-                   label="Original labels swapped out")
-        ax.set(xticks=positions, xticklabels=names, title=title, ylim=(0, 650))
-        ax.tick_params(axis="x", labelrotation=25)
-        ax.legend(fontsize=8)
+            changed = [number for c, part, _, _, _, number in rows if c == "posterior_swap" and part == "target_pool"]
+            ax.bar(positions + .18, changed, width=.34, color="none", edgecolor="black", hatch="////",
+                   linewidth=.6, label="Labels changed by the swap")
+        ax.set(xticks=positions, xticklabels=names, title=title, ylim=(0, 560))
+        ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("Target pool images")
-    fig.tight_layout()
-    fig.savefig(output / "cifar_label_and_posterior_shift.png", dpi=200)
-    plt.close(fig)
+    style.legend_below(fig, columns=3)
+    style.save(fig, output / "cifar_label_and_posterior_shift.png")
 
 
 def plot_matched_input(rows, output):
-    import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
+    from src import figures as style
 
     names = list(THESIS_CLASSES.values())
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    fig, axes = style.figure(1, 2, 2.4, sharey=True)
     for ax, (condition, title) in zip(axes, (
-        ("input_matched_uniform", "Same change in every class"),
-        ("input_class_dependent", "Different change by class"),
+        ("input_matched_uniform", "Same unseen share in every class"),
+        ("input_class_dependent", "Unseen share differs by class"),
     )):
-        unseen = [count for c, split, _, _, count in rows
-                  if c == condition and split == "target_pool"]
+        unseen = [count for c, split, _, _, count in rows if c == condition and split == "target_pool"]
         tiles = np.arange(10)[None, :] >= (10 - np.array(unseen)[:, None] // 50)
-        ax.imshow(tiles, cmap=ListedColormap(["#356e94", "#d88b36"]), aspect="auto", vmin=0, vmax=1)
-        ax.set(xticks=[], yticks=np.arange(len(names)), yticklabels=names,
-               xlim=(-.5, 14.5), title=title)
+        ax.imshow(tiles, cmap=ListedColormap([style.SEEN, style.UNSEEN]), aspect="auto", vmin=0, vmax=1)
+        ax.set(xticks=[], yticks=np.arange(len(names)), yticklabels=names, xlim=(-.5, 13.5), title=title)
         for i, count in enumerate(unseen):
-            ax.text(9.8, i, f"{count} / 500 unseen", va="center", fontsize=9)
+            ax.text(9.8, i, f"{count} / 500", va="center", fontsize=7)
         ax.set_xticks(np.arange(-.5, 10, 1), minor=True)
         ax.set_yticks(np.arange(-.5, 5, 1), minor=True)
         ax.grid(which="minor", color="white", linewidth=1)
+        ax.grid(which="major", visible=False)
         ax.tick_params(which="both", length=0)
-    fig.suptitle("Same total change: 1,500 of 2,500 images in each pool")
-    fig.text(.5, .04, "Each block = 50 images  ·  Blue: type seen in source  ·  Orange: type unseen in source",
-             ha="center", fontsize=9)
-    fig.tight_layout(rect=(0, .10, 1, .93))
-    fig.savefig(output / "cifar_class_dependent_input_shift.png", dpi=200)
-    plt.close(fig)
+        ax.spines[["left", "bottom"]].set_visible(False)
+    from matplotlib.patches import Patch
+    style.legend_below(fig, [Patch(color=style.SEEN), Patch(color=style.UNSEEN)],
+                       ["Seen fine type (block = 50 pool images)", "Unseen fine type"], columns=2)
+    style.save(fig, output / "cifar_class_dependent_input_shift.png")
 
 
 def main():

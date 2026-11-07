@@ -1,5 +1,11 @@
 # CIFAR fitted-row and probe density comparison
 
+> **Superseded MIS variant.** This note measures MIS with the reference density fitted on the acquired
+> rows only. That variant misread the platform formula, which fits its reference on all post-drift data;
+> the thesis reference now fits it on the whole pool ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)).
+> The results remain valid as evidence of the variant's in-sample failure at small acquired counts.
+> They do not select the reference density. See the [pool-reference check](pool_reference_check.md).
+
 4 November 2026. Exploratory Step 4 diagnostic using one audited
 five-class source checkpoint. No CNN optimisation takes place in this
 check. The [synthetic check](density_null_check.md) supplies the

@@ -1,0 +1,301 @@
+{
+  "checks": [],
+  "per_repeat": {
+    "6960": {
+      "eval_ids_equal_split_manifest": true,
+      "n_seen_eval": 200,
+      "n_unseen_eval": 1000,
+      "n_design_test_keys": 21,
+      "n_design_test_ids": 2500,
+      "role_overlaps": {
+        "seen_evaluation & unseen_evaluation": 0,
+        "seen_evaluation & source_train": 0,
+        "seen_evaluation & source_validation": 0,
+        "seen_evaluation & pool_rho_0": 0,
+        "seen_evaluation & pool_rho_0.6": 0,
+        "seen_evaluation & pool_rho_1": 0,
+        "unseen_evaluation & source_train": 0,
+        "unseen_evaluation & source_validation": 0,
+        "unseen_evaluation & pool_rho_0": 0,
+        "unseen_evaluation & pool_rho_0.6": 0,
+        "unseen_evaluation & pool_rho_1": 0,
+        "source_train & source_validation": 0,
+        "source_train & pool_rho_0": 0,
+        "source_train & pool_rho_0.6": 0,
+        "source_train & pool_rho_1": 0,
+        "source_validation & pool_rho_0": 0,
+        "source_validation & pool_rho_0.6": 0,
+        "source_validation & pool_rho_1": 0
+      },
+      "overlaps_with_design_test_ids": {
+        "seen_evaluation": 0,
+        "unseen_evaluation": 0,
+        "source_train": 0,
+        "source_validation": 0,
+        "pool_rho_0": 0,
+        "pool_rho_0.6": 0,
+        "pool_rho_1": 0
+      },
+      "max_id": 49999,
+      "all_disjoint": true
+    },
+    "6961": {
+      "eval_ids_equal_split_manifest": true,
+      "n_seen_eval": 200,
+      "n_unseen_eval": 1000,
+      "n_design_test_keys": 21,
+      "n_design_test_ids": 2500,
+      "role_overlaps": {
+        "seen_evaluation & unseen_evaluation": 0,
+        "seen_evaluation & source_train": 0,
+        "seen_evaluation & source_validation": 0,
+        "seen_evaluation & pool_rho_0": 0,
+        "seen_evaluation & pool_rho_0.6": 0,
+        "seen_evaluation & pool_rho_1": 0,
+        "unseen_evaluation & source_train": 0,
+        "unseen_evaluation & source_validation": 0,
+        "unseen_evaluation & pool_rho_0": 0,
+        "unseen_evaluation & pool_rho_0.6": 0,
+        "unseen_evaluation & pool_rho_1": 0,
+        "source_train & source_validation": 0,
+        "source_train & pool_rho_0": 0,
+        "source_train & pool_rho_0.6": 0,
+        "source_train & pool_rho_1": 0,
+        "source_validation & pool_rho_0": 0,
+        "source_validation & pool_rho_0.6": 0,
+        "source_validation & pool_rho_1": 0
+      },
+      "overlaps_with_design_test_ids": {
+        "seen_evaluation": 0,
+        "unseen_evaluation": 0,
+        "source_train": 0,
+        "source_validation": 0,
+        "pool_rho_0": 0,
+        "pool_rho_0.6": 0,
+        "pool_rho_1": 0
+      },
+      "max_id": 49999,
+      "all_disjoint": true
+    },
+    "6962": {
+      "eval_ids_equal_split_manifest": true,
+      "n_seen_eval": 200,
+      "n_unseen_eval": 1000,
+      "n_design_test_keys": 21,
+      "n_design_test_ids": 2500,
+      "role_overlaps": {
+        "seen_evaluation & unseen_evaluation": 0,
+        "seen_evaluation & source_train": 0,
+        "seen_evaluation & source_validation": 0,
+        "seen_evaluation & pool_rho_0": 0,
+        "seen_evaluation & pool_rho_0.6": 0,
+        "seen_evaluation & pool_rho_1": 0,
+        "unseen_evaluation & source_train": 0,
+        "unseen_evaluation & source_validation": 0,
+        "unseen_evaluation & pool_rho_0": 0,
+        "unseen_evaluation & pool_rho_0.6": 0,
+        "unseen_evaluation & pool_rho_1": 0,
+        "source_train & source_validation": 0,
+        "source_train & pool_rho_0": 0,
+        "source_train & pool_rho_0.6": 0,
+        "source_train & pool_rho_1": 0,
+        "source_validation & pool_rho_0": 0,
+        "source_validation & pool_rho_0.6": 0,
+        "source_validation & pool_rho_1": 0
+      },
+      "overlaps_with_design_test_ids": {
+        "seen_evaluation": 0,
+        "unseen_evaluation": 0,
+        "source_train": 0,
+        "source_validation": 0,
+        "pool_rho_0": 0,
+        "pool_rho_0.6": 0,
+        "pool_rho_1": 0
+      },
+      "max_id": 49999,
+      "all_disjoint": true
+    },
+    "6963": {
+      "eval_ids_equal_split_manifest": true,
+      "n_seen_eval": 200,
+      "n_unseen_eval": 1000,
+      "n_design_test_keys": 21,
+      "n_design_test_ids": 2500,
+      "role_overlaps": {
+        "seen_evaluation & unseen_evaluation": 0,
+        "seen_evaluation & source_train": 0,
+        "seen_evaluation & source_validation": 0,
+        "seen_evaluation & pool_rho_0": 0,
+        "seen_evaluation & pool_rho_0.6": 0,
+        "seen_evaluation & pool_rho_1": 0,
+        "unseen_evaluation & source_train": 0,
+        "unseen_evaluation & source_validation": 0,
+        "unseen_evaluation & pool_rho_0": 0,
+        "unseen_evaluation & pool_rho_0.6": 0,
+        "unseen_evaluation & pool_rho_1": 0,
+        "source_train & source_validation": 0,
+        "source_train & pool_rho_0": 0,
+        "source_train & pool_rho_0.6": 0,
+        "source_train & pool_rho_1": 0,
+        "source_validation & pool_rho_0": 0,
+        "source_validation & pool_rho_0.6": 0,
+        "source_validation & pool_rho_1": 0
+      },
+      "overlaps_with_design_test_ids": {
+        "seen_evaluation": 0,
+        "unseen_evaluation": 0,
+        "source_train": 0,
+        "source_validation": 0,
+        "pool_rho_0": 0,
+        "pool_rho_0.6": 0,
+        "pool_rho_1": 0
+      },
+      "max_id": 49998,
+      "all_disjoint": true
+    },
+    "6964": {
+      "eval_ids_equal_split_manifest": true,
+      "n_seen_eval": 200,
+      "n_unseen_eval": 1000,
+      "n_design_test_keys": 21,
+      "n_design_test_ids": 2500,
+      "role_overlaps": {
+        "seen_evaluation & unseen_evaluation": 0,
+        "seen_evaluation & source_train": 0,
+        "seen_evaluation & source_validation": 0,
+        "seen_evaluation & pool_rho_0": 0,
+        "seen_evaluation & pool_rho_0.6": 0,
+        "seen_evaluation & pool_rho_1": 0,
+        "unseen_evaluation & source_train": 0,
+        "unseen_evaluation & source_validation": 0,
+        "unseen_evaluation & pool_rho_0": 0,
+        "unseen_evaluation & pool_rho_0.6": 0,
+        "unseen_evaluation & pool_rho_1": 0,
+        "source_train & source_validation": 0,
+        "source_train & pool_rho_0": 0,
+        "source_train & pool_rho_0.6": 0,
+        "source_train & pool_rho_1": 0,
+        "source_validation & pool_rho_0": 0,
+        "source_validation & pool_rho_0.6": 0,
+        "source_validation & pool_rho_1": 0
+      },
+      "overlaps_with_design_test_ids": {
+        "seen_evaluation": 0,
+        "unseen_evaluation": 0,
+        "source_train": 0,
+        "source_validation": 0,
+        "pool_rho_0": 0,
+        "pool_rho_0.6": 0,
+        "pool_rho_1": 0
+      },
+      "max_id": 49999,
+      "all_disjoint": true
+    }
+  },
+  "cross_repeat_evaluation_overlap": {
+    "6960-6961": 106,
+    "6960-6962": 124,
+    "6960-6963": 111,
+    "6960-6964": 126,
+    "6961-6962": 136,
+    "6961-6963": 138,
+    "6961-6964": 117,
+    "6962-6963": 116,
+    "6962-6964": 123,
+    "6963-6964": 134
+  },
+  "evaluation_of_repeat_in_source_or_pool_of_other_repeat": {
+    "eval 6960 in source/pool 6961": 708,
+    "eval 6960 in source/pool 6962": 724,
+    "eval 6960 in source/pool 6963": 621,
+    "eval 6960 in source/pool 6964": 705,
+    "eval 6961 in source/pool 6960": 717,
+    "eval 6961 in source/pool 6962": 663,
+    "eval 6961 in source/pool 6963": 635,
+    "eval 6961 in source/pool 6964": 685,
+    "eval 6962 in source/pool 6960": 733,
+    "eval 6962 in source/pool 6961": 662,
+    "eval 6962 in source/pool 6963": 652,
+    "eval 6962 in source/pool 6964": 719,
+    "eval 6963 in source/pool 6960": 645,
+    "eval 6963 in source/pool 6961": 603,
+    "eval 6963 in source/pool 6962": 643,
+    "eval 6963 in source/pool 6964": 669,
+    "eval 6964 in source/pool 6960": 669,
+    "eval 6964 in source/pool 6961": 695,
+    "eval 6964 in source/pool 6962": 680,
+    "eval 6964 in source/pool 6963": 664
+  },
+  "runs": 15,
+  "metadata_unique": {
+    "runner_sha256": [
+      "c98bb4236076f9da51873c8d6faae70393fac7653b3aa7a9c0fe752d4cefd665"
+    ],
+    "weights_sha256": [
+      "3c820026a1a36d67517b661433335aac049670723fb0621a340291e067ec27da"
+    ],
+    "loss_sha256": [
+      "e15e8c1d4a0cb6347dcc5b7131e8c5c39f9e0506dc915888bc935c8affa1a867"
+    ],
+    "preprocessing_sha256": [
+      "eada30a84b1521d1963df6c21b3b5166612fa4a123a82a8c549ad667e3aad758"
+    ],
+    "parquet_sha256": [
+      "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23"
+    ],
+    "precision": [
+      "FP32"
+    ],
+    "tf32": [
+      "False"
+    ],
+    "device": [
+      "cuda"
+    ],
+    "torch": [
+      "2.14.0+cu130"
+    ],
+    "deterministic_algorithms": [
+      "True"
+    ],
+    "cudnn_benchmark": [
+      "False"
+    ],
+    "cublas_workspace_config": [
+      ":4096:8"
+    ],
+    "schedule": [
+      "constant"
+    ],
+    "batchnorm": [
+      "frozen buffers; trainable affine"
+    ],
+    "batch": [
+      "128"
+    ]
+  },
+  "checkpoint_sha256_per_run": {
+    "trial_6960_rho_0": "06e00f899be95bd342ad807087c471b91d3434d3c848ea9a00aa93cff3f58375",
+    "trial_6960_rho_0.6": "06e00f899be95bd342ad807087c471b91d3434d3c848ea9a00aa93cff3f58375",
+    "trial_6960_rho_1": "06e00f899be95bd342ad807087c471b91d3434d3c848ea9a00aa93cff3f58375",
+    "trial_6961_rho_0": "b996462b283abafecb2f0726f0e0dec389b3af9b3d67ce51c351dd468fae7e36",
+    "trial_6961_rho_0.6": "b996462b283abafecb2f0726f0e0dec389b3af9b3d67ce51c351dd468fae7e36",
+    "trial_6961_rho_1": "b996462b283abafecb2f0726f0e0dec389b3af9b3d67ce51c351dd468fae7e36",
+    "trial_6962_rho_0": "92ee8a0f9afe0dac66465856b04064fec47ca9c350b4243e1522cc820b23762e",
+    "trial_6962_rho_0.6": "92ee8a0f9afe0dac66465856b04064fec47ca9c350b4243e1522cc820b23762e",
+    "trial_6962_rho_1": "92ee8a0f9afe0dac66465856b04064fec47ca9c350b4243e1522cc820b23762e",
+    "trial_6963_rho_0": "aa47d48153d9b9a8841524e6c2bf86034d2a3b9a7a1c860cab33426bddac7988",
+    "trial_6963_rho_0.6": "aa47d48153d9b9a8841524e6c2bf86034d2a3b9a7a1c860cab33426bddac7988",
+    "trial_6963_rho_1": "aa47d48153d9b9a8841524e6c2bf86034d2a3b9a7a1c860cab33426bddac7988",
+    "trial_6964_rho_0": "f9d2e22a295db2c922c8ce26883fd48836e708d3ef095eaeaa0a7692f2a088de",
+    "trial_6964_rho_0.6": "f9d2e22a295db2c922c8ce26883fd48836e708d3ef095eaeaa0a7692f2a088de",
+    "trial_6964_rho_1": "f9d2e22a295db2c922c8ce26883fd48836e708d3ef095eaeaa0a7692f2a088de"
+  },
+  "development_evaluation_labels": [
+    "{\"seen\": 200, \"unseen\": 1000}"
+  ],
+  "label_access_counts_unique": [
+    "{\"development evaluation\": 1200, \"purchased\": 2500, \"source\": 2000}"
+  ],
+  "local_runner_sha256_now": "7b50664035572d89eff308e0f7905325bf652e9765cccff7bf41519d00c17774"
+}

@@ -1,0 +1,40 @@
+trial,model,unseen_vs_seen_auc
+6960,"domain classifier, PCA 2",0.5449614583333333
+6960,"domain classifier, PCA 4",0.59275625
+6960,"domain classifier, PCA 8",0.6398125
+6960,"domain classifier, PCA 16",0.6589916666666666
+6960,"domain classifier, PCA 32",0.70889375
+6960,"domain classifier, PCA 64",0.7304583333333333
+6960,"domain classifier, PCA 128",0.7493875
+6960,"domain classifier, PCA 256",0.751896875
+6960,"domain classifier, raw 512",0.7237583333333333
+6960,pca8_diag,0.670159375
+6960,pca16_lw,0.7180114583333334
+6960,raw512_lw,0.78920625
+6960,raw512_half,0.8150552083333333
+6961,"domain classifier, PCA 2",0.5289572916666667
+6961,"domain classifier, PCA 4",0.564225
+6961,"domain classifier, PCA 8",0.5926010416666667
+6961,"domain classifier, PCA 16",0.6876916666666667
+6961,"domain classifier, PCA 32",0.7599697916666667
+6961,"domain classifier, PCA 64",0.789090625
+6961,"domain classifier, PCA 128",0.7940270833333334
+6961,"domain classifier, PCA 256",0.797315625
+6961,"domain classifier, raw 512",0.7685416666666667
+6961,pca8_diag,0.7546927083333334
+6961,pca16_lw,0.7792458333333333
+6961,raw512_lw,0.8462489583333334
+6961,raw512_half,0.88254375
+6962,"domain classifier, PCA 2",0.52118125
+6962,"domain classifier, PCA 4",0.5864375
+6962,"domain classifier, PCA 8",0.650640625
+6962,"domain classifier, PCA 16",0.6923041666666667
+6962,"domain classifier, PCA 32",0.7002885416666667
+6962,"domain classifier, PCA 64",0.7293270833333333
+6962,"domain classifier, PCA 128",0.751559375
+6962,"domain classifier, PCA 256",0.745103125
+6962,"domain classifier, raw 512",0.7233375
+6962,pca8_diag,0.69379375
+6962,pca16_lw,0.7461916666666667
+6962,raw512_lw,0.7913635416666667
+6962,raw512_half,0.8341510416666666

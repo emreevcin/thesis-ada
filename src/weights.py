@@ -61,15 +61,19 @@ def source_iw_weights(source_log_density, pool_log_density, acquired_count):
     return WeightVector(raw_log_weights, _mean_one_from_log(raw_log_weights))
 
 
-def acquired_mis_weights(source_log_density, acquired_log_density, acquired_count):
-    """Use p_A / ((1 - beta) p_S + beta p_A) on both update groups.
+def mis_weights(source_log_density, target_log_density, acquired_count):
+    """Balance-heuristic MIS: w = p_T / ((1 - beta) p_S + beta p_T) on both update groups.
 
-    Both vectors score the same combined update rows. The count share beta
-    uses the number of acquired rows divided by the total number of rows.
+    Veach and Guibas (1995); Fedeli (2021), eq. 3.9 and Algorithm 1. The target
+    density p_T is fitted on the whole unlabelled target pool, the analogue of the
+    platform's complete post-drift batch. The acquired rows are drawn from that
+    pool, so their proposal density is p_T, exactly so under Random acquisition.
+    Both vectors score the same combined update rows, source rows first.
+    beta = acquired rows / all update rows.
     """
     acquired_count = _row_count(acquired_count)
     log_source = _log_density(source_log_density)
-    log_acquired = _log_density(acquired_log_density)
+    log_acquired = _log_density(target_log_density)
     if (
         log_source.shape != log_acquired.shape
         or not 0 < acquired_count < log_source.size
@@ -87,6 +91,32 @@ def acquired_mis_weights(source_log_density, acquired_log_density, acquired_coun
     log_mixture = np.logaddexp(log_source + np.log1p(-beta), log_acquired + np.log(beta))
     raw_log_weights = log_acquired - log_mixture
     return WeightVector(raw_log_weights, _mean_one_from_log(raw_log_weights))
+
+
+def acquired_only_weights(source_log_density, target_log_density):
+    """The four arms when the update has no source rows (n_S = 0, so beta = 1).
+
+    Both vectors score the acquired rows. The formulas are evaluated, not replaced by ones:
+      Equal      1.
+      IW         p_T / p_S applies to source rows only; acquired rows keep raw weight 1.
+      MIS        p_T / ((1 - beta) p_S + beta p_T) with beta = 1 gives p_T / p_T = 1 where p_T > 0.
+      MIS split  constant within the single (acquired) group with the MIS group total: alpha = beta = 1.
+    All four therefore reduce to Equal; tests check that their losses and gradients coincide.
+    """
+    log_source = _log_density(source_log_density)
+    log_target = _log_density(target_log_density)
+    if log_source.shape != log_target.shape:
+        raise ValueError("matching density scores are required")
+    if np.any(np.isneginf(log_target)):
+        raise ValueError("MIS with beta = 1 is undefined where the pool density is zero")
+    beta = 1.0
+    offset = np.maximum(log_source, log_target)
+    with np.errstate(divide="ignore"):
+        log_mixture = np.logaddexp(log_source - offset + np.log(1 - beta), log_target - offset + np.log(beta))
+    mis = _mean_one_from_log(log_target - offset - log_mixture)
+    split = np.full(mis.size, mis.mean())
+    return {"equal": np.ones(mis.size), "iw": _mean_one_from_log(np.zeros(mis.size)),
+            "mis": mis, "mis_split": split / split.mean()}
 
 
 def _scaled_weights(weights, is_acquired):

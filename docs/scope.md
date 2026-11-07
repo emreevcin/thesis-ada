@@ -2,6 +2,9 @@
 
 Owner approved on 4 November 2026.
 
+**Latest owner revision, 7 November 2026 ([D-21](decisions.md#d-21-final-experiment-scope-full-weighting-matrix-and-source-exposure-ablation-k0-10-20)):**
+Main confirmation experiments prioritize **5 independent confirmation repeats (`76960–76964`, $N=5, df=4, t_{0.975,4}=2.776$)** with paired contrasts and two-sided 95% Student-$t$ intervals, with pre-specified expansion to **8 repeats (`76960–76967`, $N=8, df=7, t_{0.975,7}=2.365$)** if time and compute permit before the 19 November 2026 deadline. Reserve seeds `76968–76969` remain strictly unused. Common fractional budget grid across all four drift families: **`%1, %5, %10, %20, %40, %60, %80, %100`** ($B = \lfloor N_P \cdot f + 0.5 \rfloor$), with `%100` ($B=N_P$) canonicalized under `shared_full_pool/`. Target acquisition comparison set: `random`, `entropy`, `maxherding_conditioned`, `maxherding_unconditioned`, `badge`, `clue`, and `uherding_pool_bw` (adapted 15-NN pool bandwidth variant). Execution proceeds in 6 structured stages across 4 devices (**GB10 CUDA FP32**, **Snake RTX A6000 GPU 0 CUDA FP32**, **Colab A100 CUDA FP32**, and **Mac M3 Pro MPS FP32**): Stage 1 (Uniform input drift $\rho \in \{0, 0.6, 1.0\}$, 5 arms, 3,750 traj), Stage 2A (Acquisition & replay curves across all 14 independent non-uniform drift conditions: Class-dependent, Label shift rare/common 2/5/10 + controls, Posterior swap; `SPA Equal` + `AO Equal`, 7,000 traj), Stage 2B (Full Weighting Matrix across all 14 independent conditions: `SPA IW`, `SPA MIS`, `SPA MIS Split`, 10,500 traj), Stage 3 (Source Exposure Ablation $k=0, 10, 20$, 1,250 traj for $k=10$, +1,250 traj for $k=20$), Stage 4 (Drift-specific error and mechanism analysis), Stage 5 (Targeted remedies: density sensitivity, `MLLS` + guard, `Contradiction Gate`), and Stage 6 (Final statistical analysis & thesis writing). Total mandatory core workload is **22,500 CNN trajectories** (23,750 with $k=20$; 36,000 / 38,000 for 8 repeats). Official test sets remain strictly isolated until locked post-training scoring.
+
 ## Goal
 
 Build the experiment pipeline that will produce the thesis results. The owner must be able to trace a result from the test predictions back to the data split, selected images, weights, source checkpoint and update settings.
@@ -38,11 +41,16 @@ Build the experiment pipeline that will produce the thesis results. The owner mu
 
 Use the published MIS balance formula with two Gaussian mixture models (GMMs) in the same CNN feature space.
 
-1. Fit the source GMM on source training features and the acquired GMM on selected target features. Class labels do not enter either fit. Use $p_A$ for the acquired density and reserve $p_T$ for the full target pool.
-2. Evaluate both densities on each image used in the update. Let n_S and n_A be the source and acquired counts, with N = n_S + n_A. Compute the raw weight as $p_A(x) / [(n_S/N) p_S(x) + (n_A/N) p_A(x)]$. Record both log densities, the raw weight and the weight used in training. See the [estimand and assumptions check](importance_weighting/validation_plan.md#weighting-estimand-and-assumptions).
+Owner correction, 5 November 2026 ([D-10](decisions.md#d-10-mis-reference-density-is-the-whole-pool)):
+- The platform formula has no acquisition step. After a drift the platform waits for the new data (about 300 samples, per the owner) and fits its reference density on all of it ([Fedeli, 2021](importance_weighting/literature_review.md#what-the-primary-papers-establish), Algorithm 1: "P is refit on the last batch").
+- Reading that density as the density of our acquired batch was a misinterpretation. In this thesis the complete post-drift data is the unlabelled target pool.
+- A density fitted on 25 acquired images also fails when nothing has shifted: it can give almost all the weight to the acquired images. See the [pool-reference check](importance_weighting/pool_reference_check.md).
+
+1. Fit the source GMM $p_S$ on source training features and the target GMM $p_T$ on the features of the whole unlabelled pool. Neither fit uses labels. The pool's features are available before any label is bought.
+2. Evaluate both densities on each image used in the update. Let n_S and n_A be the source and acquired counts, with N = n_S + n_A. Compute the raw weight as $p_T(x) / [(n_S/N) p_S(x) + (n_A/N) p_T(x)]$ on source and acquired rows. Record both log densities, the raw weight and the weight used in training. See the [estimand and assumptions check](importance_weighting/validation_plan.md#weighting-estimand-and-assumptions).
 3. Choose the feature dimension, GMM component count and covariance type on development data. Record the selection rule and how it handles failed fits. Keep the final test out of those choices.
 
-If the acquired batch is too small to fit a reliable target GMM, record the failure. A GMM fitted on the full unlabelled pool can then be tested as a separate variant. The archived domain-classifier ratio can serve as a separate comparison when useful.
+The acquired rows are drawn from the pool, so $p_T$ is their sampling density. This holds exactly for Random acquisition. For a selective acquisition function the acquired density differs from $p_T$. The formula is then not an automatically unbiased correction; present it as a practical weighting that uses pool information, and record this when interpreting active-selection results. The superseded acquired-batch density ($p_A$ fitted on the selected images) is kept only as a diagnostic of why it fails. The archived domain-classifier ratio can serve as a separate comparison when useful.
 
 ## Evidence before the main runs
 

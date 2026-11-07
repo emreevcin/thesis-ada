@@ -47,7 +47,7 @@ allocation and pool feasibility. It does not establish optimal sample sizes.
 ## First matched trial — 6960
 
 All three Mac FP32 runs completed. The source, validation and target development
-IDs match across the runs. The [curves](../../figures/cifar_source_validation/learning_rate/source_split_01_6960/source_validation_curves.png)
+IDs match across the runs. The [curves](../../figures/cifar_source_validation/saturation/source_learning_curves.png)
 and [checkpoint table](../../results/summary/cifar_source_validation/learning_rate/source_split_01_6960/selected_checkpoints.csv)
 come from the saved epoch logs. The full-set minimum-loss epochs were also
 recomputed from the saved validation predictions.
@@ -83,13 +83,19 @@ minimum-loss checkpoint from saved validation predictions for all six runs.
 Use 0.003 for the current source recipe. It has lower source validation
 loss in two of three trials and a lower paired mean. It also takes fewer
 epochs in all three trials. The mean target difference is +0.86 percentage
-points, with one unfavourable trial. This is development evidence from three
-trials, not a robust target accuracy claim.
+points, with one unfavourable trial (−0.79, +1.98, +1.39). The 95% t interval
+over the three paired trials is [−2.77, +4.48]. Paired validation loss differences
+(0.003 − 0.001) are −0.0139, −0.0064 and +0.0013. The selection therefore rests on
+lower mean validation loss and the shorter training. Target accuracy does not
+distinguish the two rates. This is development evidence from three trials, not
+a robust target accuracy claim.
 
 With 100 stratified 150-image subsets per trial, the full-set checkpoint
 was selected in 19.0% of subsets at 0.001 and 37.3% at 0.003. Keep the
 300-image validation allocation for now. This diagnostic does not measure
 alternate checkpoint performance or prove that 300 images is optimal.
 
-[Paired results](../../results/summary/cifar_source_validation/learning_rate/paired_rate_comparison.csv).
+[Paired results](../../results/summary/cifar_source_validation/learning_rate/paired_rate_comparison.csv) ·
+[training, validation and learning-rate curves for all seven runs](../../figures/cifar_source_validation/saturation/source_learning_curves.png)
+(discussed in the [recipe audit](source_recipe_audit.md#does-training-at-2000-source-images-saturate)).
 Step 3 closed on 4 November 2026. See the [frozen source recipe](source_recipe_audit.md#frozen-source-recipe). The update rate and update step count remain separate decisions. No additional training was run.

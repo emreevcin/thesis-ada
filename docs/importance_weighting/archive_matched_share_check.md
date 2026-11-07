@@ -60,3 +60,25 @@ design. They are not equivalence tests.
   the new protocol and its own evidence. The archive provides no
   GMM refit stability, optimiser-step ESS or active-selector contrast.
   Avoid using the global ESS differences as a causal explanation.
+
+
+## Historical test inventory overlap
+
+5 November 2026. The old transfer manifest and new split metadata give
+the same test parquet SHA-256. Both loaders index the train rows before
+the test rows. Read only the `test_ids` arrays in the 480 Mac prediction
+files. Their union contains 3,500 IDs. Intersect it with `test_inventory`
+in each new thesis split file for trials 6960–6962. Each intersection
+contains all 2,500 IDs of that inventory.
+
+The precision validation v3 prediction archive contains 105 files and
+3,218 unique IDs. The same intersection contains 2,299 IDs for each new
+trial. This second check does not identify the exact images used to
+select the historical update length. The historical protocol documents
+that the update-length pilot used test accuracy.
+
+Describe the new test boundary as separation from current development
+and model selection. Disclose the historical exposure if thesis results
+use these images. Keep the historical result exploratory. A shared
+recipe controls settings between arms but can interact with weighting.
+The direction of any resulting bias remains unmeasured.

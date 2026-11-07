@@ -1,0 +1,808 @@
+{
+  "description": "CPU verification of original UHerding (Bae et al., ICLR 2025) vs adapted pool-bandwidth UHerding (`uherding_pool_bw`) on the 5 development repeats (6960-6964), N_S=2000, N_P=2500, D=512.",
+  "n_trials": 5,
+  "n_pools": 15,
+  "kernel_summary": {
+    "author_h_mean": 0.20869,
+    "author_h_min": 0.16586,
+    "author_h_max": 0.27319,
+    "author_offdiag_kernel_mean": 4.311844518075094e-06,
+    "author_offdiag_kernel_q99": 4.576267348260455e-05,
+    "author_floor_mean": 0.0018740000318157241,
+    "pool_bw_sigma_mean": 24.67956,
+    "pool_bw_offdiag_kernel_mean": 0.3894,
+    "pool_bw_floor_mean": 0.66329
+  },
+  "mean_selection_seconds_at_B2500": {
+    "uherding": 1.9003,
+    "uherding_pool_bw": 1.3792,
+    "uherding_pool_bw_unconditioned": 0.9551,
+    "margin": 0.0003,
+    "entropy": 0.0002,
+    "least_confidence": 0.0001,
+    "maxherding_conditioned": 1.6258,
+    "maxherding_unconditioned": 1.0029,
+    "badge": 9.914,
+    "clue_B25": 0.0486,
+    "clue_B125": 0.1253,
+    "clue_B250": 0.227,
+    "clue_B500": 0.4223,
+    "clue_B1000": 0.8025,
+    "clue_B1500": 1.1217,
+    "clue_B2000": 1.4368
+  },
+  "overlap_by_budget": {
+    "25": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9679,
+        "uherding_author_mean_shared": 24.53,
+        "uherding_pool_bw_mean_jaccard": 0.1798,
+        "uherding_pool_bw_mean_shared": 7.27,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.0811
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.1037,
+        "uherding_author_mean_shared": 4.6,
+        "uherding_pool_bw_mean_jaccard": 0.0818,
+        "uherding_pool_bw_mean_shared": 3.67,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.0512
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.2072,
+        "uherding_author_mean_shared": 8.4,
+        "uherding_pool_bw_mean_jaccard": 0.1281,
+        "uherding_pool_bw_mean_shared": 5.4,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.062
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.0082,
+        "uherding_author_mean_shared": 0.4,
+        "uherding_pool_bw_mean_jaccard": 0.0756,
+        "uherding_pool_bw_mean_shared": 3.4,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.1007
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.0027,
+        "uherding_author_mean_shared": 0.13,
+        "uherding_pool_bw_mean_jaccard": 0.028,
+        "uherding_pool_bw_mean_shared": 1.33,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.1277
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.1884,
+        "uherding_author_mean_shared": 7.6,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 25.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.2364
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.0854,
+        "uherding_author_mean_shared": 3.73,
+        "uherding_pool_bw_mean_jaccard": 0.2364,
+        "uherding_pool_bw_mean_shared": 9.47,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.0571,
+        "uherding_author_mean_shared": 2.67,
+        "uherding_pool_bw_mean_jaccard": 0.0605,
+        "uherding_pool_bw_mean_shared": 2.8,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.0378
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.0196,
+        "uherding_author_mean_shared": 0.93,
+        "uherding_pool_bw_mean_jaccard": 0.0851,
+        "uherding_pool_bw_mean_shared": 3.87,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.2002
+      }
+    },
+    "125": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9968,
+        "uherding_author_mean_shared": 124.8,
+        "uherding_pool_bw_mean_jaccard": 0.5166,
+        "uherding_pool_bw_mean_shared": 83.87,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.4811
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.3202,
+        "uherding_author_mean_shared": 59.73,
+        "uherding_pool_bw_mean_jaccard": 0.28,
+        "uherding_pool_bw_mean_shared": 53.13,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.2412
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.6146,
+        "uherding_author_mean_shared": 94.07,
+        "uherding_pool_bw_mean_jaccard": 0.4466,
+        "uherding_pool_bw_mean_shared": 75.13,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.4034
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.041,
+        "uherding_author_mean_shared": 9.8,
+        "uherding_pool_bw_mean_jaccard": 0.0948,
+        "uherding_pool_bw_mean_shared": 21.47,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.1029
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.0219,
+        "uherding_author_mean_shared": 5.33,
+        "uherding_pool_bw_mean_jaccard": 0.0426,
+        "uherding_pool_bw_mean_shared": 10.07,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.0901
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.5166,
+        "uherding_author_mean_shared": 83.87,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 125.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.6563
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.4811,
+        "uherding_author_mean_shared": 79.8,
+        "uherding_pool_bw_mean_jaccard": 0.6563,
+        "uherding_pool_bw_mean_shared": 98.73,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.2291,
+        "uherding_author_mean_shared": 45.27,
+        "uherding_pool_bw_mean_jaccard": 0.2395,
+        "uherding_pool_bw_mean_shared": 47.13,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.2192
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.2184,
+        "uherding_author_mean_shared": 43.8,
+        "uherding_pool_bw_mean_jaccard": 0.2538,
+        "uherding_pool_bw_mean_shared": 49.8,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.268
+      }
+    },
+    "250": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9974,
+        "uherding_author_mean_shared": 249.67,
+        "uherding_pool_bw_mean_jaccard": 0.7063,
+        "uherding_pool_bw_mean_shared": 205.8,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.6856
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.5362,
+        "uherding_author_mean_shared": 171.07,
+        "uherding_pool_bw_mean_jaccard": 0.5035,
+        "uherding_pool_bw_mean_shared": 163.6,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.4714
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.8083,
+        "uherding_author_mean_shared": 222.73,
+        "uherding_pool_bw_mean_jaccard": 0.6729,
+        "uherding_pool_bw_mean_shared": 199.27,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.6482
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.0763,
+        "uherding_author_mean_shared": 35.33,
+        "uherding_pool_bw_mean_jaccard": 0.1207,
+        "uherding_pool_bw_mean_shared": 53.73,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.1224
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.0485,
+        "uherding_author_mean_shared": 23.07,
+        "uherding_pool_bw_mean_jaccard": 0.066,
+        "uherding_pool_bw_mean_shared": 30.8,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.0893
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.7066,
+        "uherding_author_mean_shared": 205.87,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 250.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.8156
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.6856,
+        "uherding_author_mean_shared": 202.0,
+        "uherding_pool_bw_mean_jaccard": 0.8156,
+        "uherding_pool_bw_mean_shared": 224.33,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.4161,
+        "uherding_author_mean_shared": 143.73,
+        "uherding_pool_bw_mean_jaccard": 0.4244,
+        "uherding_pool_bw_mean_shared": 146.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.4096
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.4145,
+        "uherding_author_mean_shared": 143.67,
+        "uherding_pool_bw_mean_jaccard": 0.4595,
+        "uherding_pool_bw_mean_shared": 155.2,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.4615
+      }
+    },
+    "500": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9989,
+        "uherding_author_mean_shared": 499.73,
+        "uherding_pool_bw_mean_jaccard": 0.8634,
+        "uherding_pool_bw_mean_shared": 463.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.8585
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.7793,
+        "uherding_author_mean_shared": 435.73,
+        "uherding_pool_bw_mean_jaccard": 0.7495,
+        "uherding_pool_bw_mean_shared": 426.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.7392
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.924,
+        "uherding_author_mean_shared": 480.13,
+        "uherding_pool_bw_mean_jaccard": 0.8443,
+        "uherding_pool_bw_mean_shared": 457.27,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.8397
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.159,
+        "uherding_author_mean_shared": 136.73,
+        "uherding_pool_bw_mean_jaccard": 0.1898,
+        "uherding_pool_bw_mean_shared": 159.27,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.189
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.1195,
+        "uherding_author_mean_shared": 106.6,
+        "uherding_pool_bw_mean_jaccard": 0.1381,
+        "uherding_pool_bw_mean_shared": 121.2,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.1461
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.8639,
+        "uherding_author_mean_shared": 463.13,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 500.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9224
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.8585,
+        "uherding_author_mean_shared": 461.53,
+        "uherding_pool_bw_mean_jaccard": 0.9224,
+        "uherding_pool_bw_mean_shared": 479.73,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.6562,
+        "uherding_author_mean_shared": 393.67,
+        "uherding_pool_bw_mean_jaccard": 0.6581,
+        "uherding_pool_bw_mean_shared": 394.4,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.6486
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.674,
+        "uherding_author_mean_shared": 399.87,
+        "uherding_pool_bw_mean_jaccard": 0.7113,
+        "uherding_pool_bw_mean_shared": 413.6,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.7153
+      }
+    },
+    "1000": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9992,
+        "uherding_author_mean_shared": 999.6,
+        "uherding_pool_bw_mean_jaccard": 0.9342,
+        "uherding_pool_bw_mean_shared": 965.93,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9337
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.9432,
+        "uherding_author_mean_shared": 970.67,
+        "uherding_pool_bw_mean_jaccard": 0.9119,
+        "uherding_pool_bw_mean_shared": 953.87,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9093
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.9696,
+        "uherding_author_mean_shared": 984.53,
+        "uherding_pool_bw_mean_jaccard": 0.9271,
+        "uherding_pool_bw_mean_shared": 962.13,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9252
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.3323,
+        "uherding_author_mean_shared": 498.47,
+        "uherding_pool_bw_mean_jaccard": 0.3567,
+        "uherding_pool_bw_mean_shared": 525.53,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.3544
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.2937,
+        "uherding_author_mean_shared": 453.87,
+        "uherding_pool_bw_mean_jaccard": 0.3103,
+        "uherding_pool_bw_mean_shared": 473.47,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.3132
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.9348,
+        "uherding_author_mean_shared": 966.27,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 1000.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9694
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.9342,
+        "uherding_author_mean_shared": 965.93,
+        "uherding_pool_bw_mean_jaccard": 0.9694,
+        "uherding_pool_bw_mean_shared": 984.47,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.8439,
+        "uherding_author_mean_shared": 915.2,
+        "uherding_pool_bw_mean_jaccard": 0.846,
+        "uherding_pool_bw_mean_shared": 916.4,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.8429
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.8762,
+        "uherding_author_mean_shared": 933.87,
+        "uherding_pool_bw_mean_jaccard": 0.9028,
+        "uherding_pool_bw_mean_shared": 948.8,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9034
+      }
+    },
+    "1500": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9987,
+        "uherding_author_mean_shared": 1499.0,
+        "uherding_pool_bw_mean_jaccard": 0.956,
+        "uherding_pool_bw_mean_shared": 1466.2,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9567
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.9732,
+        "uherding_author_mean_shared": 1479.6,
+        "uherding_pool_bw_mean_jaccard": 0.9448,
+        "uherding_pool_bw_mean_shared": 1457.4,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9451
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.9819,
+        "uherding_author_mean_shared": 1486.27,
+        "uherding_pool_bw_mean_jaccard": 0.95,
+        "uherding_pool_bw_mean_shared": 1461.47,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9502
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.5151,
+        "uherding_author_mean_shared": 1019.47,
+        "uherding_pool_bw_mean_jaccard": 0.5378,
+        "uherding_pool_bw_mean_shared": 1048.87,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.5348
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.4884,
+        "uherding_author_mean_shared": 984.2,
+        "uherding_pool_bw_mean_jaccard": 0.5055,
+        "uherding_pool_bw_mean_shared": 1007.07,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.5074
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.9566,
+        "uherding_author_mean_shared": 1466.67,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 1500.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9796
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.957,
+        "uherding_author_mean_shared": 1467.0,
+        "uherding_pool_bw_mean_jaccard": 0.9796,
+        "uherding_pool_bw_mean_shared": 1484.53,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.9024,
+        "uherding_author_mean_shared": 1423.0,
+        "uherding_pool_bw_mean_jaccard": 0.9024,
+        "uherding_pool_bw_mean_shared": 1422.93,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9033
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.9338,
+        "uherding_author_mean_shared": 1448.6,
+        "uherding_pool_bw_mean_jaccard": 0.9514,
+        "uherding_pool_bw_mean_shared": 1462.6,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.955
+      }
+    },
+    "2000": {
+      "margin": {
+        "uherding_author_mean_jaccard": 0.9991,
+        "uherding_author_mean_shared": 1999.13,
+        "uherding_pool_bw_mean_jaccard": 0.9716,
+        "uherding_pool_bw_mean_shared": 1971.13,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9729
+      },
+      "entropy": {
+        "uherding_author_mean_jaccard": 0.9856,
+        "uherding_author_mean_shared": 1985.53,
+        "uherding_pool_bw_mean_jaccard": 0.9665,
+        "uherding_pool_bw_mean_shared": 1965.87,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9678
+      },
+      "least_confidence": {
+        "uherding_author_mean_jaccard": 0.9891,
+        "uherding_author_mean_shared": 1989.0,
+        "uherding_pool_bw_mean_jaccard": 0.9683,
+        "uherding_pool_bw_mean_shared": 1967.8,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9699
+      },
+      "maxherding_conditioned": {
+        "uherding_author_mean_jaccard": 0.7039,
+        "uherding_author_mean_shared": 1652.2,
+        "uherding_pool_bw_mean_jaccard": 0.7209,
+        "uherding_pool_bw_mean_shared": 1675.47,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.7182
+      },
+      "maxherding_unconditioned": {
+        "uherding_author_mean_jaccard": 0.6937,
+        "uherding_author_mean_shared": 1638.13,
+        "uherding_pool_bw_mean_jaccard": 0.7068,
+        "uherding_pool_bw_mean_shared": 1656.27,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.708
+      },
+      "uherding_pool_bw": {
+        "uherding_author_mean_jaccard": 0.9723,
+        "uherding_author_mean_shared": 1971.87,
+        "uherding_pool_bw_mean_jaccard": 1.0,
+        "uherding_pool_bw_mean_shared": 2000.0,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9896
+      },
+      "uherding_pool_bw_unconditioned": {
+        "uherding_author_mean_jaccard": 0.9731,
+        "uherding_author_mean_shared": 1972.73,
+        "uherding_pool_bw_mean_jaccard": 0.9896,
+        "uherding_pool_bw_mean_shared": 1989.53,
+        "uherding_pool_bw_uncond_mean_jaccard": 1.0
+      },
+      "badge": {
+        "uherding_author_mean_jaccard": 0.9432,
+        "uherding_author_mean_shared": 1941.53,
+        "uherding_pool_bw_mean_jaccard": 0.9423,
+        "uherding_pool_bw_mean_shared": 1940.53,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9428
+      },
+      "clue": {
+        "uherding_author_mean_jaccard": 0.9638,
+        "uherding_author_mean_shared": 1963.13,
+        "uherding_pool_bw_mean_jaccard": 0.9762,
+        "uherding_pool_bw_mean_shared": 1975.93,
+        "uherding_pool_bw_uncond_mean_jaccard": 0.9799
+      }
+    }
+  },
+  "per_pool_kernel_stats": [
+    {
+      "trial": 6960,
+      "rho": 0.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.21313836433862993,
+      "author_kernel_offdiag_mean": 1.358729236328979e-06,
+      "author_kernel_offdiag_median": 2.3386570018679785e-12,
+      "author_kernel_offdiag_q99": 5.253824249976874e-07,
+      "author_kernel_offdiag_max": 0.3552065062720665,
+      "author_floor_mean": 0.0013978826993722398,
+      "author_floor_median": 9.929285827389764e-06,
+      "author_floor_q99": 0.03193306570618811,
+      "pool_bw_sigma_15nn": 24.914225223063497,
+      "pool_bw_kernel_offdiag_mean": 0.3875485361656979,
+      "pool_bw_kernel_offdiag_median": 0.38330811253583885,
+      "pool_bw_floor_mean": 0.6767163422790036,
+      "pool_bw_floor_median": 0.6751586337491498,
+      "author_kernel_seconds": 1.6973,
+      "pool_kernel_seconds": 1.2521
+    },
+    {
+      "trial": 6960,
+      "rho": 0.6,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.21313836433862993,
+      "author_kernel_offdiag_mean": 5.555062516977851e-07,
+      "author_kernel_offdiag_median": 2.878562696737084e-12,
+      "author_kernel_offdiag_q99": 3.483915380024713e-07,
+      "author_kernel_offdiag_max": 0.19486927979004004,
+      "author_floor_mean": 0.00045430992546936614,
+      "author_floor_median": 3.0810837197393144e-06,
+      "author_floor_q99": 0.008548710354721628,
+      "pool_bw_sigma_15nn": 25.37821203886098,
+      "pool_bw_kernel_offdiag_mean": 0.3988209164714615,
+      "pool_bw_kernel_offdiag_median": 0.3971658370140355,
+      "pool_bw_floor_mean": 0.6604637994717754,
+      "pool_bw_floor_median": 0.6599851889099801,
+      "author_kernel_seconds": 1.6858,
+      "pool_kernel_seconds": 1.2929
+    },
+    {
+      "trial": 6960,
+      "rho": 1.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.21313836433862993,
+      "author_kernel_offdiag_mean": 9.596398305639733e-07,
+      "author_kernel_offdiag_median": 3.4110557289972766e-12,
+      "author_kernel_offdiag_q99": 8.948158941979965e-07,
+      "author_kernel_offdiag_max": 0.6234042668478931,
+      "author_floor_mean": 9.033542119417468e-05,
+      "author_floor_median": 1.4966115134720751e-06,
+      "author_floor_q99": 0.0019275677986140976,
+      "pool_bw_sigma_15nn": 25.312727960302198,
+      "pool_bw_kernel_offdiag_mean": 0.3972767475813499,
+      "pool_bw_kernel_offdiag_median": 0.39462359176828943,
+      "pool_bw_floor_mean": 0.6441144055429646,
+      "pool_bw_floor_median": 0.6433229972083081,
+      "author_kernel_seconds": 1.6771,
+      "pool_kernel_seconds": 1.3556
+    },
+    {
+      "trial": 6961,
+      "rho": 0.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.17353570773331967,
+      "author_kernel_offdiag_mean": 1.681566532864238e-07,
+      "author_kernel_offdiag_median": 1.2856831016616703e-18,
+      "author_kernel_offdiag_q99": 2.0033483113963485e-09,
+      "author_kernel_offdiag_max": 0.0866579922047029,
+      "author_floor_mean": 0.00045377519895658847,
+      "author_floor_median": 1.5908733040841965e-07,
+      "author_floor_q99": 0.00632288043890915,
+      "pool_bw_sigma_15nn": 24.351700773459186,
+      "pool_bw_kernel_offdiag_mean": 0.35985633283682367,
+      "pool_bw_kernel_offdiag_median": 0.3527914342573867,
+      "pool_bw_floor_mean": 0.6806752506876902,
+      "pool_bw_floor_median": 0.6821569945868586,
+      "author_kernel_seconds": 1.6577,
+      "pool_kernel_seconds": 1.2868
+    },
+    {
+      "trial": 6961,
+      "rho": 0.6,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.17353570773331967,
+      "author_kernel_offdiag_mean": 6.696415249434093e-08,
+      "author_kernel_offdiag_median": 4.386231613163901e-18,
+      "author_kernel_offdiag_q99": 1.5687723081607992e-10,
+      "author_kernel_offdiag_max": 0.056211388776951095,
+      "author_floor_mean": 0.00016331541693081147,
+      "author_floor_median": 6.3639758972430655e-09,
+      "author_floor_q99": 0.0015287619725557855,
+      "pool_bw_sigma_15nn": 25.359990560517446,
+      "pool_bw_kernel_offdiag_mean": 0.401129166609817,
+      "pool_bw_kernel_offdiag_median": 0.39755563930128834,
+      "pool_bw_floor_mean": 0.6673831713221218,
+      "pool_bw_floor_median": 0.6693471607448527,
+      "author_kernel_seconds": 1.6846,
+      "pool_kernel_seconds": 1.3271
+    },
+    {
+      "trial": 6961,
+      "rho": 1.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.17353570773331967,
+      "author_kernel_offdiag_mean": 2.0226752104349573e-07,
+      "author_kernel_offdiag_median": 9.448967538142037e-18,
+      "author_kernel_offdiag_q99": 1.2783892346734022e-10,
+      "author_kernel_offdiag_max": 0.4339430859107533,
+      "author_floor_mean": 2.0980163766728345e-06,
+      "author_floor_median": 9.191310905515781e-10,
+      "author_floor_q99": 3.534185797512201e-05,
+      "pool_bw_sigma_15nn": 25.277894536709947,
+      "pool_bw_kernel_offdiag_mean": 0.41148041816583614,
+      "pool_bw_kernel_offdiag_median": 0.40758999228619885,
+      "pool_bw_floor_mean": 0.6456180404811707,
+      "pool_bw_floor_median": 0.6468659751802768,
+      "author_kernel_seconds": 1.6928,
+      "pool_kernel_seconds": 1.2552
+    },
+    {
+      "trial": 6962,
+      "rho": 0.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.1658570431317419,
+      "author_kernel_offdiag_mean": 5.824359212422654e-07,
+      "author_kernel_offdiag_median": 3.0777918518242195e-20,
+      "author_kernel_offdiag_q99": 7.868529741234872e-11,
+      "author_kernel_offdiag_max": 1.0,
+      "author_floor_mean": 0.0017353372819842881,
+      "author_floor_median": 1.7607075823273383e-08,
+      "author_floor_q99": 0.007605648284120592,
+      "pool_bw_sigma_15nn": 25.004910729886785,
+      "pool_bw_kernel_offdiag_mean": 0.3767917502046891,
+      "pool_bw_kernel_offdiag_median": 0.3715841589972774,
+      "pool_bw_floor_mean": 0.6853536957625352,
+      "pool_bw_floor_median": 0.6831482065236674,
+      "author_kernel_seconds": 1.9512,
+      "pool_kernel_seconds": 1.2976
+    },
+    {
+      "trial": 6962,
+      "rho": 0.6,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.1658570431317419,
+      "author_kernel_offdiag_mean": 1.1649394402152376e-07,
+      "author_kernel_offdiag_median": 5.368844751556256e-20,
+      "author_kernel_offdiag_q99": 9.26135524818573e-12,
+      "author_kernel_offdiag_max": 0.21704653060408083,
+      "author_floor_mean": 0.00047276795871403125,
+      "author_floor_median": 1.0196038199186428e-09,
+      "author_floor_q99": 0.0004872294661050556,
+      "pool_bw_sigma_15nn": 24.67909184735815,
+      "pool_bw_kernel_offdiag_mean": 0.39424639128365635,
+      "pool_bw_kernel_offdiag_median": 0.39097857386548984,
+      "pool_bw_floor_mean": 0.6636536943933152,
+      "pool_bw_floor_median": 0.662789390956428,
+      "author_kernel_seconds": 1.8593,
+      "pool_kernel_seconds": 1.4368
+    },
+    {
+      "trial": 6962,
+      "rho": 1.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.1658570431317419,
+      "author_kernel_offdiag_mean": 6.186500154888072e-08,
+      "author_kernel_offdiag_median": 7.054879510222364e-20,
+      "author_kernel_offdiag_q99": 1.5439246790121158e-11,
+      "author_kernel_offdiag_max": 0.059330691321512107,
+      "author_floor_mean": 3.728123965694019e-06,
+      "author_floor_median": 2.5750157238423723e-10,
+      "author_floor_q99": 3.425813903915339e-05,
+      "pool_bw_sigma_15nn": 24.199100944099285,
+      "pool_bw_kernel_offdiag_mean": 0.39856609786900904,
+      "pool_bw_kernel_offdiag_median": 0.39489411115166106,
+      "pool_bw_floor_mean": 0.6446129432535357,
+      "pool_bw_floor_median": 0.6451194809492531,
+      "author_kernel_seconds": 1.7187,
+      "pool_kernel_seconds": 1.3679
+    },
+    {
+      "trial": 6963,
+      "rho": 0.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.21774951750556312,
+      "author_kernel_offdiag_mean": 3.3961439706137313e-06,
+      "author_kernel_offdiag_median": 4.576362599431366e-12,
+      "author_kernel_offdiag_q99": 3.0174469720869177e-06,
+      "author_kernel_offdiag_max": 1.0,
+      "author_floor_mean": 0.004368522821708835,
+      "author_floor_median": 4.198297975887328e-05,
+      "author_floor_q99": 0.0649864684003234,
+      "pool_bw_sigma_15nn": 23.94810933357182,
+      "pool_bw_kernel_offdiag_mean": 0.3662764826313162,
+      "pool_bw_kernel_offdiag_median": 0.3599953750450446,
+      "pool_bw_floor_mean": 0.6826750615346643,
+      "pool_bw_floor_median": 0.6813623652706541,
+      "author_kernel_seconds": 1.874,
+      "pool_kernel_seconds": 1.2886
+    },
+    {
+      "trial": 6963,
+      "rho": 0.6,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.21774951750556312,
+      "author_kernel_offdiag_mean": 5.95488190846538e-07,
+      "author_kernel_offdiag_median": 8.334349803699727e-12,
+      "author_kernel_offdiag_q99": 5.623650050417624e-07,
+      "author_kernel_offdiag_max": 0.09054184174266873,
+      "author_floor_mean": 0.001307914591476003,
+      "author_floor_median": 7.46987030403016e-06,
+      "author_floor_q99": 0.017216903962977894,
+      "pool_bw_sigma_15nn": 24.501860776083255,
+      "pool_bw_kernel_offdiag_mean": 0.39588110458758424,
+      "pool_bw_kernel_offdiag_median": 0.39248032453339876,
+      "pool_bw_floor_mean": 0.6633885771151834,
+      "pool_bw_floor_median": 0.6628976912349818,
+      "author_kernel_seconds": 1.9193,
+      "pool_kernel_seconds": 1.3055
+    },
+    {
+      "trial": 6963,
+      "rho": 1.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.21774951750556312,
+      "author_kernel_offdiag_mean": 5.641267726629442e-07,
+      "author_kernel_offdiag_median": 1.189218111840353e-11,
+      "author_kernel_offdiag_q99": 6.979591061297541e-07,
+      "author_kernel_offdiag_max": 0.126551566942372,
+      "author_floor_mean": 0.00010874897415161874,
+      "author_floor_median": 2.6866944190715423e-06,
+      "author_floor_q99": 0.0019261459179868803,
+      "pool_bw_sigma_15nn": 24.46716647118783,
+      "pool_bw_kernel_offdiag_mean": 0.4029887951866457,
+      "pool_bw_kernel_offdiag_median": 0.39863996104801624,
+      "pool_bw_floor_mean": 0.6425986998646289,
+      "pool_bw_floor_median": 0.6436497158087552,
+      "author_kernel_seconds": 1.6544,
+      "pool_kernel_seconds": 1.2663
+    },
+    {
+      "trial": 6964,
+      "rho": 0.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.27319314405283784,
+      "author_kernel_offdiag_mean": 3.08385514669499e-05,
+      "author_kernel_offdiag_median": 6.167756811614481e-08,
+      "author_kernel_offdiag_q99": 0.0004115734022141975,
+      "author_kernel_offdiag_max": 0.6756953974458088,
+      "author_floor_mean": 0.010820181426663893,
+      "author_floor_median": 0.0021062445115177454,
+      "author_floor_q99": 0.16434191633901443,
+      "pool_bw_sigma_15nn": 23.641670784655275,
+      "pool_bw_kernel_offdiag_mean": 0.3554191064808029,
+      "pool_bw_kernel_offdiag_median": 0.3480729659168312,
+      "pool_bw_floor_mean": 0.679344695029004,
+      "pool_bw_floor_median": 0.6811494809442054,
+      "author_kernel_seconds": 1.7074,
+      "pool_kernel_seconds": 1.2376
+    },
+    {
+      "trial": 6964,
+      "rho": 0.6,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.27319314405283784,
+      "author_kernel_offdiag_mean": 1.2214228005663612e-05,
+      "author_kernel_offdiag_median": 9.072617162759671e-08,
+      "author_kernel_offdiag_q99": 0.00013075564592569713,
+      "author_kernel_offdiag_max": 0.2963615891307472,
+      "author_floor_mean": 0.005229179410580026,
+      "author_floor_median": 0.000615518039898176,
+      "author_floor_q99": 0.07222558236853274,
+      "pool_bw_sigma_15nn": 24.563694585017117,
+      "pool_bw_kernel_offdiag_mean": 0.3911166432519319,
+      "pool_bw_kernel_offdiag_median": 0.3878300154026084,
+      "pool_bw_floor_mean": 0.6664344868655356,
+      "pool_bw_floor_median": 0.6644442706106676,
+      "author_kernel_seconds": 1.6679,
+      "pool_kernel_seconds": 1.2311
+    },
+    {
+      "trial": 6964,
+      "rho": 1.0,
+      "n_source": 2000,
+      "n_pool": 2500,
+      "author_h_min_source_l2_dist": 0.27319314405283784,
+      "author_kernel_offdiag_mean": 1.299707085216202e-05,
+      "author_kernel_offdiag_median": 1.1999141651351426e-07,
+      "author_kernel_offdiag_q99": 0.00013806230170835195,
+      "author_kernel_offdiag_max": 1.0,
+      "author_floor_mean": 0.0015019032096916178,
+      "author_floor_median": 0.00028389905506466713,
+      "author_floor_q99": 0.023963082360123344,
+      "pool_bw_sigma_15nn": 24.59301085485208,
+      "pool_bw_kernel_offdiag_mean": 0.4036093151100964,
+      "pool_bw_kernel_offdiag_median": 0.3994340273093347,
+      "pool_bw_floor_mean": 0.6462664001838996,
+      "pool_bw_floor_median": 0.648294850046266,
+      "author_kernel_seconds": 1.6341,
+      "pool_kernel_seconds": 1.2336
+    }
+  ]
+}

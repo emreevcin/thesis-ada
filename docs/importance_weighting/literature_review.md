@@ -20,10 +20,10 @@ stochastic gradient rule.
 |---|---|---|
 | Equal | $w_i=1$. Acquired loss share is $\beta$. | What happens without reweighting? |
 | IW | $w_S=\widehat p_T(z)/\widehat p_S(z)$ and $w_A=1$. | Does reweighting the source towards the pool help? Unit acquired weights leave any acquisition bias in the acquired group. |
-| GMM MIS reference | $w(z)=\widehat p_A(z)/[(1-\beta)\widehat p_S(z)+\beta\widehat p_A(z)]$ on both groups. | What happens when treating the acquired concept as the target in the balance heuristic? |
+| GMM MIS reference | $w(z)=\widehat p_T(z)/[(1-\beta)\widehat p_S(z)+\beta\widehat p_T(z)]$ on both groups, with $\widehat p_T$ fitted on the whole unlabelled pool ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)). | Does the balance heuristic, with each group's sampling density in the mixture, improve on reweighting the source alone? |
 | MIS split | Let $\alpha=\sum_{i\in A}w_i/\sum_iw_i$ from the realised MIS weights. Use $w'_S=(1-\alpha)/(1-\beta)$ and $w'_A=\alpha/\beta$. | What changes when the groups keep their total shares and the weights inside each group become uniform? |
 
-Use distinct symbols for pool density $p_T$ and acquired density $p_A$.
+Use distinct symbols for pool density $p_T$ and the acquired rows' sampling density $p_A$. The reference fits only $p_S$ and $p_T$.
 The classical source IW risk identity requires target support covered by source
 and an unchanged conditional label distribution in the representation used.
 With deterministic top-k acquisition in a fixed pool, nonselected images may
@@ -40,21 +40,29 @@ selection. Dependence between selected rows still matters for variance.
 
 If the goal is to target $T$ with proposals $S$ and $A$, the formal balance
 ratio is $p_T/[(1-\beta)p_S+\beta p_A]$, with coverage and the relevant
-conditional-loss assumptions. Replacing $p_A$ by $p_T$ in the denominator
-is an additional approximation. The thesis reference uses $p_A$ in the
-numerator and therefore targets the acquired distribution in its idealised
-importance-sampling interpretation. Estimated ratios, clipping and
+conditional-loss assumptions. Under Random acquisition $p_A=p_T$, so the
+thesis reference $p_T/[(1-\beta)p_S+\beta p_T]$ is exactly this ratio.
+For a selective acquisition function, writing $p_T$ for $p_A$ in the
+denominator is an approximation. Estimated ratios, clipping and
 self-normalisation require separate analysis of bias and variance.
+
+An earlier reading put a density fitted on the acquired batch in the
+numerator and denominator. That targets the acquired distribution rather
+than the pool, and misreads the platform. Fedeli's batch framework refits
+the reference density on the complete post-drift batch, and the platform
+has no acquisition step ([D-10](../decisions.md#d-10-mis-reference-density-is-the-whole-pool)).
+Fitting and evaluating a density on 25 images also produces in-sample
+optimism. The [pool-reference check](pool_reference_check.md) measures both.
 
 For the reference formula, $0\le w\le1/\beta$ where the denominator is
 positive. A large bound at small budgets can still allow concentration.
 Under exact densities and population expectations, let
-$m=(1-\beta)p_S+\beta p_A$. Then the acquired weight share is
-$\alpha_{\mathrm{pop}}=\beta\int p_A^2/m
-=\beta[1+\chi^2(p_A\Vert m)]$. Thus the population share rises above
-the count share as the acquired density separates from the mixture in
-this divergence. This is a consequence of the acquired-reference
-formula, not an accuracy optimum. The formula does not guarantee the
+$m=(1-\beta)p_S+\beta p_T$, with acquired rows drawn from $p_T$. Then the
+acquired weight share is $\alpha_{\mathrm{pop}}=\beta\int p_T^2/m
+=\beta[1+\chi^2(p_T\Vert m)]$. Thus the population share rises above
+the count share as the pool separates from the mixture in this
+divergence, and equals $\beta$ when $p_T=p_S$. This is a consequence of
+the formula, not an accuracy optimum. The formula does not guarantee the
 same inequality for empirical shares from fitted densities.
 With mean-one group weights, MIS split has
 $ESS/N=[(1-\alpha)^2/(1-\beta)+\alpha^2/\beta]^{-1}$.
@@ -69,13 +77,13 @@ and realised target share both globally and per step.
 |---|---|---|
 | [Veach and Guibas, 1995](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Veach95.pdf), §§3 and 5.5 | Balance heuristic combines proposals with mixture denominator ∑(nⱼ/N)pⱼ. The technique can reduce variance compared with relying on a single proposal. | Monte Carlo integration with defined sampling techniques and densities. The authors propose exploring other multiple-proposal applications, including further rendering problems. This is not a CNN training theorem. |
 | [Fedeli et al., 2023](https://re.public.polimi.it/handle/11311/1236403), author abstract | IWDA estimates the joint density of inputs and labels in supervised streams and uses importance-weighted empirical risk minimisation over the stored observations after drift detection. | This is a close precedent for platform retraining. It assumes a supervised stream and analyses abrupt drift. The accessible abstract gives neither the exact weight formula nor the authors' future-work section. |
-| [Fedeli, 2021](https://www.politesi.polimi.it/retrieve/27d18993-28e9-4776-9310-12d099b60ca5/2021_12_FEDELI_Tesi.pdf), §§3.1, 4.1–4.2 and 6.2 | The precursor thesis covers balance MIS, GMMs and direct ratio estimation. Its batch framework fits the latest batch as the reference density before weighted retraining. | The thesis mainly studies regression in 8–15 dimensions. It proposes studying interactions among drift type, density model, reweighting scheme and learner, and investigating dimensionality reduction and higher-dimensional density models. |
+| [Fedeli, 2021](https://www.politesi.polimi.it/retrieve/27d18993-28e9-4776-9310-12d099b60ca5/2021_12_FEDELI_Tesi.pdf), §§3.1, 4.1–4.2 and 6.2 | The precursor thesis covers balance MIS, GMMs and direct ratio estimation. Its batch framework (Algorithm 1) refits the reference density on the complete latest batch, i.e. all post-drift data, before weighted retraining. There is no acquisition step. | The thesis mainly studies regression in 8–15 dimensions. It proposes studying interactions among drift type, density model, reweighting scheme and learner, and investigating dimensionality reduction and higher-dimensional density models. |
 | [Elvira et al., 2019](https://doi.org/10.1214/18-STS668) and [Sbert and Elvira, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8871238/) | Variants change which proposals contribute to the denominator. Generalised balance MIS also separates the sampling fractions from the denominator coefficients, with a corresponding factor for each proposal in the estimator. | These are Monte Carlo variance and cost comparisons. Sbert and Elvira propose adaptive coefficient selection and applications to adaptive sampling and MCMC. Swapping mixture coefficients in the CNN loss alone does not implement that estimator. |
 | [Shimodaira, 2000](https://doi.org/10.1016/S0378-3758(00)00115-4) and [author report](https://stat.sys.i.kyoto-u.ac.jp/wp-content/uploads/2017/07/1998-Shimodaira-rm712-covariate-shift.pdf) | Weighted likelihood under covariate shift. Full density-ratio weighting and uniform weighting can be preferred in different specification regimes. Power weighting uses $w^\lambda$ with $0\le\lambda\le1$. | Results depend on model specification and the predictive criterion. A CNN-specific exponent or stopping rule does not follow. |
 | [Cortes, Mansour and Mohri, 2010](https://papers.nips.cc/paper/4156-learning-bounds-for-importance-weighting.pdf) | Finite-sample learning bounds for bounded weights and for some unbounded weights with a bounded second moment. The second moment captures a variance cost. | Their bounds do not make high ESS a sufficient condition for better accuracy. Estimated weights and missing source support remain separate concerns. |
 | [Ionides, 2008](https://ionides.github.io/pubs/ionides08-jcgs.pdf), §3 and Appendix B | Truncation $w'=\min(w,c)$ limits tail influence at the cost of bias. Appendix B gives a mean-scaled square-root-of-n threshold as an example for self-normalisation. | Monte Carlo estimator analysis. The threshold is not a universal CNN tuning rule. |
 | [Ben-David et al., 2010](https://escholarship.org/uc/item/2nv1j9sc), Theorem 3 | Source–target loss mixture $(1-\alpha)L_S+\alpha L_T$. Bound includes a sample term proportional to √[α²/β + (1−α)²/(1−β)] and terms for domain discrepancy and joint error. | A fixed group coefficient is established. The theorem does not pick an optimal α for selected target labels and ResNet-18. MIS split is a matched-share control, not a new loss family. |
-| [Yamada et al., 2011](https://papers.nips.cc/paper/4254-relative-density-ratio-estimation-for-robust-distribution-comparison.pdf), §§2 and 5 | Relative ratio $p_T/[(1-\lambda)p_S+\lambda p_T]$ is bounded by $1/\lambda$ for λ > 0. The paper studies robust distribution comparison and reports a covariate-shift example. | The estimator changes the target-to-proposal ratio being estimated. Similar algebra to balance MIS when $p_A=p_T$, but a source-only relative IW objective and pooled MIS are different training objectives. |
+| [Yamada et al., 2011](https://papers.nips.cc/paper/4254-relative-density-ratio-estimation-for-robust-distribution-comparison.pdf), §§2 and 5 | Relative ratio $p_T/[(1-\lambda)p_S+\lambda p_T]$ is bounded by $1/\lambda$ for λ > 0. The paper studies robust distribution comparison and reports a covariate-shift example. | The estimator changes the target-to-proposal ratio being estimated. Same algebra as the thesis MIS reference, which applies it to source and acquired rows together. A source-only relative IW objective is a different training objective. |
 | [Tsuboi et al., 2009](https://doi.org/10.2197/ipsjjip.17.138) and [Huang et al., 2006](https://papers.nips.cc/paper_files/paper/2006/hash/a2186aa7c086b46ad4e8bf81e2a3a19b-Abstract.html) | Estimate a density ratio directly or choose source weights by matching kernel feature means. Both avoid fitting two separate densities. | Feature representation, support and regularisation matter. Diagnose estimator failure before expanding the comparison. |
 | [Yan, Chaudhuri and Javidi, 2018](https://proceedings.mlr.press/v80/yan18a/yan18a.pdf), §7 | Combines biased logged data and active labels with MIS based on query/logging propensities over a common population. Reports theory and empirical gains. | A known logging policy and sequential disagreement framework differ from GMM concept densities and one acquired batch. The authors propose tighter concentration analysis, using all accumulated data with variance control and handling unknown logging policies. |
 | [Farquhar, Gal and Rainforth, 2021](https://arxiv.org/html/2101.11665) | Corrects active sampling bias with probability-based risk estimators. A better risk estimate need not improve deep-model generalisation. | Randomised selection probabilities and estimator purpose matter. This is prior art against equating debiasing and accuracy gains. |
@@ -117,9 +125,10 @@ same Random batch and add a nonrandom batch to diagnose acquisition bias when
 budget permits. Record coverage, per-class performance, raw and final weight
 tails, global and per-step ESS, target share and failures. At 2,000 source
 images and 25 acquired labels, β is about 0.01235 and the reference raw MIS
-bound is 81. For a full-covariance GMM in 20 dimensions, one component has
-230 mean and covariance parameters. Use held-out development evidence to
-choose a feasible low-dimensional regularised estimator before the comparison.
+bound is 81. Both reference densities are fitted on at least 2,000 rows
+(source training and the whole pool), so the acquired count no longer limits
+the density fit. Use held-out development evidence to choose the dimension,
+components and covariance before the comparison.
 
 | Observation in development | One next comparison |
 |---|---|
@@ -129,10 +138,14 @@ choose a feasible low-dimensional regularised estimator before the comparison.
 | MIS split matches the useful gain over equal weights across settings | Add one fixed-share control if asking whether MIS is needed to determine the share. Do not claim a tie from a wide interval. |
 | Nonrandom acquisitions omit a target region | Compare against Random at the same budget. Measure coverage. Propensity correction requires a selection design that supplies valid inclusion probabilities. |
 
-The practical IW and the platform MIS reference target different distributions
-when the acquired batch differs from the target pool. Their performance contrast
-alone cannot attribute a difference to the balance denominator. A diagnostic
-that holds the numerator and estimator fixed can isolate that question if needed.
+IW and the MIS reference now share the same fitted $p_S$ and $p_T$. The
+comparison still changes two things at once:
+- the weight formula on source rows, $p_T/p_S$ versus $p_T/[(1-\beta)p_S+\beta p_T]$;
+- the weights on acquired rows, 1 under IW versus the mixture weight under MIS.
+
+An IW-versus-MIS contrast therefore cannot be attributed to the denominator
+alone. MIS versus MIS split holds the group totals fixed and changes only
+the weights within each group.
 
 Label-prior correction and posterior drift remain separate. Input-density
 weights cannot directly correct changed labels at a fixed input. See

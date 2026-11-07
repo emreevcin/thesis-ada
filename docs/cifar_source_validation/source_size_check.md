@@ -1,5 +1,9 @@
 # CIFAR source size development check
 
+Historical seven-class development evidence. The 2,240 and 3,220 candidates
+below are not the current five-class allocation. See the [5 November source
+capacity audit](source_capacity_protocol.md) before using these counts.
+
 4 November 2026. Start with one matched development repeat (6960). Compare nested
 1,120 and 2,240 source training images. Keep the 280 source validation images,
 the 1,400 target development images from unseen fine types and the ImageNet

@@ -1,0 +1,10 @@
+{
+  "trajectories": 720,
+  "states": {
+    "complete": 715,
+    "failure": 5
+  },
+  "evaluation_records": 7185,
+  "max_logged_ce_error": 4.098714105893464e-07,
+  "max_logged_acc_error": 4.440892098500626e-16
+}

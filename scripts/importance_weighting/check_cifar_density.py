@@ -20,12 +20,24 @@ from scripts.importance_weighting.check_density_null import diagnostics, fitted_
 
 
 def sha256(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+    p = Path(path)
+    with p.open("rb") as stream:
+        if hasattr(hashlib, "file_digest"):
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+        h = hashlib.sha256()
+        while True:
+            chunk = stream.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+        return h.hexdigest()
 
 
 @torch.inference_mode()
 def extract_features(data, ids, checkpoint, device):
+    if torch.device(device).type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     table = pq.read_table(data, columns=["img"])
     if ids.min() < 0 or ids.max() >= len(table):
         raise ValueError("image ID outside the verified training parquet")
@@ -95,7 +107,7 @@ def main():
     parser.add_argument("source_manifest", type=Path)
     parser.add_argument("update_development_manifest", type=Path)
     parser.add_argument("checkpoint", type=Path)
-    parser.add_argument("--device", choices=("cpu", "mps"), default="cpu")
+    parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
     args = parser.parse_args()
     config_dir = args.checkpoint.parents[1]
     config = json.loads((config_dir / "config.json").read_text())
@@ -110,9 +122,10 @@ def main():
         pools = {
             name: manifest[f"input_rho_{name}_pool"] for name in ("0", "0.6", "1")
         }
+        evaluation = np.r_[manifest["seen_evaluation"], manifest["unseen_evaluation"]]
     for pool in pools.values():
-        if len(np.unique(pool)) != len(pool) or np.intersect1d(pool, source_ids).size:
-            raise ValueError("pool IDs are duplicated or overlap the source")
+        if len(np.unique(pool)) != len(pool) or np.intersect1d(pool, np.r_[source_ids, evaluation]).size:
+            raise ValueError("pool IDs are duplicated or overlap the source or development evaluation")
     ids = np.unique(np.concatenate((source_ids, *pools.values())))
     features = extract_features(args.train_parquet, ids, args.checkpoint, args.device)
     source = np.searchsorted(ids, source_ids)

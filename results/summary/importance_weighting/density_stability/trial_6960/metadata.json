@@ -1,0 +1,59 @@
+{
+  "trial": 6960,
+  "device": "cuda",
+  "feature_rows": 6000,
+  "features_sha256": "9351f401e46bc295125b4ec08aa7b2600b26be430dd93e1890ea4b20e9f402ea",
+  "checkpoint_sha256": "06e00f899be95bd342ad807087c471b91d3434d3c848ea9a00aa93cff3f58375",
+  "split_manifest_sha256": "009043d53b67af636929af645cf42b301516779549e506b2300c169d96a390eb",
+  "update_development_manifest_sha256": "30ba3c8afcc598fb6c1f0bbd2e7183c00dcc0407b90bef3adc92a39fa4b79ec7",
+  "pca_fit": "source_train",
+  "acquired_counts": [
+    25,
+    125
+  ],
+  "dimensions": [
+    8,
+    16,
+    32
+  ],
+  "models": [
+    [
+      1,
+      "diag"
+    ],
+    [
+      2,
+      "diag"
+    ],
+    [
+      4,
+      "diag"
+    ],
+    [
+      1,
+      "full"
+    ],
+    [
+      2,
+      "full"
+    ],
+    [
+      4,
+      "full"
+    ]
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "repeats": 10,
+  "held_out": 200,
+  "batch": 128,
+  "reg_covar": 1e-06,
+  "max_iter": 500,
+  "precision": "FP32",
+  "torch": "2.14.0+cu130",
+  "runner_sha256": "96849018caea290121fb9946da9c2550f0c9cdde5f4d57a252794e8acd7307bf",
+  "weights_sha256": "9bff08671e639c5ec733f1c0f654b0e2313e90420a458994b511be0ed518dcbd"
+}

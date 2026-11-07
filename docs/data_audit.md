@@ -38,6 +38,9 @@ archived protocol. The PACS checks come from `image/pacs_protocol.py` in the arc
 
 ## CIFAR-first decision for review
 
+> Historical seven-class design record (4 November 2026). Superseded by the owner-confirmed
+> [five-class splits](cifar_data_design/thesis_splits.md). Kept as the audit trail for the choice.
+
 Finish the CIFAR data design and experiment path first. Keep PACS as a separate natural-shift study.
 Its data decisions need not delay CIFAR. Use the CIFAR split manifest as the common source for the
 problem formulation, methods, experimental setup and result figures.
@@ -127,6 +130,9 @@ needs a precision justification for the paired effect sizes of interest. No data
 or drift grid have been frozen.
 
 ## Final CIFAR design review — 4 November 2026
+
+> Historical seven-class design record (4 November 2026). Superseded by the owner-confirmed
+> [five-class splits](cifar_data_design/thesis_splits.md). Kept as the audit trail for the choice.
 
 Treat the next approved design as the thesis design. Reopen it only if a check exposes a concrete
 validity or precision problem, or an alternative provides a material benefit for a declared question.

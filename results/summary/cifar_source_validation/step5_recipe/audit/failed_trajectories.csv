@@ -1,0 +1,6 @@
+regime,rate,repeat,rho,budget,last_finite_step,last_logged_loss,last_logged_grad_norm,peak_logged_grad_norm,valid_milestones,error
+acquired_only,0.003,6960,0.6,25,51,16007.4697265625,467414.71875,467414.71875,1 4 8 16 32,nonfinite update loss
+acquired_only,0.003,6962,1.0,25,374,819731300352.0,6625553809408.0,6625553809408.0,1 4 8 16 32 64 128 256,nonfinite update loss
+acquired_only,0.003,6963,1.0,25,125,20805942.0,257824448.0,257824448.0,1 4 8 16 32 64,nonfinite update loss
+acquired_only,0.003,6964,0.6,25,51,7475.13720703125,136797.0625,136797.0625,1 4 8 16 32,nonfinite update loss
+acquired_only,0.003,6964,1.0,25,124,590395.875,10271882.0,10271882.0,1 4 8 16 32 64,nonfinite update loss
