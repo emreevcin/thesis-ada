@@ -46,6 +46,9 @@ def file_sha(path):
 def main():
     root = Path(sys.argv[1]).resolve()
     hash_checkpoints = "--hash-checkpoints" in sys.argv
+    # an archive holds results only; manifests, parquet files and source checkpoints are read from --inputs-root
+    inputs = Path(sys.argv[sys.argv.index("--inputs-root") + 1]).resolve() if "--inputs-root" in sys.argv else root
+    only = sys.argv[sys.argv.index("--package") + 1] if "--package" in sys.argv else None
     results = root / "results/confirmation_repaired"
     problems, checked, packages = [], 0, 0
     input_hash_cache, code_trees, kept, offloaded, absent = {}, Counter(), 0, 0, 0
@@ -61,7 +64,7 @@ def main():
 
     for meta_path in sorted(results.glob("*/*/metadata.json")):
         pkg = meta_path.parent
-        if pkg.parent.name.startswith("_"):
+        if pkg.parent.name.startswith("_") or (only and str(pkg.relative_to(root)) != only):
             continue
         meta = json.loads(meta_path.read_text())
         packages += 1
@@ -71,16 +74,17 @@ def main():
         code_trees[meta.get("code_tree_sha256")] += 1
         # recorded inputs against the files on disk
         ckpt = Path(meta["checkpoint_path"])
-        ckpt = ckpt if ckpt.is_absolute() else root / ckpt
+        if not ckpt.exists():  # recorded on another host: same relative location under the inputs root
+            ckpt = inputs / "results" / str(ckpt).split("/results/", 1)[-1]
         variant = "thesis"
         for v in ("limited_k10", "limited_k20"):
             if v in pkg.name:
                 variant = v
-        manifest_dir = root / f"results/cifar_data_design/{variant}/trial_{meta['trial']}"
+        manifest_dir = inputs / f"results/cifar_data_design/{variant}/trial_{meta['trial']}"
         for key, path in (("checkpoint_sha256", ckpt), ("source_manifest_sha256", manifest_dir / "split_ids.npz"),
                           ("update_manifest_sha256", manifest_dir / "update_development_main_pool_ids.npz"),
-                          ("parquet_sha256", root / "data/train-00000-of-00001.parquet"),
-                          ("test_parquet_sha256", root / "data/test-00000-of-00001.parquet")):
+                          ("parquet_sha256", inputs / "data/train-00000-of-00001.parquet"),
+                          ("test_parquet_sha256", inputs / "data/test-00000-of-00001.parquet")):
             if meta.get(key) != input_sha(path):
                 bad(name, f"recorded {key} differs from {path}")
         if variant != "thesis" and f"/{variant}/" not in str(ckpt):

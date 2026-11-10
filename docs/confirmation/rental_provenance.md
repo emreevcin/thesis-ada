@@ -26,6 +26,7 @@ f94741a50ca98286198d7fc1f6d685e6dd0c8f89eda2350763b75b0f24c87b73  scripts/cifar_
 |---|---|---|---|---|---|
 | pilot | m:26031 / 60122088 | RTX 4080 SUPER (GPU-fc88c0bd-d43b-0aca-1529-c4e094116057) | EPYC 7282 | 0.241 USD/h, 16 GB disk | pilot only; destroyed after its evidence was copied and checked |
 | rental 1 | m:26031 / 60126647 | RTX 4080 SUPER (GPU-871b5166-19a6-9a4b-24ff-aef2622f7cf6) | EPYC 7282, 16 vCPU | 0.303 USD/h | primary for groups G2–G4 of seeds 76962 and 76964 |
+| rental 2 | m:55547 / 60128796 | RTX 4080 (GPU-b7d27cea-99df-9af7-a7cf-0e3289b0eb95) | EPYC 7742, 32 vCPU | 0.273 USD/h | primary for groups G3–G4 of seeds 76963, 76960 and 76961 |
 
 ## Validation (label-blind)
 
@@ -51,3 +52,33 @@ Note on the unit tests: with four CPU threads, `test_logged_steps_and_parameters
 ## Production on rental 1
 
 Two workers share the one GPU (`rerun_worker.py --gpu 0`, no yielding), started 10 November 21:52 UTC. Queue: ρ = 0 and `posterior_swap`, ρ = 0.6 and `input_class_dependent`, `label_common_10` and its control, for seeds 76962 and 76964 (12 packages, 3,000 trajectories). Final checkpoints are written for every trajectory. Finished packages are copied with all outputs to `/experiments/emree00/thesis-ada-rerun/rental1_archive` on Snake and verified there by SHA-256 and size.
+
+## Rental 2 (added 10 November, 22:18 UTC)
+
+m:137344 (France), the preferred machine, had been rented by someone else; m:55547 (Pennsylvania) met the approved conditions (RTX 4080 class, 150 GB, at most 0.30 USD/h).
+
+| Check | Rental 2 GPU |
+|---|---|
+| inputs (163 files), environment, code tree | pass |
+| 61 unit tests (one thread) | pass |
+| 10 production trajectories, failures | 0 |
+| inference guard, max | 0.0 |
+| deterministic replay, max abs logit difference (110 files) | 0.0 |
+| checkpoint reload parity (atol 0) | 10 / 10 |
+| one process, trajectories per hour | 130.3 |
+| two processes on the GPU, trajectories per hour | 211.1 |
+| solo run against the same slice run beside another process | bit-identical |
+
+Evidence: `results/summary/confirmation_repaired/rental2_validation/`. Two workers started at 22:18 UTC on ρ = 0.6 and `input_class_dependent`, then `label_common_10` and its control, for seeds 76963 and 76960 (taken from Snake's pending queue, none started) and 76961 (taken from GB10's pending queue, none started): 12 packages, 3,000 trajectories, final checkpoints on.
+
+## Archive, second copy and deletion rule
+
+`offload_gb10_checkpoints.py` runs on the Mac, one process per source (rental 1, rental 2, GB10). For every finished package it:
+
+1. streams the whole package (checkpoints and all outputs) to `/experiments/emree00/thesis-ada-rerun/<source>_archive` on Snake;
+2. recomputes SHA-256 and size of every archived checkpoint against `complete.json`;
+3. loads every archived checkpoint and checks that its parameters hash to the recorded `final_parameter_sha256`;
+4. runs `verify_rerun_artifacts.py` on the archived package (test logits, held-out files, ledgers, selections, inputs, provenance);
+5. makes a second copy on Snake's `/data` disk (a different physical disk) and compares it by checksum.
+
+Local checkpoint copies are deleted only on rental 1 (owner approval of 10 November), only after steps 1–5, only while that instance has less than 30 GB free, and only after both Snake copies have been hashed again immediately before deletion. Rental 2 and GB10 are archive-only. Tested on a copied trial package: a wrong count, and a corrupted second copy, each blocked deletion.
