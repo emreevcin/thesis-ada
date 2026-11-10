@@ -437,6 +437,65 @@ Record new entries here as each decision is made.
      Active experiments must not be terminated; existing calendar reservations must not be compromised; scientific scope and experimental controls must remain unchanged.
 - **Date / status.** 7 November 2026, Owner approved. Binding constraint governing all pipeline execution and transition gates.
 
+### D-23 Deterministic-mode discrepancy in the first confirmation campaign
 
+- **Question.** The frozen update recipe (D-18, D-20) specifies deterministic FP32. Did the first confirmation campaign (7–10 November 2026) run that way, and what follows if it did not?
+- **Evidence.** `metadata.json` of every package records `deterministic_algorithms`. Counted over all completed trajectories (10 November 2026):
 
+  | Host | Stage | `deterministic_algorithms` | Trajectories |
+  |---|---|---|---:|
+  | Snake | 1 and 2 | False | 13,350 |
+  | GB10 | 1 | False | 1,629 |
+  | Mac | 1 | False | 815 |
+  | Mac | 3 (seed 76962) | False | 500 |
+  | GB10 | 2 (seed 76960) | True | 3,500 |
+  | Colab | 1 and 2 (seed 76963) | True | 2,150 |
+  | Mac | 3 | True | 1,042 |
+  | Snake | 3 (partial) | True | 107 |
 
+  16,294 of 23,093 trajectories (70.6 %) ran with the flag off; 6,799 ran with it on. Precision (FP32, TF32 off) was as specified everywhere.
+- **Confirmed.** The recipe (optimiser, rate, steps, batch, seeds, batch order, augmentation) was the same in both groups; only the cuDNN algorithm choice differed. A same-device replay with the flag on reproduces a flag-on run bit for bit (Snake, Mac). The [incident report](confirmation/incident_and_recovery_report.md) records that a flag-on replay of a flag-off Snake run differs in step-512 accuracy by 0.3–0.8 pp per trajectory (five trajectories). The cost of the flag is small: median seconds per trajectory 44.1 on vs 46.9 off (GB10), 25.2 vs 20.5–21.4 (Snake), 98.8 vs 90.7–91.9 (Mac).
+- **Not established.** Whether the flag changes any mean contrast. The per-trajectory differences are of the size of run-to-run noise, but no paired on/off comparison over a full condition exists. Cause, read from the code: at commit `dc13af7` `run_stage1.py` prints "FP32 deterministic" but never calls `torch.use_deterministic_algorithms`; only the command-line entry of `run_unified_update.py` did. The GB10 copy of `run_stage2.py` contained the call, which matches the flag being on for GB10 Stage 2.
+- **Consequence.** The 16,294 trajectories are valid samples of the recipe but are not bit-reproducible and deviate from the frozen protocol. They remain development evidence on the held-out diagnostic set. The official-test rerun (D-26) runs every trajectory with the flag on and replaces these cells for the core conditions.
+- **Safeguards.** Every runner calls `configure_determinism`; the worker audit and `verify_rerun_artifacts.py` reject a package whose metadata does not record deterministic FP32.
+- **Date / status.** 10 November 2026, recorded at the owner's request.
+
+### D-24 Concurrent writes into the same package folders on Snake
+
+- **Question.** Which trajectories were written by two processes at once, and what can still be used from them?
+- **Evidence.** On 9 November 2026 two orchestrators on Snake (`snake_chain_session_20261109_0130` and `snake_gpu1_opportunistic_20261109_080254`) processed Stage 2 packages of seed 76962 at the same time. The runner deleted an unfinished trajectory folder before starting it and held no lock. A scan of all 13,458 Snake trajectory folders found 888 with two step-512 rows in `evaluations.jsonl`: 142–149 in each of `label_common_10`, `label_common_10_control`, `label_common_2_control`, `label_common_5`, `label_common_5_control` and `posterior_swap` for seed 76962, and 9 for seed 76961. In 19 of them `steps.jsonl` is broken (392–513 lines or interleaved text). GB10 (5,130 folders), Mac (2,359) and the Colab downloads (2,150) show none.
+- **Confirmed.** Both writers ran the same configuration: the folder path encodes seed, condition, method, budget, regime and arm; the two step-512 rows carry identical batch-order and augmentation hashes in all 888 folders; `complete.json` agrees with the folder path. The saved step-512 logits equal the later of the two rows in all 888 folders, and the held-out table uses that row. The two rows differ in accuracy in 830 folders (runs were not deterministic, D-23) and coincide in 58.
+- **Not established.** Which process wrote each intermediate file (steps 64, 128, 256) and each `steps.jsonl`. The weights are not part of the batch-order hash; that `complete.json` and `weight_ledger.csv` agree for these folders was not recomputed.
+- **Consequence.** For the 888 trajectories only the step-512 held-out values are used. Their rows at steps 64–256 and the 19 broken step logs are excluded from learning curves and per-step weight diagnostics. Nothing was deleted.
+- **Safeguards.** One exclusive lock per package folder, holding host and PID (`acquire_package_lock`); a second writer is refused, and a partial folder is removed only by the lock holder. Tests: `tests/test_rerun_safety.py::PackageLockTests`. In the pre-launch trial two workers reached for the same package in the same second and the second was refused.
+- **Date / status.** 10 November 2026, recorded at the owner's request.
+
+### D-25 Seen and unseen groups in the official-test scorer under source exposure
+
+- **Question.** How does the scorer decide which test images are of seen fine types when the source set holds a few unseen-type images (k = 10, 20)?
+- **Evidence.** `score_official_test.py` took the seen fine types from the fine labels present in `source_train`. With k = 10 or 20 the source set holds every fine type, so all 25 types counted as seen: on the real manifests of seeds 76960, 76962 and 76964 the scorer marked 1,500 of 1,500 ρ = 1 test images as seen (design: 0).
+- **Choice.** Seen fine types come from the design of the seed: the fine types of `target_development_seen`, which hold seen types only and are identical for k = 0, 10 and 20 (checked on 5 seeds × 3 exposure levels). The posterior-swap exchange types use the same source. Test: `ScorerSeenTypesTests`.
+- **Effect on existing outputs.** Overall accuracy and cross-entropy were never affected. The only prepared file that carries the wrong grouping is `results/summary/confirmation/mac_interim_scores.csv`: its 1,500 rows with k > 0 have `seen_accuracy` equal to `target_accuracy` and an empty `unseen_accuracy`. That file is already unusable because of the test-preprocessing defect (D-26) and is not tracked. The Stage 3 held-out summaries (`all_verified_heldout_evals_22750.csv`, `heldout_exposure_ablation.csv`, the Stage 3 section of the held-out report) do not pass through the scorer; they take the groups from the fixed held-out sets, and in all 1,500 k > 0 rows `unseen_acc` equals the ρ = 1 target accuracy as it should. No prepared Stage 3 summary needs correction.
+- **Date / status.** 10 November 2026, recorded at the owner's request.
+
+### D-26 Official-test rerun: scope, order and gates
+
+- **Question.** After the test-inference defect (official-test logits computed without the 112 × 112 resize and normalisation; final weights not saved), what is rerun, where, and under which gates?
+- **Evidence.** [Preprocessing bug audit](confirmation/preprocessing_bug_audit.md), [incident report](confirmation/incident_and_recovery_report.md), [launch record](confirmation/rerun_launch_record.md).
+- **Choice (Owner, 10 November 2026).**
+  1. **Scope.** The approved production scope is the 11,250-trajectory core (Option B): Stage 1 (ρ = 0, 0.6, 1), source exposure k = 10 and 20, and four Stage 2 conditions (`posterior_swap`, `input_class_dependent`, `label_common_10`, `label_common_10_control`), five seeds, deterministic FP32.
+  2. **Tier 2 is gated.** The other ten label-shift conditions (12,500 trajectories) are prepared as job definitions (`_state/queue_tier2_gated.json` on each host) and do not start by themselves. Launching them needs an explicit owner decision on schedule, compute and thesis progress.
+  3. **Devices.** Snake runs seeds 76963, 76960, 76962, 76964 (the two A6000 GPUs give bit-identical results); GB10 runs seed 76961. A seed never changes host.
+  4. **Official-test scoring.** No official-test accuracy is computed or inspected while the core is being produced. Integrity checks on finished trajectories are label-blind. The scoring and analysis protocol is frozen in [official_test_analysis_protocol.md](confirmation/official_test_analysis_protocol.md) and is applied once, when all 45 core packages are complete and verified. Intermediate official-test performance is not used to change settings, select conditions or alter the scope.
+  5. **Running jobs** are not stopped or restarted without need.
+- **Date / status.** 10 November 2026, Owner. Core running since 13:06 CET.
+
+### D-27 Final checkpoints on GB10: bounded retention and verified offload
+
+- **Question.** GB10 has about 60 GB free; one package of final checkpoints is 11.2 GB. Can checkpoints be kept without filling the disk?
+- **Choice (Owner, 10 November 2026).** Omitting checkpoints is not the default.
+  1. `checkpoint_retention.py` runs beside the GB10 worker. Before a package starts it keeps checkpoints if at least 35 GB are free and omits them otherwise; below 5 GB it creates the STOP file. A running package is never edited.
+  2. `offload_gb10_checkpoints.py` runs on the Mac (GB10 cannot reach Snake). For every finished package it streams the checkpoints to `/experiments/emree00/thesis-ada-rerun/gb10_checkpoint_archive` on Snake, recomputes SHA-256 and size there against `complete.json`, and deletes a GB10 copy only after its archived copy has been verified. A wrong count or hash deletes nothing (tested on a copied trial package).
+- **Residual risk, stated exactly.** The two exposure packages of seed 76961 (500 trajectories) started before this decision and have no checkpoints. If the Mac is offline for long, later packages are written without checkpoints once free space falls below 35 GB. For such trajectories the weights can be recovered only by a deterministic replay on GB10 (about 55 s per trajectory), which can be verified against the `final_parameter_sha256` recorded in every `complete.json`. A replay is a recomputation, not a stored artifact: it depends on GB10, its software versions and the inputs staying available. The inference guard and the logit hashes show that saved logits belong to the trained model and the stated preprocessing; they do not allow any new quantity to be computed from that model. They are not a substitute for the weights.
+- **Verification in place of weights.** `verify_rerun_artifacts.py` recomputes, independently of the runner, the logit hashes, image IDs, held-out accuracies, weight hashes from the ledger, selection hashes and input hashes of every finished trajectory (first run: 1,236 trajectories on both hosts, 0 problems).
+- **Date / status.** 10 November 2026, Owner. Retention and offload running.
