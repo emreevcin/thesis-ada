@@ -1,0 +1,59 @@
+== 2026-11-10 21:14:41 UTC pilot start on 729d6c558033
+== 1. inputs: SHA-256 of every bundled file
+./scripts/confirmation/rental_pilot.sh: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+== 2. environment (must equal the Snake environment of the running rerun)
+python 3.11.11 | cuda 12.4 | cudnn 90100 | gpu NVIDIA GeForce RTX 4080 SUPER
+environment OK
+NVIDIA GeForce RTX 4080 SUPER, 595.99.02, 16376 MiB
+4
+Mem:              62           2          43           0          16          59
+overlay          16G  1.5G   15G   9% /
+== 3. code tree hash
+code tree OK a7bdd2d19453522bf1f6d63d6bfdaa286e2c4f5b8de060f1c37daea5f0d2a039
+== 4. tests (preprocessing regression, safety, checkpoint reload, weights, loss, selection)
+----------------------------------------------------------------------
+Ran 61 tests in 165.725s
+
+OK
+== 5. production slice A (10 trajectories, checkpoints on)
+slice A wall time: 262 s
+== 6. deterministic replay B of the same slice
+== 7. checkpoint reload parity for every trajectory of slice A (atol 0)
+  random/acquired_0500/source_plus_acquired/iw_lr_0.0003: ckpt=final_model_step_0512.pt (44797402 B) test_diff=0.0 test_sha_eq=True seen_diff=0.0 unseen_diff=0.0 passed=True
+  random/acquired_0500/source_plus_acquired/mis_lr_0.0003: ckpt=final_model_step_0512.pt (44797402 B) test_diff=0.0 test_sha_eq=True seen_diff=0.0 unseen_diff=0.0 passed=True
+  random/acquired_0500/source_plus_acquired/mis_split_lr_0.0003: ckpt=final_model_step_0512.pt (44797402 B) test_diff=0.0 test_sha_eq=True seen_diff=0.0 unseen_diff=0.0 passed=True
+== 8. two processes on one GPU (aggregate throughput)
+two concurrent slices wall time: 324 s
+== 9. report
+{
+ "host": {
+  "host": "729d6c558033",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "torch": "2.6.0+cu124",
+  "device": "cuda",
+  "cuda_visible_devices": "0",
+  "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "cudnn": 90100,
+  "cuda": "12.4",
+  "gpu_index": "0",
+  "gpu_uuid": "GPU-fc88c0bd-d43b-0aca-1529-c4e094116057"
+ },
+ "deterministic": true,
+ "trajectories": 10,
+ "failures": 0,
+ "guard_max": 0.0,
+ "replay_max_abs_logit_diff": 0.0,
+ "replay_parameters_equal": true,
+ "replay_files": 110,
+ "reload_parity_all_passed": true,
+ "reload_trajectories": 10,
+ "slice_wall_seconds": 262,
+ "spa_seconds_mean": 25.846418373010238,
+ "spa_seconds_max": 26.941158775007352,
+ "est_trajectories_per_hour_single": 124.8,
+ "two_process_wall_seconds": 324,
+ "est_trajectories_per_hour_two": 201.8,
+ "checkpoint_bytes": 44797338,
+ "PASS": true
+}

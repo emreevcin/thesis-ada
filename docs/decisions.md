@@ -499,3 +499,19 @@ Record new entries here as each decision is made.
 - **Residual risk, stated exactly.** The two exposure packages of seed 76961 (500 trajectories) started before this decision and have no checkpoints. If the Mac is offline for long, later packages are written without checkpoints once free space falls below 35 GB. For such trajectories the weights can be recovered only by a deterministic replay on GB10 (about 55 s per trajectory), which can be verified against the `final_parameter_sha256` recorded in every `complete.json`. A replay is a recomputation, not a stored artifact: it depends on GB10, its software versions and the inputs staying available. The inference guard and the logit hashes show that saved logits belong to the trained model and the stated preprocessing; they do not allow any new quantity to be computed from that model. They are not a substitute for the weights.
 - **Verification in place of weights.** `verify_rerun_artifacts.py` recomputes, independently of the runner, the logit hashes, image IDs, held-out accuracies, weight hashes from the ledger, selection hashes and input hashes of every finished trajectory (first run: 1,236 trajectories on both hosts, 0 problems).
 - **Date / status.** 10 November 2026, Owner. Retention and offload running.
+
+### D-28 Rented GPUs and group-level device allocation for the rerun
+
+- **Question.** Snake is shared and yields often; the core would finish on 12 November without paid compute. Can rented GPUs take part of the work without repeating finished trajectories and without splitting a comparison across devices?
+- **Evidence.** On 10 November at 21:40 CET every seed had ρ = 1 finished on its home machine, so moving a whole seed would repeat at least 250 valid trajectories per seed. The frozen analysis ([protocol](confirmation/official_test_analysis_protocol.md)) forms paired differences inside one package, plus one cross-package quantity, the exposure contrast (k = 10, 20 against k = 0 at ρ = 1).
+- **Choice (Owner, 10 November 2026).** Allocation is by comparison group, not by seed. Within a seed these packages share one device:
+  - G1: ρ = 1, k = 10, k = 20 (exposure contrast);
+  - G2: ρ = 0 and `posterior_swap` (`posterior_control` is scored on the ρ = 0 models);
+  - G3: ρ = 0.6 and `input_class_dependent` (the matched-uniform control is scored on the ρ = 0.6 models);
+  - G4: `label_common_10` and its control;
+  - Stage 5: each label-shift condition with its control.
+  This keeps every compared pair on one device (thesis section 6.6). It relaxes the project rule in `CLAUDE.md` section 4 that a whole repeat stays on one device; comparisons across groups of one seed (for example ρ = 0 against ρ = 0.6) may now span devices and are reported with the device of each package.
+- **Ownership.** A group belongs to the device that started any of its packages. No finished trajectory is repeated. `_state/ownership.json` on Snake lists the primary device of every package. If a primary fails integrity or cannot finish, a backup run may replace the whole group; a duplicate is never chosen by accuracy.
+- **Budget.** Owner ceiling 25–35 USD on Vast.ai on-demand instances, one validated pilot first, no scaling without authorisation.
+- **Safeguards unchanged.** Same commit (`7a2347f`, code tree `a7bdd2d1…`), same package versions as Snake, deterministic FP32, inference guard, package lock, label-blind verification, final checkpoints kept and archived on Snake, official-test scoring locked until the 45-package trigger.
+- **Date / status.** 10 November 2026, Owner approved ("İkisini de onaylıyorum"). Snake queue reordered at 21:20 UTC; groups G2–G4 of seeds 76962 and 76964 assigned to the first rented GPU.

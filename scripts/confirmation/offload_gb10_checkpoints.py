@@ -29,6 +29,7 @@ GB10_ROOT = "/home/emreevcin/thesis-ada-rerun"
 SNAKE = "snake"
 ARCHIVE = "/experiments/emree00/thesis-ada-rerun/gb10_checkpoint_archive"
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20"]
+ALSO_OUTPUTS = False
 
 LIST_REMOTE = r'''
 import json, sys
@@ -104,13 +105,14 @@ def remote_python(host, code, *argv):
     return json.loads(out.stdout.strip().splitlines()[-1])
 
 
-def offload_package(job, log):
+def offload_package(job, log, prune=True):
     rel = job["output"]
     archive_pkg = f"{ARCHIVE}/{rel}"
     subprocess.run([*SSH, SNAKE, "mkdir", "-p", ARCHIVE], check=True)
     send = subprocess.Popen(
         [*SSH, "-o", "Compression=no", GB10,
-         f"cd {GB10_ROOT} && find {rel} \\( -name 'final_model_step_*.pt' -o -name complete.json -o -name metadata.json \\) -print0 | tar --null -cf - -T -"],
+         (f"cd {GB10_ROOT} && tar -cf - {rel}" if ALSO_OUTPUTS else
+          f"cd {GB10_ROOT} && find {rel} \\( -name 'final_model_step_*.pt' -o -name complete.json -o -name metadata.json \\) -print0 | tar --null -cf - -T -")],
         stdout=subprocess.PIPE)
     receive = subprocess.run([*SSH, "-o", "Compression=no", SNAKE, f"tar -xf - -C {ARCHIVE}"], stdin=send.stdout)
     send.stdout.close()
@@ -123,6 +125,10 @@ def offload_package(job, log):
                  expected=job["checkpoints"], bad=verified["bad"][:5]))
         return False
     verified.update(archive_host=SNAKE, archive_path=archive_pkg)
+    if not prune:
+        log(dict(job=job["id"], status="archived and verified; local copies kept (no-prune)",
+                 checkpoints=len(verified["ok"]), archive=archive_pkg))
+        return True
     subprocess.run([*SSH, GB10, f"cat > {GB10_ROOT}/{rel}/.offload_verified.json"], input=json.dumps(verified), text=True, check=True)
     pruned = remote_python(GB10, PRUNE_REMOTE, f"{GB10_ROOT}/{rel}")
     log(dict(job=job["id"], status="offloaded and verified", checkpoints=len(verified["ok"]),
@@ -131,11 +137,20 @@ def offload_package(job, log):
 
 
 def main():
+    global GB10, GB10_ROOT, ARCHIVE, ALSO_OUTPUTS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--interval", type=float, default=600.0)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--source-host", default=GB10, help="ssh host that holds the checkpoints")
+    parser.add_argument("--source-root", default=GB10_ROOT, help="rerun folder on that host")
+    parser.add_argument("--archive", default=ARCHIVE, help="archive folder on Snake for this source")
+    parser.add_argument("--also-outputs", action="store_true",
+                        help="also archive every small output file of the package (rented hosts are not permanent)")
+    parser.add_argument("--no-prune", action="store_true",
+                        help="archive and verify only; never delete a local checkpoint")
     parser.add_argument("--log", type=Path, default=ROOT / "results/summary/confirmation_repaired/gb10_checkpoint_offload_log.jsonl")
     args = parser.parse_args()
+    GB10, GB10_ROOT, ARCHIVE, ALSO_OUTPUTS = args.source_host, args.source_root, args.archive, args.also_outputs
     args.log.parent.mkdir(parents=True, exist_ok=True)
 
     def log(record):
@@ -144,10 +159,14 @@ def main():
         with args.log.open("a") as stream:
             stream.write(json.dumps(record) + "\n")
 
+    archived = set()
     while True:
         try:
             for job in remote_python(GB10, LIST_REMOTE, GB10_ROOT):
-                offload_package(job, log)
+                if args.no_prune and job["id"] in archived:
+                    continue
+                if offload_package(job, log, prune=not args.no_prune):
+                    archived.add(job["id"])
         except (subprocess.CalledProcessError, json.JSONDecodeError, IndexError, OSError) as error:
             log(dict(status="pass failed, will retry", error=str(error)[:300]))
         if args.once:
