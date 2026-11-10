@@ -7,11 +7,10 @@ Compares:
 across 27 matched cells (3 development repeats x 3 rhos x 3 budgets [25, 500, 2500]).
 """
 import argparse
-import csv
 import json
 import math
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import List, Tuple
 
 
 def t_interval_95(diffs: List[float]) -> Tuple[float, float, float]:

@@ -15,7 +15,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 from scipy import stats
 
@@ -136,7 +135,6 @@ def plot_fig1_source_accuracy_vs_drift(df: pd.DataFrame, out_prefix: Path):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    caption_note = f"Source-only R13 target development accuracy across drift levels ($N={len(df_step0['trial'].unique())}$ repeats)."
     fig.tight_layout()
     fig.savefig(out_prefix.with_suffix(".png"), dpi=300)
     fig.savefig(out_prefix.with_suffix(".pdf"))
@@ -168,7 +166,6 @@ def plot_fig2_accuracy_vs_budget(df: pd.DataFrame, out_prefix: Path):
                 continue
             grp = df_m.groupby("budget")["target_accuracy"]
             means = grp.mean().values * 100
-            sems = grp.sem().values * 100
             budgets = grp.mean().index.values
 
             c = METHOD_COLORS.get(m, "#333333")
@@ -243,7 +240,6 @@ def plot_fig3_gain_over_random(df: pd.DataFrame, out_prefix: Path):
                 continue
             grp = df_m.groupby("budget")["gain_pp"]
             means = grp.mean().values
-            sems = grp.sem().values
             budgets = grp.mean().index.values
 
             c = METHOD_COLORS.get(m, "#333333")

@@ -5,36 +5,21 @@ Uses the frozen Step 3 source recipe (scripts.cifar_source_validation.validate_s
 """
 
 import csv
-import hashlib
 import json
 import subprocess
 import sys
 import time
 from pathlib import Path
 
+from scripts.confirmation.run_unified_update import find_parquet
+from scripts.importance_weighting.check_cifar_density import sha256
+
 ROOT = Path(__file__).resolve().parents[2]
-ARCHIVE = Path.home() / "Projects/active_learning_pipeline"
 CONFIRMATION_TRIALS = tuple(range(76960, 76970))
 
 
-def sha256(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def _find_train_parquet() -> Path:
-    candidates = [
-        *ARCHIVE.glob("image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
-        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
-        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
-    ]
-    if candidates:
-        return candidates[0]
-    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
-
-
 def main():
-    parquet = _find_train_parquet()
+    parquet = find_parquet("train-00000-of-00001.parquet")
     records = []
     started = time.monotonic()
     for idx, trial in enumerate(CONFIRMATION_TRIALS, start=1):

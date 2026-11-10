@@ -20,17 +20,12 @@ from scripts.importance_weighting.check_density_null import diagnostics, fitted_
 
 
 def sha256(path):
-    p = Path(path)
-    with p.open("rb") as stream:
-        if hasattr(hashlib, "file_digest"):
-            return hashlib.file_digest(stream, "sha256").hexdigest()
-        h = hashlib.sha256()
-        while True:
-            chunk = stream.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-        return h.hexdigest()
+    """SHA-256 of a file, read in chunks (hashlib.file_digest needs Python 3.11; Snake runs 3.10)."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 @torch.inference_mode()

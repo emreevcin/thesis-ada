@@ -38,7 +38,12 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
 from scripts.cifar_source_validation.validate_weighted_update import make_weights, raw512_crossfit_logs
-from scripts.importance_weighting.check_density_candidates import MAIN_BUDGETS, load_for_diagnostics as load
+from scripts.importance_weighting.check_density_candidates import (
+    MAIN_BUDGETS,
+    _find_run,
+    _find_train_parquet,
+    load_for_diagnostics as load,
+)
 from scripts.importance_weighting.check_gmm_stability import write_csv
 from src.weights import weight_diagnostics
 
@@ -121,25 +126,6 @@ def bic_choice(x, rows, rng):
                                     random_state=0).fit(x[fit_rows])
             results.append((model.bic(x[held]), components, covariance))
     return min(results)
-
-
-def _find_train_parquet() -> Path:
-    candidates = [
-        *Path.home().glob("Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
-        *Path.home().glob(".cache/huggingface/hub/datasets--uoft-cs--cifar100/snapshots/*/cifar100/train-00000-of-00001.parquet"),
-        *(ROOT / "data").glob("**/train-00000-of-00001.parquet"),
-    ]
-    if candidates:
-        return candidates[0]
-    raise FileNotFoundError("cifar100 train-00000-of-00001.parquet not found.")
-
-
-def _find_run(trial: int) -> Path:
-    lr_root = ROOT / "results/cifar_source_validation/learning_rate"
-    matches = list(lr_root.glob(f"source_split_*_{trial}")) or list(lr_root.glob(f"*_{trial}"))
-    if not matches:
-        raise FileNotFoundError(f"No source split run found for trial {trial}")
-    return matches[0] / "lr_0.003"
 
 
 def main():

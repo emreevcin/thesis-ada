@@ -1,4 +1,4 @@
-"""Audit archive trial IDs, reserve 10 unused confirmation repeats (7000-7009), and verify their splits.
+"""Audit archive trial IDs, reserve 10 unused confirmation repeats (76960-76969), and verify their splits.
 
 Owner decision D-17 (item 7):
   - Audit ~/Projects/active_learning_pipeline and thesis-ada for all previously used trial IDs / seeds.
@@ -154,7 +154,7 @@ def generate_and_verify_confirmation_splits(dataset: Path) -> dict:
         if changed_classes.count(name) != 2:
             raise ValueError(f"Confirmation class rotation unbalanced for {name}: {changed_classes}")
 
-    # Measure seen-subtype set overlap and source/pool image overlap against development trials 6960-6969
+    # Measure source-training image overlap and non-duplication against development trials 6960-6969
     dev_sources = {}
     for d_trial in DEVELOPMENT_TRIALS:
         with np.load(ROOT / f"results/cifar_data_design/thesis/trial_{d_trial}/split_ids.npz") as m:

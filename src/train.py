@@ -13,3 +13,4 @@ def weighted_cross_entropy(logits, labels, weights):
         raise ValueError("one weight per labelled row is required")
     losses = F.cross_entropy(logits, labels, reduction="none")
     return (losses * weights).mean()
+ 

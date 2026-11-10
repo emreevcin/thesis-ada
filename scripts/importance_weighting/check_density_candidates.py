@@ -167,7 +167,6 @@ def load_for_diagnostics(trial):
 
 
 def load(trial):
-    run = _find_run(trial)
     manifests = ROOT / f"results/cifar_data_design/thesis/trial_{trial}"
     with np.load(manifests / "split_ids.npz") as manifest:
         source_ids = manifest["source_train"]

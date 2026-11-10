@@ -1,17 +1,23 @@
 """Known-answer unit tests for D-20 unified runner, budget mapping, %100 canonicalization,
 official-test scoring isolation, limited_k10 manifests, and Stage 5 adaptation remedies."""
 
+import hashlib
 import json
+import tempfile
 from pathlib import Path
 import unittest
 
 import numpy as np
+import torch
+from torchvision.models import resnet18
 
+from scripts.cifar_source_validation.validate_source import evaluate, image_batch
 from scripts.cifar_source_validation.validate_weighted_update import CONDITIONS_ALL, _load_pool_ids
 from scripts.confirmation.run_unified_update import (
     STRUCTURAL_TRAINING_EQUIVALENTS,
     precompute_selections,
     resolve_budgets_for_pool,
+    save_blind_test_inventory_logits,
 )
 from scripts.confirmation.score_official_test import score_test_logits_for_condition
 from src import adapt
@@ -136,6 +142,35 @@ class D20UnifiedPipelineTests(unittest.TestCase):
         gate_clean = adapt.contradiction_gate(src_probs, acq_clean, conf_threshold=0.70, rate_threshold=0.05)
         self.assertEqual(gate_clean["selected_regime"], "source_plus_acquired")
         self.assertEqual(gate_clean["contradiction_rate"], 0.0)
+
+    def test_save_blind_test_inventory_logits_matches_evaluate_preprocessing(self):
+        """Regression test: blind test-inventory inference must apply `image_batch` (112px + ImageNet norm)."""
+        torch.manual_seed(1234)
+        model = resnet18(weights=None, num_classes=5)
+        model.train()
+        with torch.no_grad():
+            for _ in range(2):
+                model(image_batch(torch.rand(16, 3, 32, 32)))
+        model.eval()
+
+        raw_images = torch.rand(12, 3, 32, 32)
+        test_ids = np.arange(50000, 50012, dtype=np.int64)
+        dummy_labels = torch.zeros(12, dtype=torch.long)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            eval_npz = tmp_dir / "eval.npz"
+            blind_npz = tmp_dir / "blind.npz"
+
+            evaluate(model, raw_images, dummy_labels, "cpu", logits_path=eval_npz)
+            logits_sha = save_blind_test_inventory_logits(model, raw_images, test_ids, "cpu", blind_npz)
+
+            with np.load(eval_npz) as ev, np.load(blind_npz) as bl, torch.no_grad():
+                np.testing.assert_array_equal(bl["image_ids"], test_ids)
+                np.testing.assert_allclose(bl["logits"], ev["logits"], atol=1e-5, rtol=1e-5)
+                self.assertEqual(logits_sha, hashlib.sha256(bl["logits"].tobytes()).hexdigest())
+                unpreprocessed = model(raw_images).numpy()
+                self.assertGreater(float(np.abs(bl["logits"] - unpreprocessed).max()), 1e-2)
 
 
 if __name__ == "__main__":

@@ -23,7 +23,6 @@ import json
 import math
 import os
 import shutil
-import time
 from pathlib import Path
 
 import numpy as np
@@ -33,11 +32,12 @@ from PIL import Image
 from sklearn.decomposition import PCA
 
 from scripts.acquisition.run_stage_b import FROZEN_LR, STAGE_B_MILESTONES, get_probabilities
-from scripts.cifar_source_validation.validate_source import BATCH
+from scripts.cifar_source_validation.validate_source import BATCH, image_batch
 from scripts.cifar_source_validation.validate_weighted_update import (
     ARMS_ALL,
     CONDITIONS_ALL,
     REGIMES,
+    StopRequested,
     _load_pool_ids,
     _target_score_description,
     direct_logistic_crossfit_logs,
@@ -46,8 +46,10 @@ from scripts.cifar_source_validation.validate_weighted_update import (
     load_checkpoint,
     raw512_crossfit_logs,
     sha256,
+    stop_requested,
     trajectory,
     write_csv,
+    write_json_atomic,
 )
 from src import select
 from src.data import LabelOracle
@@ -55,10 +57,164 @@ from src.weights import acquired_only_weights, mis_split_weights, mis_weights, s
 
 DEFAULT_BUDGET_FRACTIONS = (0.01, 0.05, 0.10, 0.20, 0.40, 0.60, 0.80, 1.00)
 DEFAULT_ARMS = ("equal", "iw", "mis", "mis_split")
+# evaluate() and the test-inference routine run the same model on the same preprocessed batches;
+# under deterministic FP32 they agree bit for bit. The tolerance only absorbs non-deterministic
+# backends (MPS); a missing resize or normalisation gives differences of order 1 or more.
+INFERENCE_GUARD_TOLERANCE = 1e-3
 STRUCTURAL_TRAINING_EQUIVALENTS = {
     "input_matched_uniform": "input_rho_0.6",
     "posterior_control": "input_rho_0",
 }
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_PARQUET_SEARCH = (
+    Path.home() / "Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100",
+    Path.home() / "al_0073/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100",
+    Path("/content/cifar100"),
+    Path("/content/cifar100_data"),
+    ROOT / "data",
+)
+
+
+def find_parquet(name: str) -> Path:
+    """Locate a CIFAR-100 parquet file across standard workspace and cache locations."""
+    for base in DEFAULT_PARQUET_SEARCH:
+        candidate = base / name
+        if candidate.exists():
+            return candidate
+    matches = [p for p in Path.home().glob(f"**/{name}") if "cifar100" in str(p)]
+    if matches:
+        return matches[0]
+    raise FileNotFoundError(f"Could not locate {name}")
+
+
+class InferenceGuardError(RuntimeError):
+    """The test-inference routine disagrees with evaluate(); a pipeline bug, fatal for the whole run."""
+
+
+class PackageLocked(RuntimeError):
+    """Another live process owns this package folder."""
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def acquire_package_lock(output: Path) -> Path:
+    """Take the exclusive lock of one package folder (one writer per trial x condition).
+
+    The lock file is created with O_EXCL and holds host and PID. A lock left by a dead process on
+    this host is replaced; a lock from another host or a live process raises `PackageLocked`.
+    Two writers in one folder mixed 888 trajectories on 9 November 2026; this prevents it.
+    """
+    import socket
+
+    lock = output / ".package.lock"
+    me = dict(host=socket.gethostname(), pid=os.getpid())
+    for _ in range(2):
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                owner = json.loads(lock.read_text())
+            except (OSError, json.JSONDecodeError):
+                owner = {}
+            if owner.get("host") == me["host"] and isinstance(owner.get("pid"), int) and not _pid_alive(owner["pid"]):
+                stale = lock.with_name(f".package.lock.stale.{owner['pid']}.{os.getpid()}")
+                try:
+                    lock.rename(stale)
+                    stale.unlink()
+                except OSError:
+                    pass
+                continue
+            raise PackageLocked(f"{output} is locked by {owner}")
+        with os.fdopen(fd, "w") as stream:
+            stream.write(json.dumps(me))
+        return lock
+    raise PackageLocked(f"could not take the lock of {output}")
+
+
+def release_package_lock(lock: Path) -> None:
+    try:
+        owner = json.loads(lock.read_text())
+        if owner.get("pid") == os.getpid():
+            lock.unlink()
+    except (OSError, json.JSONDecodeError):
+        pass
+
+
+def device_identity(device: str) -> dict:
+    """Host, accelerator and library identity recorded with every package and trajectory."""
+    import platform
+    import socket
+    import subprocess
+
+    info = dict(host=socket.gethostname(), platform=platform.platform(), torch=str(torch.__version__),
+                device=device, cuda_visible_devices=os.environ.get("CUDA_VISIBLE_DEVICES"))
+    if device == "cuda":
+        info.update(gpu_name=torch.cuda.get_device_name(0), cudnn=torch.backends.cudnn.version(),
+                    cuda=torch.version.cuda)
+        try:
+            query = subprocess.run(
+                ["nvidia-smi", "--query-gpu=index,uuid,name", "--format=csv,noheader"],
+                capture_output=True, text=True, check=False).stdout.strip().splitlines()
+            visible = (os.environ.get("CUDA_VISIBLE_DEVICES") or "").split(",")[0].strip()
+            rows = [[c.strip() for c in line.split(",")] for line in query]
+            match = [r for r in rows if visible in (r[0], r[1])] if visible else rows[:1]
+            if match:
+                info.update(gpu_index=match[0][0], gpu_uuid=match[0][1])
+        except OSError:
+            pass
+    return info
+
+
+def code_tree_sha256(root: Path = None) -> str:
+    """SHA-256 over every .py file under src/ and scripts/ (path and content), sorted by path."""
+    root = root or ROOT
+    digest = hashlib.sha256()
+    for path in sorted([*root.glob("src/**/*.py"), *root.glob("scripts/**/*.py")]):
+        digest.update(str(path.relative_to(root)).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def trajectory_is_complete(traj_dir: Path, needs_test_logits: bool, milestones) -> bool:
+    """A trajectory counts as finished only if complete.json and every final artifact exist."""
+    complete_file = traj_dir / "complete.json"
+    if not complete_file.exists():
+        return False
+    try:
+        info = json.loads(complete_file.read_text())
+    except json.JSONDecodeError:
+        return False
+    last = max(milestones)
+    needed = [traj_dir / "evaluations.jsonl", traj_dir / f"seen_step_{last:04}.npz", traj_dir / f"unseen_step_{last:04}.npz"]
+    if needs_test_logits:
+        needed.append(traj_dir / f"test_inventory_logits_step_{last:04}.npz")
+        if not info.get("test_inventory_logits_sha256"):
+            return False
+    return all(f.exists() for f in needed)
+
+
+def count_completed_trajectories(output_dir: Path) -> int:
+    """Count completed CNN update trajectories under `output_dir`."""
+    if not output_dir.exists():
+        return 0
+    return len(list(output_dir.glob("**/complete.json")))
+
+
+def configure_determinism(device: str) -> None:
+    """Enforce deterministic FP32 execution across CUDA, MPS, and CPU."""
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    torch.use_deterministic_algorithms(True, warn_only=(device == "mps"))
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cudnn.benchmark = False
 
 
 def resolve_budgets_for_pool(pool_size: int, budget_fractions=DEFAULT_BUDGET_FRACTIONS, explicit_budgets=None) -> list[int]:
@@ -133,21 +289,78 @@ def compute_arm_weights_from_cached_densities(
 
 
 @torch.no_grad()
+def _forward_image_batch_logits(model, images: torch.Tensor, device: str) -> tuple[np.ndarray, str]:
+    model.eval()
+    chunks = []
+    for start in range(0, len(images), BATCH):
+        batch = image_batch(images[start : start + BATCH]).to(device)
+        chunks.append(model(batch).detach().cpu().numpy().astype(np.float32))
+    logits = np.concatenate(chunks, axis=0)
+    return logits, hashlib.sha256(logits.tobytes()).hexdigest()
+
+
+@torch.no_grad()
 def save_blind_test_inventory_logits(model, test_images: torch.Tensor, test_ids: np.ndarray, device: str, out_path: Path):
     """Forward-only inference on unlabelled official test inventory images (`columns=['img']` only).
 
+    Applies the exact same `image_batch` preprocessing (112x112 bilinear resize + ImageNet normalization)
+    used during source training, feature extraction, update training, and `evaluate()`.
     Test labels are NEVER loaded or passed to this function. Writes compressed `.npz` with
     `image_ids`, `logits` (FP32) and returns the SHA-256 digest of the logits array.
     """
-    model.eval()
-    chunks = []
-    for start in range(0, len(test_images), BATCH):
-        batch = test_images[start : start + BATCH].to(device)
-        chunks.append(model(batch).detach().cpu().numpy().astype(np.float32))
-    logits = np.concatenate(chunks, axis=0)
-    logits_sha = hashlib.sha256(logits.tobytes()).hexdigest()
+    logits, logits_sha = _forward_image_batch_logits(model, test_images, device)
     np.savez_compressed(out_path, image_ids=np.asarray(test_ids, dtype=np.int64), logits=logits)
     return logits_sha
+
+
+@torch.no_grad()
+def recompute_test_inventory_logits_from_checkpoint(
+    checkpoint_path: Path,
+    test_images: torch.Tensor,
+    test_ids: np.ndarray,
+    device: str,
+    out_path: Path | None = None,
+) -> tuple[np.ndarray, str, dict]:
+    """Reload a saved final update checkpoint from disk and recompute blind test inventory logits."""
+    from scripts.cifar_source_validation.validate_weighted_update import (
+        PREPROCESSING_CONFIG,
+        load_saved_model_checkpoint,
+    )
+
+    model, ckpt_meta = load_saved_model_checkpoint(checkpoint_path, device)
+    saved_preproc = ckpt_meta.get("preprocessing")
+    if saved_preproc is not None and saved_preproc != PREPROCESSING_CONFIG:
+        raise ValueError(
+            f"Checkpoint preprocessing {saved_preproc!r} does not match expected {PREPROCESSING_CONFIG!r}"
+        )
+    logits, logits_sha = _forward_image_batch_logits(model, test_images, device)
+    if out_path is not None:
+        np.savez_compressed(out_path, image_ids=np.asarray(test_ids, dtype=np.int64), logits=logits)
+    return logits, logits_sha, ckpt_meta
+
+
+def add_common_execution_args(parser: argparse.ArgumentParser) -> None:
+    """Attach optional runtime overrides shared across confirmation stage runners."""
+    parser.add_argument(
+        "--milestones",
+        nargs="+",
+        type=int,
+        default=None,
+        help="Optional optimiser step evaluation milestones (defaults to 64 128 256 512)",
+    )
+    parser.add_argument(
+        "--budget-fractions",
+        nargs="+",
+        type=float,
+        default=None,
+        help="Optional pool budget fractions (defaults to 0.01 0.05 0.10 0.20 0.40 0.60 0.80 1.00)",
+    )
+    parser.add_argument(
+        "--methods",
+        nargs="+",
+        default=None,
+        help="Optional subset of acquisition methods (defaults to all 7 D-20 methods)",
+    )
 
 
 def precompute_selections(
@@ -206,9 +419,10 @@ def run_unified_package(
     test_parquet: Path | None = None,
     allow_equivalent_rerun: bool = False,
     stop_file: Path = Path.home() / "al_runs/STOP",
+    save_final_checkpoint: bool = True,
 ):
-    if stop_file.exists():
-        raise RuntimeError(f"STOP file {stop_file} is present")
+    if stop_requested(stop_file):
+        raise StopRequested(f"STOP requested ({stop_file})")
 
     if condition in STRUCTURAL_TRAINING_EQUIVALENTS and not allow_equivalent_rerun:
         canonical = STRUCTURAL_TRAINING_EQUIVALENTS[condition]
@@ -220,6 +434,24 @@ def run_unified_package(
 
     rho_value = float(condition.split("_")[-1]) if condition.startswith("input_rho_") else 0.0
     output.mkdir(parents=True, exist_ok=resume)
+    package_lock = acquire_package_lock(output)
+    try:
+        return _run_locked_package(
+            train_parquet=train_parquet, source_manifest=source_manifest, update_manifest=update_manifest,
+            checkpoint=checkpoint, output=output, trial=trial, condition=condition, rho_value=rho_value,
+            budget_fractions=budget_fractions, explicit_budgets=explicit_budgets, methods=methods,
+            regimes=regimes, arms=arms, rate=rate, milestones=milestones, device=device, resume=resume,
+            test_parquet=test_parquet, stop_file=stop_file, save_final_checkpoint=save_final_checkpoint,
+        )
+    finally:
+        release_package_lock(package_lock)
+
+
+def _run_locked_package(
+    *, train_parquet, source_manifest, update_manifest, checkpoint, output, trial, condition, rho_value,
+    budget_fractions, explicit_budgets, methods, regimes, arms, rate, milestones, device, resume,
+    test_parquet, stop_file, save_final_checkpoint,
+):
 
     # 1. Verify checkpoint and manifests
     config_dir = checkpoint.parents[1]
@@ -298,6 +530,13 @@ def run_unified_package(
         test_images_tensor = torch.from_numpy(np.stack(test_pixels)).permute(0, 3, 1, 2).contiguous().float() / 255.0
 
     # 6. Write package metadata
+    import os
+    from scripts.cifar_source_validation.validate_weighted_update import (
+        PREPROCESSING_CONFIG,
+        git_commit_sha,
+    )
+
+    repo_root = Path(__file__).resolve().parents[2]
     metadata = dict(
         stage="D20_Unified_Confirmation",
         trial=trial,
@@ -310,19 +549,50 @@ def run_unified_package(
         arms=list(arms),
         rate=rate,
         milestones=list(milestones),
+        seed=int(trial + 95000),
+        selection_seed=int(selection_seed),
+        checkpoint_path=str(checkpoint),
         checkpoint_sha256=sha256(checkpoint),
+        source_config_sha256=sha256(config_dir / "config.json"),
         parquet_sha256=config["train_parquet_sha256"],
         test_parquet_sha256=sha256(test_parquet) if test_parquet is not None else None,
+        test_preprocessing="image_batch_112x112_imagenet_norm" if test_parquet is not None else None,
+        preprocessing=dict(PREPROCESSING_CONFIG),
         source_manifest_sha256=sha256(source_manifest),
         update_manifest_sha256=sha256(update_manifest),
         feature_sha256=hashlib.sha256(features.tobytes()).hexdigest(),
+        git_commit=git_commit_sha(repo_root),
+        code_tree_sha256=code_tree_sha256(repo_root),
+        device_identity=device_identity(device),
+        save_final_checkpoint=bool(save_final_checkpoint),
+        runner_sha256=sha256(Path(__file__)),
+        trainer_sha256=sha256(repo_root / "scripts/cifar_source_validation/validate_weighted_update.py"),
+        training_config=dict(
+            architecture="resnet18",
+            precision="FP32",
+            tf32=False,
+            deterministic_algorithms=bool(torch.are_deterministic_algorithms_enabled()),
+            cudnn_benchmark=bool(torch.backends.cudnn.benchmark),
+            cublas_workspace_config=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+            optimizer="SGD",
+            rate=float(rate),
+            momentum=0.9,
+            weight_decay=0.0005,
+            batch_size=int(BATCH),
+            milestones=[int(m) for m in milestones],
+            schedule="constant",
+            bn_running_stats_frozen=True,
+            bn_affine_trainable=True,
+        ),
         device=device,
         precision="FP32",
         tf32=False,
         deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
         target_score=_target_score_description(condition),
     )
-    (output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    write_json_atomic(output / "metadata.json", metadata)
+    with (output / "invocations.jsonl").open("a") as stream:
+        stream.write(json.dumps(metadata) + "\n")
 
     initial_model = load_checkpoint(checkpoint, device)
     package_summary = []
@@ -429,8 +699,9 @@ def run_unified_package(
                 failure_file = traj_dir / "failure.json"
                 test_logits_file = traj_dir / f"test_inventory_logits_step_{max(milestones):04}.npz"
 
-                if resume and (complete_file.exists() or failure_file.exists()):
-                    status_str = "complete" if complete_file.exists() else "failed"
+                finished = trajectory_is_complete(traj_dir, test_images_tensor is not None, milestones)
+                if resume and (finished or failure_file.exists()):
+                    status_str = "complete" if finished else "failed"
                     print(
                         f"SKIP ({status_str}): {method_label} B={budget} {regime}/{arm}",
                         flush=True,
@@ -442,11 +713,15 @@ def run_unified_package(
                             for line in f:
                                 if line.strip():
                                     last_eval = json.loads(line)
+                    complete_info = json.loads(complete_file.read_text()) if finished else {}
                     cell_results[(regime, arm)] = dict(
                         status=status_str,
                         traj_dir=str(traj_dir.relative_to(output)),
                         target_accuracy=last_eval.get("target_accuracy"),
                         target_loss=last_eval.get("target_loss"),
+                        final_checkpoint=complete_info.get("final_checkpoint"),
+                        final_checkpoint_sha256=complete_info.get("final_checkpoint_sha256"),
+                        test_inventory_logits_sha256=complete_info.get("test_inventory_logits_sha256"),
                     )
                     continue
 
@@ -466,9 +741,61 @@ def run_unified_package(
                     acquired_class_coverage=selection_meta["acquired_class_coverage"],
                     changed_acquired_count=changed_acq,
                 )
+                extra_checkpoint_meta = dict(
+                    source_checkpoint_path=str(checkpoint),
+                    source_checkpoint_sha256=metadata["checkpoint_sha256"],
+                    source_config_sha256=metadata["source_config_sha256"],
+                    train_parquet_sha256=metadata["parquet_sha256"],
+                    test_parquet_sha256=metadata["test_parquet_sha256"],
+                    source_manifest_sha256=metadata["source_manifest_sha256"],
+                    update_manifest_sha256=metadata["update_manifest_sha256"],
+                    feature_sha256=metadata["feature_sha256"],
+                    selection_seed=int(selection_seed),
+                    selected_ids_sha256=hashlib.sha256(
+                        np.asarray(selected_ids, dtype=np.int64).tobytes()
+                    ).hexdigest(),
+                    runner_sha256=metadata["runner_sha256"],
+                    trainer_sha256=metadata["trainer_sha256"],
+                    device=device,
+                    device_identity=metadata["device_identity"],
+                    code_tree_sha256=metadata["code_tree_sha256"],
+                    method=method_label,
+                    budget=int(budget),
+                    regime=regime,
+                    arm=arm,
+                )
+
+                def _finalise(final_model, traj_out, _file=test_logits_file):
+                    """Runs after training and before complete.json: preprocessing guard, then test logits."""
+                    last = max(milestones)
+                    extra = {}
+                    # Guard: the test-inference routine must reproduce the held-out evaluation logits
+                    # of the same model on the same images. No test label is involved.
+                    guard_logits, _ = _forward_image_batch_logits(final_model, eval_x["seen"], device)
+                    with np.load(traj_out / f"seen_step_{last:04}.npz") as saved:
+                        guard_diff = float(np.abs(guard_logits.astype(np.float64) - saved["logits"].astype(np.float64)).max())
+                    extra["inference_guard_max_abs_diff"] = guard_diff
+                    if not guard_diff <= INFERENCE_GUARD_TOLERANCE:
+                        raise InferenceGuardError(
+                            f"test-inference routine disagrees with evaluate() on held-out images (max abs diff {guard_diff:.3e})"
+                        )
+                    if test_images_tensor is not None:
+                        logits, logits_sha = _forward_image_batch_logits(final_model, test_images_tensor, device)
+                        if not np.isfinite(logits).all():
+                            raise RuntimeError("nonfinite test inventory logits")
+                        tmp_file = _file.with_name(f".{_file.name}.tmp.npz")
+                        np.savez_compressed(tmp_file, image_ids=np.asarray(test_inventory_ids, dtype=np.int64), logits=logits)
+                        tmp_file.replace(_file)
+                        extra.update(
+                            test_inventory_logits=_file.name,
+                            test_inventory_logits_sha256=logits_sha,
+                            test_preprocessing="image_batch_112x112_imagenet_norm",
+                            test_predicted_class_counts=[int(v) for v in np.bincount(logits.argmax(1), minlength=logits.shape[1])],
+                        )
+                    return extra
 
                 def _run_and_optionally_score_test():
-                    final_model = trajectory(
+                    trajectory(
                         initial_model,
                         x_ten,
                         y_ten,
@@ -487,11 +814,10 @@ def run_unified_package(
                         trial=trial,
                         swapped_seen_mask=swapped_seen_mask,
                         extra_complete=extra_complete,
+                        extra_checkpoint_meta=extra_checkpoint_meta,
+                        before_complete=_finalise,
+                        save_final_checkpoint=save_final_checkpoint,
                     )
-                    if test_images_tensor is not None:
-                        save_blind_test_inventory_logits(
-                            final_model, test_images_tensor, test_inventory_ids, device, test_logits_file
-                        )
 
                 try:
                     _run_and_optionally_score_test()
@@ -500,23 +826,35 @@ def run_unified_package(
                         for line in f:
                             if line.strip():
                                 last_eval = json.loads(line)
+                    complete_info = json.loads(complete_file.read_text())
                     cell_results[(regime, arm)] = dict(
                         status="complete",
                         traj_dir=str(traj_dir.relative_to(output)),
                         target_accuracy=last_eval.get("target_accuracy"),
                         target_loss=last_eval.get("target_loss"),
+                        final_checkpoint=complete_info.get("final_checkpoint"),
+                        final_checkpoint_sha256=complete_info.get("final_checkpoint_sha256"),
+                        test_inventory_logits_sha256=complete_info.get("test_inventory_logits_sha256"),
                     )
+                except (StopRequested, KeyboardInterrupt):
+                    # Yielding the GPU is not a failure: drop the partial folder so it is rerun.
+                    shutil.rmtree(traj_dir, ignore_errors=True)
+                    raise
                 except Exception as e:
+                    if stop_requested(stop_file):
+                        shutil.rmtree(traj_dir, ignore_errors=True)
+                        raise StopRequested(f"stopped during {traj_dir}") from e
                     traj_dir.mkdir(parents=True, exist_ok=True)
-                    failure_file.write_text(json.dumps(dict(error=str(e)), indent=2) + "\n")
+                    import traceback
+                    write_json_atomic(failure_file, dict(error=str(e), traceback=traceback.format_exc()))
                     cell_results[(regime, arm)] = dict(
                         status="failed",
                         traj_dir=str(traj_dir.relative_to(output)),
                         error=str(e),
                     )
-                    if stop_file.exists():
-                        raise
                     print(f"FAILED {traj_dir}: {e}", flush=True)
+                    if isinstance(e, InferenceGuardError):
+                        raise
         return cell_results
 
     # 7. Execute all non-100% budgets per method
@@ -548,11 +886,14 @@ def run_unified_package(
                     status=info["status"],
                     target_accuracy=info.get("target_accuracy"),
                     target_loss=info.get("target_loss"),
+                    final_checkpoint=info.get("final_checkpoint"),
+                    final_checkpoint_sha256=info.get("final_checkpoint_sha256"),
+                    test_inventory_logits_sha256=info.get("test_inventory_logits_sha256"),
                 )
                 (ref_dir / "shared_reference.json").write_text(json.dumps(pointer, indent=2) + "\n")
                 package_summary.append(dict(method=method, budget=n_pool, regime=regime, arm=arm, **info))
 
-    (output / "package_summary.json").write_text(json.dumps(package_summary, indent=2) + "\n")
+    write_json_atomic(output / "package_summary.json", package_summary)
     print(f"Unified package complete: {output} ({len(package_summary)} records)", flush=True)
     return package_summary
 
@@ -579,12 +920,8 @@ def main():
     parser.add_argument("--allow-equivalent-rerun", action="store_true")
     args = parser.parse_args()
 
-    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.set_num_threads(1)
-    torch.use_deterministic_algorithms(True, warn_only=(args.device == "mps"))
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
-    torch.backends.cudnn.benchmark = False
+    configure_determinism(args.device)
 
     run_unified_package(
         train_parquet=args.train_parquet,

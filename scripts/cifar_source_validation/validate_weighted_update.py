@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import time
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from sklearn.decomposition import PCA
 from torchvision.models import resnet18
 
 from scripts.cifar_data_design.generate import HETEROGENEOUS_SHARES, THESIS_CLASSES
-from scripts.cifar_source_validation.validate_source import BATCH, evaluate, image_batch
+from scripts.cifar_source_validation.validate_source import BATCH, SIZE, evaluate, image_batch
 from scripts.importance_weighting.check_cifar_density import extract_features, sha256
 from scripts.importance_weighting.check_density_audit import C_GRID, log_ratio_from_domain_logits
 from scripts.importance_weighting.check_gmm_stability import fit, write_csv
@@ -39,15 +40,106 @@ CONDITIONS_ALL = (
 )
 
 
+PREPROCESSING_CONFIG = {
+    "resize_size": [SIZE, SIZE],
+    "interpolation": "bilinear",
+    "align_corners": False,
+    "input_range": [0.0, 1.0],
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "train_augmentation": "reflect_pad_4_random_crop_32_random_hflip",
+    "eval_augmentation": "none",
+}
+
+
+class StopRequested(RuntimeError):
+    """The owner STOP file or a termination signal asked the run to yield; not a trajectory failure."""
+
+
+STOP_SIGNAL = {"requested": False}
+
+
+def install_stop_signal_handlers():
+    """Turn SIGTERM / SIGINT into a cooperative stop that is checked before every optimiser step."""
+    import signal
+
+    def _request_stop(signum, frame):
+        STOP_SIGNAL["requested"] = True
+
+    signal.signal(signal.SIGTERM, _request_stop)
+    signal.signal(signal.SIGINT, _request_stop)
+
+
+def stop_requested(stop_file) -> bool:
+    return STOP_SIGNAL["requested"] or (stop_file is not None and Path(stop_file).exists())
+
+
+def write_json_atomic(path: Path, payload) -> None:
+    """Write JSON through a temporary file and rename, so readers never see a partial file."""
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def git_commit_sha(repo_root: Path | None = None) -> str | None:
+    """Return verified git HEAD SHA if available, or from `code_manifest.json` when all file hashes match."""
+    root = repo_root or Path(__file__).resolve().parents[2]
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        sha = proc.stdout.strip()
+        if proc.returncode == 0 and sha:
+            return sha
+    except OSError:
+        pass
+    manifest = root / "code_manifest.json"
+    if manifest.exists():
+        try:
+            payload = json.loads(manifest.read_text())
+            listed_files = payload.get("files")
+            if isinstance(listed_files, dict) and listed_files:
+                for rel_path, expected_sha in listed_files.items():
+                    candidate = root / rel_path
+                    if not candidate.exists() or sha256(candidate) != expected_sha:
+                        return None
+            return payload.get("git_head") or payload.get("git_commit")
+        except (OSError, json.JSONDecodeError):
+            return None
+    return None
+
+
 def tensor_hash(tensor):
     return hashlib.sha256(tensor.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
 def load_checkpoint(path, device):
     state = torch.load(path, weights_only=True, map_location="cpu")
+    if isinstance(state, dict) and "model_state_dict" in state:
+        state = state["model_state_dict"]
     model = resnet18(weights=None, num_classes=state["fc.weight"].shape[0])
     model.load_state_dict(state)
     return model.to(device)
+
+
+def load_saved_model_checkpoint(path: Path | str, device="cpu"):
+    """Load a saved ResNet-18 checkpoint (structured final bundle or raw state_dict) in eval mode."""
+    payload = torch.load(path, weights_only=True, map_location="cpu")
+    if isinstance(payload, dict) and "model_state_dict" in payload:
+        state = payload["model_state_dict"]
+        meta = {k: v for k, v in payload.items() if k != "model_state_dict"}
+    else:
+        state = payload
+        meta = {}
+    model = resnet18(weights=None, num_classes=state["fc.weight"].shape[0])
+    model.load_state_dict(state)
+    model = model.to(device)
+    model.eval()
+    return model, meta
 
 
 def raw512_crossfit_logs(features, source, pool, folds=5, seed=0):
@@ -240,12 +332,18 @@ def training_mode(model):
 
 def trajectory(initial, x, y, acquired, weights, eval_x, eval_y, device, output,
                *, rate, milestones, seed, rho, stop_file, condition=None, trial=0,
-               swapped_seen_mask=None, extra_complete=None):
+               swapped_seen_mask=None, extra_complete=None, extra_checkpoint_meta=None,
+               before_complete=None, save_final_checkpoint=True):
     """Paired draws; fail before stepping on zero weights or nonfinite gradients.
 
     Every batch of the shuffled update rows is used, including a final batch shorter than BATCH;
     with fewer rows than BATCH each optimiser step is one full pass. exposure[i] counts the optimiser
     steps whose loss included row i; it is reported per group at each evaluation and saved.
+
+    `before_complete(model, output)` runs after training and before `complete.json` is written; the
+    dict it returns is merged into `complete.json`. `complete.json` is therefore the last file written,
+    and its presence means every artifact of the trajectory (including test logits) exists.
+    A STOP request raises `StopRequested`, which callers must not record as a failure.
     """
     if len(x) == 0 or len(x) != len(y) or len(x) != len(acquired) or len(x) != len(weights):
         raise ValueError("update rows, labels, group mask and weights must be nonempty and aligned")
@@ -311,8 +409,8 @@ def trajectory(initial, x, y, acquired, weights, eval_x, eval_y, device, output,
     with (output / "steps.jsonl").open("w") as stream:
         while step < max(milestones):
             for ids in torch.randperm(len(x), generator=generator).split(BATCH):
-                if stop_file.exists():
-                    raise RuntimeError("Owner compute STOP file is present")
+                if stop_requested(stop_file):
+                    raise StopRequested("Owner compute STOP requested")
                 training_mode(model)
                 batch_weights = weights[ids]
                 if batch_weights.sum() <= 0:
@@ -341,18 +439,114 @@ def trajectory(initial, x, y, acquired, weights, eval_x, eval_y, device, output,
                     score(step)
                 if step >= max(milestones):
                     break
+    model.eval()
     final = weights.numpy().astype(np.float64)
     top = np.sort(final)[-max(1, len(final) // 100):]
     groups = {f"{name}_ess_share": float(final[mask].sum() ** 2 / (final[mask] ** 2).sum() / mask.sum())
               for name, mask in (("source", ~acquired), ("acquired", acquired)) if mask.any()}
     np.savez_compressed(output / "exposure.npz", exposure=exposure, acquired=acquired)
-    complete_payload = dict(steps=step, rate=rate, condition=condition, update_rows=len(x),
-        passes=float(exposure.sum() / len(x)), exposure=exposure_summary(),
+
+    training_config = dict(
+        architecture="resnet18",
+        num_classes=int(model.fc.out_features),
+        precision="FP32",
+        tf32=False,
+        deterministic_algorithms=bool(torch.are_deterministic_algorithms_enabled()),
+        cudnn_benchmark=bool(torch.backends.cudnn.benchmark),
+        cublas_workspace_config=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+        optimizer="SGD",
+        rate=float(rate),
+        momentum=0.9,
+        weight_decay=0.0005,
+        batch_size=int(BATCH),
+        steps=int(step),
+        milestones=[int(m) for m in milestones],
+        schedule="constant",
+        bn_running_stats_frozen=True,
+        bn_affine_trainable=True,
+        bn_buffers_unchanged=True,
+        update_rows=int(len(x)),
+        source_rows=int((~np.asarray(acquired, dtype=bool)).sum()),
+        acquired_rows=int(np.asarray(acquired, dtype=bool).sum()),
+        rho=float(rho),
+        seed=int(seed),
+        trial=int(trial),
+        condition=condition,
+    )
+    init_param_sha256 = tensor_hash(torch.cat([p.flatten() for p in initial_parameters]))
+    final_param_sha256 = tensor_hash(torch.cat([p.detach().flatten() for p in model.parameters()]))
+    weights_sha256 = hashlib.sha256(
+        weights.detach().cpu().contiguous().numpy().astype(np.float32).tobytes()
+    ).hexdigest()
+    acquired_sha256 = hashlib.sha256(np.asarray(acquired, dtype=np.bool_).tobytes()).hexdigest()
+    batch_order_sha256 = batch_hash.hexdigest()
+    augmentation_sha256 = augmentation_hash.hexdigest()
+    commit_sha = git_commit_sha()
+
+    ckpt_name = f"final_model_step_{step:04}.pt"
+    ckpt_path = output / ckpt_name
+    tmp_ckpt_path = output / f".{ckpt_name}.tmp"
+    final_cpu_state = ({k: v.detach().cpu().contiguous() for k, v in model.state_dict().items()}
+                       if save_final_checkpoint else None)
+    ckpt_payload = dict(
+        format_version=1,
+        model_state_dict=final_cpu_state,
+        step=int(step),
+        seed=int(seed),
+        trial=int(trial),
+        condition=condition,
+        rate=float(rate),
+        rho=float(rho),
+        git_commit=commit_sha,
+        training_config=training_config,
+        preprocessing=dict(PREPROCESSING_CONFIG),
+        initial_parameter_sha256=init_param_sha256,
+        final_parameter_sha256=final_param_sha256,
+        weights_sha256=weights_sha256,
+        acquired_sha256=acquired_sha256,
+        batch_order_sha256=batch_order_sha256,
+        augmentation_sha256=augmentation_sha256,
+        extra_metadata=dict(extra_complete or {}),
+    )
+    if extra_checkpoint_meta:
+        ckpt_payload["provenance"] = dict(extra_checkpoint_meta)
+    if save_final_checkpoint:
+        torch.save(ckpt_payload, tmp_ckpt_path)
+        tmp_ckpt_path.replace(ckpt_path)
+        ckpt_sha256 = sha256(ckpt_path)
+        ckpt_bytes = int(ckpt_path.stat().st_size)
+    else:
+        ckpt_name, ckpt_sha256, ckpt_bytes = None, None, None
+
+    complete_payload = dict(
+        steps=step,
+        rate=rate,
+        condition=condition,
+        update_rows=len(x),
+        passes=float(exposure.sum() / len(x)),
+        exposure=exposure_summary(),
         full_update=dict(weight_diagnostics(final, acquired), **groups, top1_share=float(top.sum() / final.sum())),
-        initial_parameter_sha256=tensor_hash(torch.cat([p.flatten() for p in initial_parameters])))
+        initial_parameter_sha256=init_param_sha256,
+        final_parameter_sha256=final_param_sha256,
+        final_checkpoint=ckpt_name,
+        final_checkpoint_sha256=ckpt_sha256,
+        final_checkpoint_bytes=ckpt_bytes,
+        seed=int(seed),
+        git_commit=commit_sha,
+        training_config=training_config,
+        preprocessing=dict(PREPROCESSING_CONFIG),
+        weights_sha256=weights_sha256,
+        acquired_sha256=acquired_sha256,
+        batch_order_sha256=batch_order_sha256,
+        augmentation_sha256=augmentation_sha256,
+    )
+    if extra_checkpoint_meta:
+        complete_payload["provenance"] = dict(extra_checkpoint_meta)
     if extra_complete:
         complete_payload.update(extra_complete)
-    (output / "complete.json").write_text(json.dumps(complete_payload, indent=2))
+    if before_complete is not None:
+        complete_payload.update(before_complete(model, output) or {})
+    write_json_atomic(output / "complete.json", complete_payload)
     return model
 
 
@@ -569,16 +763,35 @@ def main():
                         print(f"SKIP (already finished) {output}", flush=True)
                         continue
                     try:
+                        ckpt_provenance = dict(
+                            source_checkpoint_path=str(args.checkpoint),
+                            source_checkpoint_sha256=metadata["checkpoint_sha256"],
+                            train_parquet_sha256=metadata["parquet_sha256"],
+                            source_manifest_sha256=metadata["source_manifest_sha256"],
+                            update_manifest_sha256=metadata["update_manifest_sha256"],
+                            feature_sha256=metadata["feature_sha256"],
+                            runner_sha256=metadata["runner_sha256"],
+                            device=args.device,
+                            budget=int(budget),
+                            regime=regime,
+                            arm=arm,
+                            selected_ids_sha256=hashlib.sha256(
+                                np.asarray(selected_ids, dtype=np.int64).tobytes()
+                            ).hexdigest(),
+                        )
                         trajectory(initial, images[positions], labels[positions], is_acquired,
                                    regime_weights[arm], eval_x, eval_y, args.device, output, rate=rate,
                                    milestones=args.steps, seed=trial + 95000, rho=rho_value,
                                    stop_file=stop_file, condition=condition, trial=trial,
-                                   swapped_seen_mask=swapped_seen_mask, extra_complete=extra_complete)
+                                   swapped_seen_mask=swapped_seen_mask, extra_complete=extra_complete,
+                                   extra_checkpoint_meta=ckpt_provenance)
+                    except StopRequested:
+                        import shutil
+                        shutil.rmtree(output, ignore_errors=True)
+                        raise
                     except Exception as error:
                         output.mkdir(parents=True, exist_ok=True)
                         (output / "failure.json").write_text(json.dumps(dict(error=str(error)), indent=2))
-                        if stop_file.exists():
-                            raise
                         print(f"FAILED {output}: {error}", flush=True)
 
 

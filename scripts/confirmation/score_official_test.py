@@ -42,8 +42,13 @@ def score_test_logits_for_condition(
 ) -> dict:
     """Compute the R13 official-test estimand for `condition` from `test_inventory` logits."""
     classes = np.array(sorted(THESIS_CLASSES.keys()), dtype=np.int64)
-    source_ids = split_manifest["source_train"]
-    seen_fine = np.unique(fine_all[source_ids])
+    # Seen fine types are fixed by the design of the seed, not by the content of the source set:
+    # under source exposure (k = 10, 20) the source set also holds a few unseen-type images.
+    # `target_development_seen` holds seen types only and is identical across exposure levels.
+    design_seen_ids = split_manifest["target_development_seen"]
+    seen_fine = np.unique(fine_all[design_seen_ids])
+    if len(seen_fine) != 2 * len(classes):
+        raise ValueError(f"expected two seen fine types per class, found {len(seen_fine)}")
 
     if condition.startswith("input_rho_"):
         rho = float(condition.split("_")[-1])
@@ -100,7 +105,7 @@ def score_test_logits_for_condition(
     elif condition in ("posterior_swap", "posterior_control"):
         exchange = {}
         for coarse_id in (1, 15):
-            subtypes = np.unique(fine_all[source_ids[coarse_all[source_ids] == coarse_id]])
+            subtypes = seen_fine[np.isin(seen_fine, np.unique(fine_all[design_seen_ids[coarse_all[design_seen_ids] == coarse_id]]))]
             exchange[coarse_id] = int(subtypes.min())
         affected = (fine_all[cond_test_ids] == exchange[1]) | (fine_all[cond_test_ids] == exchange[15])
         out["target_accuracy"] = float(hits.mean())

@@ -7,36 +7,17 @@ Uses the frozen Step 3 source recipe (scripts.cifar_source_validation.validate_s
 
 import argparse
 import csv
-import hashlib
 import json
 import subprocess
 import sys
 import time
 from pathlib import Path
 
+from scripts.confirmation.run_unified_update import find_parquet
+from scripts.importance_weighting.check_cifar_density import sha256
+
 ROOT = Path(__file__).resolve().parents[2]
-CONFIRMATION_TRIALS = tuple(range(76960, 76968))
-
-
-def sha256(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def find_parquet(name: str) -> Path:
-    candidates = [
-        Path.home() / "Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100" / name,
-        Path.home() / "al_0073/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100" / name,
-        Path("/content/cifar100") / name,
-        ROOT / "data" / name,
-    ]
-    for c in candidates:
-        if c.exists():
-            return c
-    matches = [p for p in Path.home().glob(f"**/{name}") if "cifar100" in str(p)]
-    if matches:
-        return matches[0]
-    raise FileNotFoundError(f"Could not locate {name}")
+CONFIRMATION_TRIALS = tuple(range(76960, 76965))
 
 
 def main():

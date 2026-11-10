@@ -31,6 +31,12 @@ ARM_NAMES = {
     "mis": "MIS",
     "mis_split": "MIS split",
 }
+ARM_MARKERS = {
+    "equal": "o",
+    "iw": "s",
+    "mis": "^",
+    "mis_split": "v",
+}
 
 SEEN, UNSEEN = NEUTRAL, "#D55E00"
 
@@ -83,6 +89,24 @@ ACQUISITION_NAMES = {
     "uherding": "UHerding (author bw)",
     "uherding_pool_bw": "UHerding (pool bw)",
     "uherding_pool_bw_unconditioned": "UHerding (pool bw, uncond.)",
+}
+
+ACQUISITION_MARKERS = {
+    "random": "o",
+    "least_confidence": "v",
+    "margin": "<",
+    "entropy": "^",
+    "k_center_source": "s",
+    "k_center_pool": "p",
+    "kmeans": "*",
+    "typiclust": "h",
+    "maxherding_conditioned": "s",
+    "maxherding_unconditioned": "D",
+    "badge": "d",
+    "clue": "v",
+    "uherding": "X",
+    "uherding_pool_bw": "P",
+    "uherding_pool_bw_unconditioned": "+",
 }
 
 CONDITION = {
@@ -171,9 +195,20 @@ def budget_axis(axis, *, pool, budgets=(25, 250, 1000, 2000)):
     axis.set_xlabel("Budget, % of target pool (labels)")
 
 
-def learning_curve(axis, budgets, mean, low, high, colour, label=None, line="-"):
-    """Plot learning curve line with markers and shaded confidence/range band."""
-    axis.plot(budgets, mean, line, marker="o", markersize=3, color=colour, label=label, zorder=3)
+def learning_curve(axis, budgets, mean, low, high, colour, label=None, line="-", marker="o"):
+    """Plot learning curve line with markers and shaded statistical band.
+
+    The shaded band (between `low` and `high`) is rendered via `fill_between` using
+    the bounds precomputed by the caller. Following `docs/figure_style.md`:
+      - Confirmatory results: `mean` is the repeat average, and `low`/`high` are the
+        two-sided 95% Student-t confidence intervals over repeats (mean ± t * s / sqrt(N)).
+      - Diagnostic / exploratory plots: `mean` is the median, and `low`/`high` represent
+        the empirical min–max range across repeats.
+    The specific statistical interpretation must be stated in the figure caption.
+    Distinct markers (e.g. from `ARM_MARKERS` or `ACQUISITION_MARKERS`) can be passed
+    to ensure curves remain distinguishable under grayscale / black-and-white printing.
+    """
+    axis.plot(budgets, mean, line, marker=marker, markersize=3.5, color=colour, label=label, zorder=3)
     axis.fill_between(budgets, low, high, color=colour, alpha=0.15, linewidth=0)
 
 

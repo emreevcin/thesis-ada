@@ -11,7 +11,7 @@ import numpy as np
 
 from scripts.cifar_data_design.generate import THESIS_CLASSES
 
-HISTORICAL_CLASSES = (1, 2, 6, 7, 14, 15, 17)
+THESIS_CLASS_IDS = tuple(THESIS_CLASSES.keys())
 
 COARSE_NAMES = (
     "Aquatic mammals", "Fish", "Flowers", "Food containers", "Fruit and vegetables",
@@ -40,15 +40,11 @@ def screen(cache):
     subtype_centres /= np.linalg.norm(subtype_centres, axis=1, keepdims=True)
     similarities = subtype_centres @ subtype_centres.T
     geometry = []
-    compact_scopes = {
-        "compact_3": (1, 6, 15),
-        "compact_4": (1, 2, 6, 15),
-        "compact_5": (1, 2, 6, 7, 15),
-        "compact_6": (1, 2, 6, 7, 14, 15),
-        "current_7": HISTORICAL_CLASSES,
+    scopes = {
+        "thesis_5": THESIS_CLASS_IDS,
         "all_20": tuple(range(20)),
     }
-    for scope, labels in compact_scopes.items():
+    for scope, labels in scopes.items():
         for label in labels:
             types = np.unique(fine[coarse == label])
             other_labels = [candidate for candidate in labels if candidate != label]
@@ -75,9 +71,9 @@ def screen(cache):
             evaluations.append((seen, unseen))
         centres = np.stack(centres)
         centres /= np.linalg.norm(centres, axis=1, keepdims=True)
-        subset = np.array(HISTORICAL_CLASSES)
+        subset = np.array(THESIS_CLASS_IDS)
         for label, (seen, unseen) in enumerate(evaluations):
-            for scope, classes in (("all_20", np.arange(20)), ("current_7", subset)):
+            for scope, classes in (("all_20", np.arange(20)), ("thesis_5", subset)):
                 if label not in classes:
                     continue
                 for split, ids in (("seen", seen), ("unseen", unseen)):

@@ -23,7 +23,11 @@ import torch
 from scripts.acquisition.screen_families import probabilities
 from scripts.cifar_source_validation.validate_source import BATCH
 from scripts.cifar_source_validation.validate_weighted_update import make_weights, raw512_crossfit_logs
-from scripts.importance_weighting.check_density_candidates import MAIN_BUDGETS, load_for_diagnostics as load
+from scripts.importance_weighting.check_density_candidates import (
+    MAIN_BUDGETS,
+    _find_run,
+    load_for_diagnostics as load,
+)
 from scripts.importance_weighting.check_gmm_stability import write_csv
 from src import select
 from src.weights import weight_diagnostics
@@ -43,14 +47,6 @@ def step_batches(rows, seed):
     while len(batches) < STEPS:
         batches.extend(ids.numpy() for ids in torch.randperm(rows, generator=generator).split(BATCH))
     return batches[:STEPS]
-
-
-def _find_run(trial: int) -> Path:
-    lr_root = ROOT / "results/cifar_source_validation/learning_rate"
-    matches = list(lr_root.glob(f"source_split_*_{trial}")) or list(lr_root.glob(f"*_{trial}"))
-    if not matches:
-        raise FileNotFoundError(f"No source split run found for trial {trial}")
-    return matches[0] / "lr_0.003"
 
 
 def main():

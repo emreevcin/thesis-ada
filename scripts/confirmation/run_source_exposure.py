@@ -15,8 +15,6 @@ Experimental equivalence:
 
 import argparse
 import datetime
-import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -26,8 +24,18 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from scripts.cifar_source_validation.validate_weighted_update import (
+    StopRequested,
+    install_stop_signal_handlers,
+)
 from scripts.confirmation.run_unified_update import (
     DEFAULT_BUDGET_FRACTIONS,
+    PackageLocked,
+    STAGE_B_MILESTONES,
+    add_common_execution_args,
+    configure_determinism,
+    count_completed_trajectories,
+    find_parquet,
     run_unified_package,
 )
 from src import select
@@ -60,30 +68,6 @@ DEVICE_PRESETS = {
     },
 }
 
-DEFAULT_PARQUET_SEARCH = [
-    Path.home() / "Projects/active_learning_pipeline/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100",
-    Path.home() / "al_0073/image/.cache/hf/datasets--uoft-cs--cifar100/snapshots/aadb3af77e9048adbea6b47c21a81e47dd092ae5/cifar100",
-    Path("/content/cifar100"),
-    ROOT / "data",
-]
-
-
-def find_parquet(name: str) -> Path:
-    for base in DEFAULT_PARQUET_SEARCH:
-        candidate = base / name
-        if candidate.exists():
-            return candidate
-    matches = [p for p in Path.home().glob(f"**/{name}") if "cifar100" in str(p)]
-    if matches:
-        return matches[0]
-    raise FileNotFoundError(f"Could not locate {name}")
-
-
-def count_completed_trajectories(output_dir: Path) -> int:
-    if not output_dir.exists():
-        return 0
-    return len(list(output_dir.glob("**/complete.json")))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -102,7 +86,11 @@ def main():
     parser.add_argument("--test-parquet", type=Path, default=None)
     parser.add_argument("--stop-file", type=Path, default=Path.home() / "al_runs/STOP")
     parser.add_argument("--no-resume", action="store_true", help="Disable trajectory resume")
+    parser.add_argument("--no-final-checkpoint", action="store_true",
+                        help="Do not write final_model_step_*.pt (for hosts without disk space)")
+    add_common_execution_args(parser)
     args = parser.parse_args()
+    install_stop_signal_handlers()
 
     if args.preset:
         preset_info = DEVICE_PRESETS[args.preset]
@@ -117,10 +105,12 @@ def main():
         device = args.device or ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
         print(f"=== Source Exposure Runner: Custom Trials {trials} on {device} ===")
 
+    configure_determinism(device)
     train_parquet = args.train_parquet or find_parquet("train-00000-of-00001.parquet")
     test_parquet = args.test_parquet or find_parquet("test-00000-of-00001.parquet")
     resume = not args.no_resume
 
+    selected_methods = tuple(args.methods) if args.methods else select.D20_METHODS
     print(f"Variants (k-shot): {args.variants}")
     print(f"Condition:        {args.condition}")
     print(f"Regimes (2):      {EXPOSURE_REGIMES}")
@@ -128,7 +118,7 @@ def main():
     print(f"Train Parquet:    {train_parquet}")
     print(f"Test Parquet:     {test_parquet}")
     print(f"Device:           {device} (FP32 deterministic)")
-    print(f"Methods (7):      {list(select.D20_METHODS)}")
+    print(f"Methods ({len(selected_methods)}):      {list(selected_methods)}")
     print(f"Trials:           {trials}")
     print(f"Output Root:      {args.output_root}")
     print(f"Stop File:        {args.stop_file}")
@@ -167,10 +157,11 @@ def main():
     completed_before = count_completed_trajectories(args.output_root)
     print(f"Already completed trajectories before launch: {completed_before}/{total_expected}\n")
 
+    locked_packages = 0
     for pkg_idx, pkg in enumerate(packages, 1):
         if args.stop_file.exists():
             print(f"STOP file detected at {args.stop_file}. Terminating gracefully.", flush=True)
-            sys.exit(0)
+            sys.exit(75)
 
         trial = pkg["trial"]
         variant = pkg["variant"]
@@ -190,7 +181,7 @@ def main():
 
         package_start = time.time()
         try:
-            summary = run_unified_package(
+            run_unified_package(
                 train_parquet=train_parquet,
                 source_manifest=pkg["source_manifest"],
                 update_manifest=pkg["update_manifest"],
@@ -198,14 +189,16 @@ def main():
                 output=pkg_out,
                 trial=trial,
                 condition=condition,
-                budget_fractions=DEFAULT_BUDGET_FRACTIONS,
-                methods=select.D20_METHODS,
+                budget_fractions=tuple(args.budget_fractions) if args.budget_fractions else DEFAULT_BUDGET_FRACTIONS,
+                methods=tuple(args.methods) if args.methods else select.D20_METHODS,
                 regimes=EXPOSURE_REGIMES,
                 arms=EXPOSURE_ARMS,
+                milestones=tuple(args.milestones) if args.milestones else STAGE_B_MILESTONES,
                 device=device,
                 resume=resume,
                 test_parquet=test_parquet,
                 stop_file=args.stop_file,
+                save_final_checkpoint=not args.no_final_checkpoint,
             )
             elapsed_pkg = time.time() - package_start
             completed_now = count_completed_trajectories(args.output_root)
@@ -219,19 +212,26 @@ def main():
             if rate_traj_hr > 0:
                 print(f"Effective throughput: {rate_traj_hr:.1f} traj/hr | ETA: {eta_hours:.1f} hours ({eta_hours/24:.1f} days).", flush=True)
 
+        except StopRequested as e:
+            print(f"STOP requested, yielding: {e}", flush=True)
+            sys.exit(75)
+        except PackageLocked as e:
+            print(f"SKIP locked package: {e}", flush=True)
+            locked_packages += 1
+            continue
         except Exception as e:
-            print(f"ERROR executing package {variant} Trial {trial} | {condition}: {e}", file=sys.stderr, flush=True)
-            if args.stop_file.exists():
-                print("STOP file detected. Exiting.", flush=True)
-                sys.exit(0)
+            print(f"ERROR executing package: {e}", file=sys.stderr, flush=True)
             raise
 
     total_time = time.time() - start_time
     completed_final = count_completed_trajectories(args.output_root)
-    print(f"\n========================================================")
+    print("\n========================================================")
     print(f"All {len(packages)} packages processed in {total_time/3600:.2f} hours.")
     print(f"Total completed trajectories: {completed_final}/{total_expected}.")
-    print(f"========================================================", flush=True)
+    print("========================================================", flush=True)
+    if locked_packages:
+        print(f"{locked_packages} package(s) skipped because another process holds their lock.", flush=True)
+        sys.exit(76)
 
 
 if __name__ == "__main__":
