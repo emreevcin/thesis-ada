@@ -31,6 +31,8 @@ ARCHIVE = "/experiments/emree00/thesis-ada-rerun/gb10_checkpoint_archive"
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20"]
 ALSO_OUTPUTS = False
 DEEP = False
+SECOND_COPY = True
+ONLY = None
 PRUNE_BELOW_GB = 0.0
 SNAKE_PY = "/experiments/emree00/conda_envs/thesis_cuda/bin/python"
 SNAKE_INPUTS = "/experiments/emree00/thesis-ada-rerun"
@@ -177,6 +179,12 @@ def offload_package(job, log, prune=True):
             log(dict(job=job["id"], status="artifact verification of the archive failed, nothing deleted",
                      problems=report["first_problems"][:5], trajectories=report["trajectories"])); return False
         # (c) independent second copy on another physical disk of Snake, compared by checksum
+        #     (skipped with --no-second-copy: Snake's per-user quota is about 100 GB per disk)
+        if not SECOND_COPY:
+            verified.update(deep_verified=True, loadable=deep["loadable"], backup_path=None)
+            subprocess.run([*SSH, SNAKE, f"cat > {archive_pkg}/archive_verified.json"], input=json.dumps(verified), text=True, check=True)
+            log(dict(job=job["id"], status="archived and verified on Snake (single copy)", checkpoints=len(verified["ok"]), archive=archive_pkg))
+            return _maybe_prune(job, verified, log, prune)
         backup_pkg = f"{BACKUP}/{rel}"
         copy = subprocess.run([*SSH, SNAKE, f"mkdir -p {backup_pkg} && rsync -a {archive_pkg}/ {backup_pkg}/ && "
                                f"rsync -anc --out-format=%n {archive_pkg}/ {backup_pkg}/ | wc -l"],
@@ -198,7 +206,7 @@ def _maybe_prune(job, verified, log, prune):
     if not prune or not verified.get("deep_verified") or free_gb >= PRUNE_BELOW_GB:
         return True
     # Immediately before deleting: both copies on Snake are hashed again against complete.json.
-    for copy_path in (verified["archive_path"], verified["backup_path"]):
+    for copy_path in [c for c in (verified["archive_path"], verified.get("backup_path")) if c]:
         again = remote_python(SNAKE, VERIFY_REMOTE, copy_path)
         if again["bad"] or again["ok"] != verified["ok"]:
             log(dict(job=job["id"], status="re-check before deletion failed, nothing deleted", copy=copy_path, bad=again["bad"][:5]))
@@ -212,7 +220,7 @@ def _maybe_prune(job, verified, log, prune):
 
 
 def main():
-    global GB10, GB10_ROOT, ARCHIVE, ALSO_OUTPUTS, DEEP, PRUNE_BELOW_GB, BACKUP
+    global GB10, GB10_ROOT, ARCHIVE, ALSO_OUTPUTS, DEEP, PRUNE_BELOW_GB, BACKUP, SECOND_COPY, ONLY
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--interval", type=float, default=600.0)
     parser.add_argument("--once", action="store_true")
@@ -225,6 +233,8 @@ def main():
     parser.add_argument("--prune-below-gb", type=float, default=0.0,
                         help="delete verified local checkpoints only while the source has less free disk than this")
     parser.add_argument("--backup", default=BACKUP, help="second-copy folder on Snake's /data disk for this source")
+    parser.add_argument("--no-second-copy", action="store_true", help="keep one verified copy on Snake (quota)")
+    parser.add_argument("--only", default=None, help="comma-separated job ids; archive nothing else")
     parser.add_argument("--also-outputs", action="store_true",
                         help="also archive every small output file of the package (rented hosts are not permanent)")
     parser.add_argument("--no-prune", action="store_true",
@@ -233,6 +243,7 @@ def main():
     args = parser.parse_args()
     GB10, GB10_ROOT, ARCHIVE, ALSO_OUTPUTS = args.source_host, args.source_root, args.archive, args.also_outputs
     DEEP, PRUNE_BELOW_GB, BACKUP = args.deep_verify, args.prune_below_gb, args.backup
+    SECOND_COPY, ONLY = not args.no_second_copy, (set(args.only.split(",")) if args.only else None)
     args.log.parent.mkdir(parents=True, exist_ok=True)
 
     def log(record):
@@ -244,7 +255,8 @@ def main():
     while True:
         try:
             for job in remote_python(GB10, LIST_REMOTE, GB10_ROOT):
-                offload_package(job, log, prune=not args.no_prune)
+                if ONLY is None or job["id"] in ONLY:
+                    offload_package(job, log, prune=not args.no_prune)
         except (subprocess.CalledProcessError, json.JSONDecodeError, IndexError, OSError) as error:
             log(dict(status="pass failed, will retry", error=str(error)[:300]))
         if args.once:

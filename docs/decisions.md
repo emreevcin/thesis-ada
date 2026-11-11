@@ -515,3 +515,21 @@ Record new entries here as each decision is made.
 - **Budget.** Owner ceiling 25–35 USD on Vast.ai on-demand instances, one validated pilot first, no scaling without authorisation.
 - **Safeguards unchanged.** Same commit (`7a2347f`, code tree `a7bdd2d1…`), same package versions as Snake, deterministic FP32, inference guard, package lock, label-blind verification, final checkpoints kept and archived on Snake, official-test scoring locked until the 45-package trigger.
 - **Date / status.** 10 November 2026, Owner approved ("İkisini de onaylıyorum"). Snake queue reordered at 21:20 UTC; groups G2–G4 of seeds 76962 and 76964 assigned to the first rented GPU.
+
+### D-29 Snake disk quota: checkpoint archiving plan revised (open owner decision)
+
+- **What happened.** On 11 November 2026 at about 03:00 CET every archive transfer to Snake failed with "Disk quota exceeded". Snake enforces a per-user quota of 100 GB (soft) / 105 GB (hard) on `/experiments` and on `/data`, and 50 / 55 GB on `/home`. The free space reported by `df` (4.3 TB) had been taken as available space in D-27 and in the rental plan; that was wrong. At the time `/experiments` held 105 GB: 80 GB of Snake's own packages, 13 GB of GB10 archive and 4.4 GB of incomplete rental transfers.
+- **Risk that was averted.** Snake's own workers write to `/experiments`. With the quota exhausted, the trajectories of the booked slots of 11 November (04:00–09:00) would have failed on write.
+- **Measures taken, none of which removes a valid artifact.**
+  1. The three archivers were stopped. Incomplete transfer folders (no verification marker) were removed; their sources are intact on the rented hosts and on GB10.
+  2. The one fully archived GB10 package was re-hashed on `/data` (250 checkpoints against `complete.json`) and its duplicate on `/experiments` was removed.
+  3. Finished Snake packages are relocated from `/experiments` to `/data/emree00/thesis_rerun_snake_packages`: copy, checksum comparison of every file, then a symlink at the original path. Log: `_state/quota_relocation.log`.
+  4. Every small output file (everything except checkpoints) of all four hosts is mirrored to the Mac every 15 minutes (`scripts/confirmation/mirror_outputs.sh`), so logits, held-out files, ledgers, selections and metadata survive the loss of any single host.
+  5. Two finished packages per rented GPU are archived to Snake with the full verification of D-27 but as a single copy (`/data` for rental 1, `/home` for rental 2); the second copy is not feasible under the quota. Their local copies are deleted only when that instance has less than 30 GB free.
+  6. A disk guard on each rented GPU creates the STOP file below 8 GB free, so work stops cooperatively and never fails on a full disk.
+- **Capacity, stated exactly.** One checkpoint is 44.8 MB. Core: 11,250 checkpoints = 504 GB. Stage 5: 12,500 = 560 GB. Persistent space under our control: Snake about 250 GB in total across three disks (135 GB of it needed for Snake's own 3,000 trajectories), GB10 about 95 GB free on a shared disk, the Mac 36 GB. Each rented GPU has 150 GB, enough for about 3,300 checkpoints, and it exists only while the instance is kept (running or stopped, storage is billed).
+- **Consequences.**
+  - Full checkpoint retention for the core cannot be completed on Snake, GB10 and the Mac: about 240 GB of rental checkpoints have no permanent place. Until the owner decides, the rented instances keep them and must not be destroyed.
+  - Stage 5 with every checkpoint kept has nowhere to be stored. A third rented GPU for Stage 5 was therefore not rented on the night of 10–11 November although its compute cost alone met the owner's criterion.
+- **Options for the owner.** (a) More permanent storage: a quota increase on Snake, or an external drive on the Mac. (b) A rented instance with a large disk as a temporary store (0.20 USD per GB and month, about 4.6 USD per day for 700 GB). (c) A reduced retention rule for Stage 5 (all outputs and logits kept, checkpoints for a stated subset).
+- **Date / status.** 11 November 2026, recorded during the night; owner decision pending.
