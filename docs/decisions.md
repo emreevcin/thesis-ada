@@ -533,3 +533,24 @@ Record new entries here as each decision is made.
   - Stage 5 with every checkpoint kept has nowhere to be stored. A third rented GPU for Stage 5 was therefore not rented on the night of 10–11 November although its compute cost alone met the owner's criterion.
 - **Options for the owner.** (a) More permanent storage: a quota increase on Snake, or an external drive on the Mac. (b) A rented instance with a large disk as a temporary store (0.20 USD per GB and month, about 4.6 USD per day for 700 GB). (c) A reduced retention rule for Stage 5 (all outputs and logits kept, checkpoints for a stated subset).
 - **Date / status.** 11 November 2026, recorded during the night; owner decision pending.
+
+### D-30 Stage 5 production on a third rented GPU with its own large disk
+
+- **Decision (owner delegation, 11 November 2026, night).** The owner asked for a third rented GPU for Stage 5 if it could be handled safely, and delegated the rental and verification while asleep.
+- **Why a large-disk instance.** Checkpoint storage is unresolved (D-29): Snake's quota and the measured Google Drive upload rate (1.7 MB/s sustained with rclone's shared client ID) cannot absorb Stage 5's 560 GB in time. A rented instance with a 400 GB disk keeps its own Stage 5 checkpoints locally, so no checkpoint is omitted and none depends on a transfer. The instance must not be destroyed until its checkpoints are archived elsewhere; when its queue ends it is stopped, and only storage (about 0.11 USD/h) is billed.
+- **Instance.** Vast m:31700 (Quebec), RTX 4070 Ti SUPER, Ryzen 9 9900X, 400 GB, 0.312 USD/h including disk, upload 4 USD/TB. Chosen over the cheapest 400 GB RTX 4080 (m:137344, 0.345 USD/h) because its DLPerf is within 4 % at lower cost; throughput is measured in the validation, not assumed.
+- **Scientific constraints.** All 50 Stage 5 packages (10 label-shift conditions, each with its control, five seeds) run on this one device; every condition and its control are therefore on the same device. Stage 5 does not share packages with the core. Settings, code tree (commit `7a2347f`) and validation are those of D-28.
+- **Order.** Condition pairs in the order label_rare_10, label_common_5, label_rare_5, label_common_2, label_rare_2, each over the five seeds, so complete N = 5 conditions accumulate.
+- **Gates unchanged.** Official-test scoring of Stage 5 is a separate gate and stays locked.
+- **Date / status.** 11 November 2026, 05:15 CET rented; production starts after the validation passes.
+
+### D-31 Checkpoint archive on the owner's Google Drive
+
+- **Decision (owner, 11 November 2026).** Use the owner's existing 5 TB Google Drive instead of new storage. Owner-authorised OAuth with the restricted `drive.file` scope; a dedicated OAuth client (project "My First Project", app "rclone thesis archive", Desktop client) replaced rclone's shared client after the shared one was measured at 1.7 MB/s sustained. Credentials are never printed or committed; the client file was loaded into rclone by a script.
+- **Capacity.** 5 TiB total, 4.99 TiB free on 11 November.
+- **Measured upload, rental 1 to Drive, own client.** 13.5 MB/s with one transfer, 37.5 with four, 46.1 with eight (16 checkpoints, 717 MB).
+- **Full-package test.** Package `s1_76962_input_rho_0` (250 checkpoints, 4,238 files, 11.3 GB) uploaded directly from rental 1 in 501 s (22.5 MB/s including hashing). Verified: all 250 remote checkpoints have the size and SHA-256 that Google reports equal to `complete.json`; `outputs.tar` and the manifest match; after download, 3,988 output files equal the manifest, and 3 sampled checkpoints load and reproduce their recorded parameter hash.
+- **Rolling archive.** `scripts/confirmation/drive_archive.py` runs on each rented GPU (tmux window `drive`), archives every finished package, and deletes local checkpoints only for verified packages, only below 30 GB free, after re-verifying the remote listing. Small outputs are never deleted; all of them are also mirrored to the Mac.
+- **Daily limit.** Google states 750 GB per user per day for uploads; not confirmed for Google AI Pro, so treated as applying. Three rentals produce about 28 GB/h of checkpoints; the instance disks absorb any short overflow.
+- **Not yet covered.** Checkpoints on GB10 (project rules keep credentials off GB10) and Snake's own packages; both are within their local limits and will be relayed later.
+- **Date / status.** 11 November 2026, 05:50 CET, owner-delegated; running.
