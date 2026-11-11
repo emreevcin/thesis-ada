@@ -554,3 +554,18 @@ Record new entries here as each decision is made.
 - **Daily limit.** Google states 750 GB per user per day for uploads; not confirmed for Google AI Pro, so treated as applying. Three rentals produce about 28 GB/h of checkpoints; the instance disks absorb any short overflow.
 - **Not yet covered.** Checkpoints on GB10 (project rules keep credentials off GB10) and Snake's own packages; both are within their local limits and will be relayed later.
 - **Date / status.** 11 November 2026, 05:50 CET, owner-delegated; running.
+
+### D-32 Fourth rented GPU and full-matrix allocation
+
+- **Decision (owner delegation, 11 November 2026, 06:00).** Rent a fourth GPU if it saves at least 4 hours on the full matrix for at most 5 USD net; the owner delegated the decision and the rental.
+- **Instance.** Vast m:56698 (Ontario), RTX 3090, EPYC 7532 16 vCPU, 150 GB, 0.262 USD/h with disk, upload 2 USD/TB. Validation (same script as D-28): replay difference 0.0, reload parity 10/10, inference guard 0.0, 121.5 trajectories/h with one process, 170.2 with two (bit-identical to solo).
+- **Snake gap found.** Snake has no booked slot from 11 November 09:00 until 12 November 02:00. Its unstarted exposure group of seed 76960 (k = 10, 20; ρ = 1 already on Snake) would have held the core gate until 12 November. The group moved to rental 4 with its ρ = 1 package rerun there (250 trajectories repeated; Snake's ρ = 1 copy stays as backup; primary chosen by schedule, never by score), as in D-28.
+- **Allocation (whole comparison groups and condition pairs only; started packages never moved; the queue tool refused two that had just started).**
+  - Rental 1: its core groups of seeds 76962 and 76964 (G3, exposure 76962) and then Stage 5 pairs common_5 (76963, 76964), rare_5 (all seeds).
+  - Rental 2: its core G4 packages, then Stage 5 common_2 (all seeds) and rare_2 (76960).
+  - Rental 3: Stage 5 rare_10 (all seeds) and common_5 (76960–76962).
+  - Rental 4: exposure groups of 76960 and 76964 (each with its ρ = 1 rerun), then Stage 5 rare_2 (76961–76964).
+  Check after the moves: all 45 core and 50 Stage 5 packages assigned exactly once; the only duplicates are the three ρ = 1 backups on Snake; no pending job without checkpoints.
+- **Projection at 06:20 CET.** Core gate about 15:00 today (rental 4). Full matrix about 03:00–05:00 on 12 November (three GPUs: about 09:00). Hours saved about 4–6; net extra cost about 0.6–1 USD. Vast credit (19.9 USD) runs out near 22:30 tonight at 1.15 USD/h: a top-up is required.
+- **Safeguards unchanged.** Deterministic FP32, commit 7a2347f, inference guard, package locks, checkpoints kept, rolling Drive archive with verification before any deletion (D-31), scoring gates locked.
+- **Date / status.** 11 November 2026, 06:15 CET; running.
