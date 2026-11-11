@@ -569,3 +569,5 @@ Record new entries here as each decision is made.
 - **Projection at 06:20 CET.** Core gate about 15:00 today (rental 4). Full matrix about 03:00–05:00 on 12 November (three GPUs: about 09:00). Hours saved about 4–6; net extra cost about 0.6–1 USD. Vast credit (19.9 USD) runs out near 22:30 tonight at 1.15 USD/h: a top-up is required.
 - **Safeguards unchanged.** Deterministic FP32, commit 7a2347f, inference guard, package locks, checkpoints kept, rolling Drive archive with verification before any deletion (D-31), scoring gates locked.
 - **Date / status.** 11 November 2026, 06:15 CET; running.
+- **Rebalance, 11 November 06:50 CET.** Measured rates: rental 1 206/h, rental 2 244/h, rental 3 219/h, rental 4 about 180/h. Rental 3 would finish about 5 h before rental 1, so the unstarted Stage 5 pair label_rare_5 (seed 76964, with its control) moved from rental 1 to rental 3. Projected finishes: rental 1 about 02:30, rental 2 about 02:10, rental 3 about 02:05, rental 4 about 01:40 on 12 November.
+- **Snake finished, 11 November 06:46 CET.** All 10 Snake packages (2,500 trajectories) done, worker audit clean on each; Snake's queue is empty.
