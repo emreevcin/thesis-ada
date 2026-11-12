@@ -19,6 +19,13 @@ Main confirmation experiments prioritize **5 independent confirmation repeats (`
 | 6B | **D-21 Confirmation & Full Weighting Scope** — execute Stages 1–3 (22,500 core traj; 23,750 with $k=20$) across 5 core repeats (`76960–76964`, expandable to 8) on GB10, Snake, Colab A100, and Mac MPS | unified runners, Stage 2A/2B runner, $k=10/k=20$ source exposure manifests & checkpoints, confirmation results, run logs | open (Stage 1 actively training; Stage 2 & Source Exposure infrastructure complete) |
 | 7 | **Analysis & Thesis Writing (Stage 6)** — reproducible thesis figures and tables from saved results | `figures/`, `results/summary/` | open (parallel with Stages 1–5 through 19 November 2026) |
 
+**12 November owner revision ([D-33](docs/decisions.md#d-33-fixed-acquired-share-sweep-and-thesis-evidence)).**
+The active thesis follow-up is the [fixed acquired-share sweep and evidence protocol](docs/confirmation/share_sweep_protocol.md).
+Prepare and verify the 2,000-run sweep, analyse existing RQ1 and RQ2 evidence in parallel with execution, and prepare the
+one-page supervisor summary. Use the guaranteed analysis if the sweep has not been fully scored and analysed by the evening
+of 15 November. Thesis and supervisor summary due 16 November. Sweep scoring and Overleaf submission each retain their
+owner approval gate. See the [verified launch record](docs/confirmation/share_sweep_launch_record.md).
+
 FixMatch-style updating is optional after the core work. Check archived evidence first. Proceed only if time remains and the owner approves the comparison.
 
 ## Inputs from the archive (finishing there, then checked here)

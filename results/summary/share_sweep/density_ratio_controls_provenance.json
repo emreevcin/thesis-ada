@@ -1,0 +1,8 @@
+{
+  "core_scoring_plan_sha256": "e585b33c0a2236ced2a561863d92ca91479177147fc999723eeb848bf749ef0b",
+  "train_parquet_sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+  "analysis_sha256": "49a518fca4676492918da231b5cdbcbb79192f6407fa784206fbd6a7e7f2bf8c",
+  "fitter_script_sha256": "ae9178c60990174407ee8c9b1d9a4ad3ee646312897476daa545a0223ec1af9a",
+  "real": "PCA-8 log densities from verified full-pool ledgers on the original fit rows. Seen/unseen groups use the frozen design's original k=0 partition. CIFAR scores show in-sample separation and do not validate ratio calibration.",
+  "synthetic": "Five fixed independent RNG seeds. Source N(0, I_8); target N(mu, sigma^2 I_8). Shifts and null share base draws within a seed. Probe rows are independent of fit rows. Eight dimensions and isotropic covariance isolate estimator recovery from PCA truncation and diagonal model misspecification."
+}

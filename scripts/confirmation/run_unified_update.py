@@ -53,10 +53,11 @@ from scripts.cifar_source_validation.validate_weighted_update import (
 )
 from src import select
 from src.data import LabelOracle
-from src.weights import acquired_only_weights, mis_split_weights, mis_weights, source_iw_weights
+from src.weights import acquired_only_weights, fixed_share_weights, mis_split_weights, mis_weights, source_iw_weights
 
 DEFAULT_BUDGET_FRACTIONS = (0.01, 0.05, 0.10, 0.20, 0.40, 0.60, 0.80, 1.00)
 DEFAULT_ARMS = ("equal", "iw", "mis", "mis_split")
+FIXED_SHARE_ARMS = {"share_010": .10, "share_025": .25, "share_050": .50, "share_075": .75}
 # evaluate() and the test-inference routine run the same model on the same preprocessed batches;
 # under deterministic FP32 they agree bit for bit. The tolerance only absorbs non-deterministic
 # backends (MPS); a missing resize or normalisation gives differences of order 1 or more.
@@ -420,6 +421,7 @@ def run_unified_package(
     allow_equivalent_rerun: bool = False,
     stop_file: Path = Path.home() / "al_runs/STOP",
     save_final_checkpoint: bool = True,
+    saved_selections: dict | None = None,
 ):
     if stop_requested(stop_file):
         raise StopRequested(f"STOP requested ({stop_file})")
@@ -442,6 +444,7 @@ def run_unified_package(
             budget_fractions=budget_fractions, explicit_budgets=explicit_budgets, methods=methods,
             regimes=regimes, arms=arms, rate=rate, milestones=milestones, device=device, resume=resume,
             test_parquet=test_parquet, stop_file=stop_file, save_final_checkpoint=save_final_checkpoint,
+            saved_selections=saved_selections,
         )
     finally:
         release_package_lock(package_lock)
@@ -450,7 +453,7 @@ def run_unified_package(
 def _run_locked_package(
     *, train_parquet, source_manifest, update_manifest, checkpoint, output, trial, condition, rho_value,
     budget_fractions, explicit_budgets, methods, regimes, arms, rate, milestones, device, resume,
-    test_parquet, stop_file, save_final_checkpoint,
+    test_parquet, stop_file, save_final_checkpoint, saved_selections,
 ):
 
     # 1. Verify checkpoint and manifests
@@ -499,9 +502,20 @@ def _run_locked_package(
 
     # 4. Precompute all (method, budget) selections BEFORE instantiating LabelOracle
     selection_seed = trial + 84000
-    selections = precompute_selections(
-        methods, budgets, pool_ids, pool_features, pool_probs, source_features, seed=selection_seed
-    )
+    if saved_selections is None:
+        selections = precompute_selections(
+            methods, budgets, pool_ids, pool_features, pool_probs, source_features, seed=selection_seed
+        )
+    else:
+        expected = {(method, budget) for method in methods for budget in budgets}
+        if saved_selections.keys() != expected or len(pool_ids) in budgets:
+            raise ValueError("saved selections must cover precisely the non-full sweep cells")
+        pool_index = {int(image_id): i for i, image_id in enumerate(pool_ids)}
+        selections = {}
+        for cell, ids in saved_selections.items():
+            if len(ids) != cell[1] or len(set(ids)) != cell[1] or not set(ids) <= pool_index.keys():
+                raise ValueError(f"invalid saved selection for {cell}")
+            selections[cell] = np.array([pool_index[image_id] for image_id in ids], dtype=np.int64)
 
     # 5. Load training & evaluation images once
     eval_ids_all = np.r_[tuple(evaluation.values())]
@@ -590,6 +604,8 @@ def _run_locked_package(
         deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
         target_score=_target_score_description(condition),
     )
+    if saved_selections is not None:
+        metadata["cpu_threads"] = torch.get_num_threads()
     write_json_atomic(output / "metadata.json", metadata)
     with (output / "invocations.jsonl").open("a") as stream:
         stream.write(json.dumps(metadata) + "\n")
@@ -606,6 +622,9 @@ def _run_locked_package(
         )
         update_ids = np.r_[source_ids, selected_ids]
         acquired = np.arange(len(update_ids)) >= len(source_ids)
+        for arm in arms:
+            if arm in FIXED_SHARE_ARMS:
+                weights[arm] = fixed_share_weights(acquired, FIXED_SHARE_ARMS[arm])
         base_folder.mkdir(parents=True, exist_ok=True)
 
         # Save weight ledger & density report once per (method, budget)

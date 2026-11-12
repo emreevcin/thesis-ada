@@ -13,7 +13,7 @@ Build the experiment pipeline that will produce the thesis results. The owner mu
 
 - Use ResNet-18 on two datasets. Use constructed CIFAR-100 shifts for the main study. The selected compact task uses Fish, Flowers, Furniture, Insects and Reptiles. See [class decision](cifar_data_design/class_scope_and_test_size.md#decision-after-independent-review--five-classes). Use PACS to look for natural-shift conditions that the CIFAR construction may miss. Source–target separability is a candidate diagnostic. The earlier PACS observation is exploratory.
 - RQ1. How does each acquisition function compare with Random when the update uses only acquired labels or also uses source labels?
-- RQ2. How should source and acquired target examples be weighted when updating the CNN under shift? Use equal weights, IW, MIS and MIS split as reference arms. The matched-share contrast separates a change in the total acquired weight share from a change in weights within the two groups.
+- RQ2. How does density-based weighting change target accuracy relative to Equal on the same acquired batch? How much of the observed change is associated with the total acquired weight share, and where does this mechanism fall short under a changed labelling rule? Use Equal, IW, MIS and MIS split as reference arms. MIS split preserves the MIS share while using uniform weights within each group.
 - Keep selection blind to target labels. Count the purchased labels. Record tuning label access separately. Keep the final test outside all fitting and setting choices.
 - Choose the thesis role of PACS based on the quality of the experiment and what it adds. A reliable result on a problem absent from CIFAR can warrant a dedicated section. Record all tested pairs and the reason for the coverage selected for the thesis.
 
@@ -22,6 +22,8 @@ Build the experiment pipeline that will produce the thesis results. The owner mu
 - The supervisor asked for early stopping with patience 10 during the transition to the CNN. The maximum epoch count, validation metric, and applicability to target updates remain open. The value 200 was an example. Record the epoch at which training stops and the epoch of the restored checkpoint separately. A fixed 30-epoch run with best-checkpoint restoration does not implement early stopping.
 - The supervisor asked to see whether the CNN continues to improve after a 20% label budget. The owner chose 20%, 40%, 60%, 80% and 100% for the high-budget comparison with source plus acquired labels. Use the main comparison figure for this question. Report both label counts and fractions. At 100%, share the result across selectors only if the inputs and training settings are identical. Keep at least one genuinely small budget for the separability question. The candidate low-budget points are 1%, 5% and 10%. The exact subset remains open.
 - Retain acquisition functions with a clear role in the literature or the comparison. The exact subset remains open.
+
+The [D-33 follow-up](confirmation/share_sweep_protocol.md) retains both research questions. It adds an exploratory fixed-share intervention on existing batches and a paired RQ1 interaction analysis with observational composition diagnostics. The guaranteed thesis uses the existing confirmation evidence if the sweep misses the 15 November evening cutoff.
 
 ## Validate the data sizes before freezing the protocol
 

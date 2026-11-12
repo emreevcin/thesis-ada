@@ -134,6 +134,18 @@ def _scaled_weights(weights, is_acquired):
     return weights / maximum, acquired
 
 
+def fixed_share_weights(is_acquired, alpha):
+    """Mean-one weights for (1−α) R_source + α R_acquired (Ben-David et al., 2010)."""
+    acquired = np.asarray(is_acquired)
+    if (acquired.ndim != 1 or acquired.dtype != np.bool_
+            or not acquired.any() or acquired.all()):
+        raise ValueError("fixed-share weights require two nonempty groups in a boolean mask")
+    if not 0 <= alpha <= 1:
+        raise ValueError("alpha must be in [0, 1]")
+    beta = acquired.mean()
+    return np.where(acquired, alpha / beta, (1 - alpha) / (1 - beta))
+
+
 def mis_split_weights(mis_weights, is_acquired):
     """Keep both MIS group shares and use constant weights inside each group."""
     weights, acquired = _scaled_weights(mis_weights, is_acquired)

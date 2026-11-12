@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from src.weights import (
+    fixed_share_weights,
     mis_weights,
     mis_split_weights,
     source_iw_weights,
@@ -11,6 +12,18 @@ from src.weights import (
 
 
 class WeightFormulaTests(unittest.TestCase):
+    def test_fixed_share_weights(self):
+        acquired = np.array([False, True, False, False])
+        for alpha, expected in ((0.5, [2/3, 2, 2/3, 2/3]), (0.25, [1, 1, 1, 1])):
+            weights = fixed_share_weights(acquired, alpha)
+            np.testing.assert_allclose(weights, expected, rtol=0, atol=1e-12)
+            self.assertAlmostEqual(weights.mean(), 1)
+            self.assertAlmostEqual(weight_diagnostics(weights, acquired)["acquired_share"], alpha)
+        for mask, alpha in (([True], .5), ([False], .5), ([True, False], -1),
+                            ([True, False], 1.1), ([True, False], np.nan)):
+            with self.assertRaises(ValueError):
+                fixed_share_weights(mask, alpha)
+
     def test_three_row_fixture(self):
         acquired = [False, False, True]
         iw_raw, iw = source_iw_weights(np.log([0.4, 0.2]), np.log([0.1, 0.2]), 1)
@@ -124,6 +137,7 @@ class WeightFormulaTests(unittest.TestCase):
             raw, mis = mis_weights(*rng.normal(scale=4, size=(2, acquired.size)), n_acquired)
             split = mis_split_weights(mis, acquired)
             beta, alpha = acquired.mean(), mis[acquired].sum() / mis.sum()
+            np.testing.assert_allclose(split, fixed_share_weights(acquired, alpha), rtol=0, atol=1e-12)
             self.assertLessEqual(raw.max(), -np.log(beta) + 1e-12)
             np.testing.assert_allclose(split[~acquired], (1 - alpha) / (1 - beta), rtol=0, atol=1e-12)
             np.testing.assert_allclose(split[acquired], alpha / beta, rtol=0, atol=1e-12)

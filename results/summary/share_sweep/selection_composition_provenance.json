@@ -1,0 +1,40 @@
+{
+  "train_parquet_sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+  "scoring_plan_sha256": {
+    "core": "e585b33c0a2236ced2a561863d92ca91479177147fc999723eeb848bf749ef0b",
+    "label_shift": "fa8230a89b743ed1098f0d0f585bef0b46d54afe101f8b4d60de4ccc822d2ced"
+  },
+  "source_checkpoints": {
+    "results/cifar_source_validation/learning_rate/confirmation_split_01_76960/lr_0.003/source_2000/best.pt": "fefb4ca65f6c8c339c7f89a3305ea310a73b4a96181735fbb1f0d8b5c131fa40",
+    "results/cifar_source_validation/learning_rate/confirmation_split_02_76961/lr_0.003/source_2000/best.pt": "5aef18cd65254d55b6422efa8e12eeb966f5ea64f6d6ca8174dc2c72fc589f2e",
+    "results/cifar_source_validation/learning_rate/confirmation_split_03_76962/lr_0.003/source_2000/best.pt": "09e976819c8f122d54abb0e17f075e099c0ced7d25dec213312dae34dcba036a",
+    "results/cifar_source_validation/learning_rate/confirmation_split_04_76963/lr_0.003/source_2000/best.pt": "707dd40128474cac549ff189821c539b2c60767652ed6102b868a78d8696b469",
+    "results/cifar_source_validation/learning_rate/confirmation_split_05_76964/lr_0.003/source_2000/best.pt": "ac5b7fe803094e0fa27cd854299b9a298263840480ae682bcd53d946ed1b8e91",
+    "results/cifar_source_validation/learning_rate/limited_k10/confirmation_split_01_76960/lr_0.003/source_2000/best.pt": "83e319f7eb62be039766f71984f80f431a8150ac3c98245fb28258f5d07960b6",
+    "results/cifar_source_validation/learning_rate/limited_k20/confirmation_split_01_76960/lr_0.003/source_2000/best.pt": "d5d03788803b6ac15e84bfa085c266795095b26892812e372dba397f7ea19692",
+    "results/cifar_source_validation/learning_rate/limited_k10/confirmation_split_02_76961/lr_0.003/source_2000/best.pt": "df98876911b28ffa7f274e227f79cd72a84f7138c66a9dd122a303be9dc4264f",
+    "results/cifar_source_validation/learning_rate/limited_k20/confirmation_split_02_76961/lr_0.003/source_2000/best.pt": "cf33fd38398fb551462e5780e473ed17d7c29eea86f5bfd7c84e4d247f84b488",
+    "results/cifar_source_validation/learning_rate/limited_k10/confirmation_split_03_76962/lr_0.003/source_2000/best.pt": "1ba6fcdce0008b3686c34399dfa39460d98e97dc1740f4c6105842caa11b9d79",
+    "results/cifar_source_validation/learning_rate/limited_k20/confirmation_split_03_76962/lr_0.003/source_2000/best.pt": "af7c7afa0eabb99c2a21a13640ea1c37674d55811d1a29f72e4a6d2384bcd476",
+    "results/cifar_source_validation/learning_rate/limited_k10/confirmation_split_04_76963/lr_0.003/source_2000/best.pt": "ab16fecbc03c2c879ebceb5379bf7961b671469748fa6e2c24e56ddad664b2f4",
+    "results/cifar_source_validation/learning_rate/limited_k20/confirmation_split_04_76963/lr_0.003/source_2000/best.pt": "d040f0f62238577b42b01b7aab9cf61bc75fd1d7e78078a8dee5288e59a64189",
+    "results/cifar_source_validation/learning_rate/limited_k10/confirmation_split_05_76964/lr_0.003/source_2000/best.pt": "a0bb488a99c28a9cca64b7f61320f7ec17033685e8391daf6ecac284145f7d4d",
+    "results/cifar_source_validation/learning_rate/limited_k20/confirmation_split_05_76964/lr_0.003/source_2000/best.pt": "8f4ee39db26d0670b7066542c2891548ca9a48d58e31916580ed8b2b72ceffb5"
+  },
+  "analysis_sha256": "31840619a7739e64bec21fb8d0bd0bee35fb21b25f7784053f99034f6a069bc0",
+  "torch_version": "2.14.0",
+  "device": "cpu",
+  "threads": 4,
+  "packages": 95,
+  "batch_rows": 4750,
+  "linked_seed_rows": 4410,
+  "unique_checkpoint_row_pairs": 50000,
+  "class_order": {
+    "1": "Fish",
+    "2": "Flowers",
+    "6": "Furniture",
+    "7": "Insects",
+    "15": "Reptiles"
+  },
+  "interpretation": "Purchased-label diagnostics are observational. f0 errors use the condition's label rule, including the posterior swap. Seen/unseen refers to the original k=0 fine-type partition. RQ1 links use the frozen Equal-weight SPA minus AO interaction from existing score CSVs. Confidence intervals are nominal."
+}
