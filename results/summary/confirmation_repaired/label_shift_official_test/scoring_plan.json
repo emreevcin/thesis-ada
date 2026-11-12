@@ -1,0 +1,352 @@
+[
+ {
+  "job": "s2_76960_label_rare_2",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_rare_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_rare_2_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_rare_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_rare_5",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_rare_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_rare_5_control",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_rare_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_rare_10",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_rare_10",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_rare_10_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_rare_10_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_common_2",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_common_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_common_2_control",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_common_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_common_5",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_common_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76960_label_common_5_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76960_label_common_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76960/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_rare_2",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_rare_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_rare_2_control",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_rare_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_rare_5",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_rare_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_rare_5_control",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_rare_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_rare_10",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_rare_10",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_rare_10_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_rare_10_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_common_2",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_common_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_common_2_control",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_common_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_common_5",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_common_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76961_label_common_5_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76961_label_common_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76961/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_rare_2",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_rare_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_rare_2_control",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_rare_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_rare_5",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_rare_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_rare_5_control",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_rare_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_rare_10",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_rare_10",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_rare_10_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_rare_10_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_common_2",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_common_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_common_2_control",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_common_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_common_5",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_common_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76962_label_common_5_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76962_label_common_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76962/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_rare_2",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_rare_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_rare_2_control",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_rare_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_rare_5",
+  "device": "snake",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_rare_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_rare_5_control",
+  "device": "snake",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_rare_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_rare_10",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_rare_10",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_rare_10_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_rare_10_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_common_2",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_common_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_common_2_control",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_common_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_common_5",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_common_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76963_label_common_5_control",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76963_label_common_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76963/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_rare_2",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_rare_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_rare_2_control",
+  "device": "rental4",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_rare_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_rare_5",
+  "device": "gb10",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_rare_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_rare_5_control",
+  "device": "gb10",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_rare_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_rare_10",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_rare_10",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_rare_10_control",
+  "device": "rental3",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_rare_10_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_common_2",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_common_2",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_common_2_control",
+  "device": "rental2",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_common_2_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_common_5",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_common_5",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ },
+ {
+  "job": "s2_76964_label_common_5_control",
+  "device": "rental1",
+  "package": "results/confirmation_repaired_scoring/label_shift/stage_2/trial_76964_label_common_5_control",
+  "split_manifest": "results/cifar_data_design/thesis/trial_76964/split_ids.npz",
+  "backups": []
+ }
+]
