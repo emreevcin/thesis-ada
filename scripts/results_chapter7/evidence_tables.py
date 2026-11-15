@@ -381,8 +381,8 @@ def write_tables(rq1, rq2, b_rows):
     caption = (r"Weighting contrasts by condition (SPA, core block, zero exposure; conditions as in "
                r"\cref{tab:condition_contrasts_rq1}), averaged within each seed over "
                r"the seven acquisition functions and the seven budgets below the full pool. ``split'' is MIS split, "
-               r"which has the acquired share of MIS and uniform weights within each group, so MIS $-$ split "
-               r"isolates the within-group weights. Macro class recall equals accuracy on a class-balanced test set, so "
+               r"which has the full-set acquired share of MIS and uniform weights within each group, so MIS $-$ split "
+               r"compares the two at the same full-set share. Macro class recall equals accuracy on a class-balanced test set, so "
                r"the two metrics differ only under the common label shift. $\alpha/\beta$ is the acquired weight "
                r"share of MIS over the count share at the 10\% budget: the mean over the seven functions, with their "
                r"range below; Equal has $\alpha/\beta=1$. Means in percentage points with nominal "
@@ -412,7 +412,6 @@ def write_tables(rq1, rq2, b_rows):
              ("Regret of the rule", "H1c regret: rule")] +
              [(f"Rule $-$ {ARM_NAMES[a]}", f"H1c regret: rule minus {ARM_NAMES[a]}") for a in ARMS]),
           ("Input-identical pair, $B\\ge B_{\\min}$ (exploratory)", [
-              ("Difference between the pair", "Pair: swap minus no shift, rule minus MIS split"),
               ("Rule $-$ AO over the pair", "Pair: rule minus AO")]),
           ("Budget-only rule (post hoc)", [
               ("Rule $-$ budget-only rule", "Budget-only rule: rule minus it, all 16 cells")])],
@@ -421,8 +420,7 @@ def write_tables(rq1, rq2, b_rows):
          r"four conditions from the best fixed arm of that seed and condition, with budgets averaged; negative "
          r"differences favour the rule. The input-identical pair (no shift and label swap) uses the budgets at "
          r"which the guard permits a switch; a rule that ignores the labels must act identically in both "
-         r"conditions. Its first row is the rule's gain over MIS split under the swap minus that under no shift. "
-         r"The budget-only rule is compared over all 16 cells; it selects MIS split below $B_{\min}$ and AO otherwise; it was defined "
+                  r"conditions. The budget-only rule is compared over all 16 cells; it selects MIS split below $B_{\min}$ and AO otherwise; it was defined "
          r"after the second block was scored. Means in percentage points with nominal 95\% intervals over five "
          r"seeds."),
     ]
