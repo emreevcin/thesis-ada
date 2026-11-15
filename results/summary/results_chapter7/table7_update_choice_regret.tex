@@ -1,0 +1,38 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}
+\toprule
+ & \multicolumn{4}{c}{Second block} & Core block \\
+\cmidrule(lr){2-5}\cmidrule(l){6-6}
+ & \multicolumn{2}{c}{Random} & \multicolumn{2}{c}{UHerding-PB} & Random \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
+Comparison & primary & secondary & primary & secondary & primary \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Worst-condition regret (prespecified, H1c)}} \\
+Regret of the rule & ${+}0.44$ & ${+}0.44$ & ${+}1.87$ & ${+}1.02$ & ${+}0.39$ \\
+ & {\scriptsize$[0.04, 0.83]$} & {\scriptsize$[0.04, 0.83]$} & {\scriptsize$[1.18, 2.57]$} & {\scriptsize$[0.44, 1.60]$} & {\scriptsize$[0.25, 0.53]$} \\[2pt]
+Rule $-$ Equal & $-4.99$ & $-4.99$ & $-1.60$ & $-2.45$ & $-4.80$ \\
+ & {\scriptsize$[-5.81, -4.17]$} & {\scriptsize$[-5.81, -4.17]$} & {\scriptsize$[-2.44, -0.75]$} & {\scriptsize$[-3.92, -0.98]$} & {\scriptsize$[-7.73, -1.86]$} \\[2pt]
+Rule $-$ MIS split & $-5.01$ & $-5.01$ & $-0.65$ & $-1.50$ & $-4.76$ \\
+ & {\scriptsize$[-5.86, -4.16]$} & {\scriptsize$[-5.86, -4.16]$} & {\scriptsize$[-1.93, 0.64]$} & {\scriptsize$[-3.28, 0.28]$} & {\scriptsize$[-7.62, -1.89]$} \\[2pt]
+Rule $-$ $\alpha=0.50$ & $-4.10$ & $-4.10$ & $-2.51$ & $-3.37$ & $-4.41$ \\
+ & {\scriptsize$[-5.09, -3.12]$} & {\scriptsize$[-5.09, -3.12]$} & {\scriptsize$[-8.58, 3.55]$} & {\scriptsize$[-9.76, 3.03]$} & {\scriptsize$[-6.75, -2.07]$} \\[2pt]
+Rule $-$ $\alpha=0.75$ & $-5.30$ & $-5.30$ & $-11.01$ & $-11.86$ & $-10.72$ \\
+ & {\scriptsize$[-10.34, -0.27]$} & {\scriptsize$[-10.34, -0.27]$} & {\scriptsize$[-14.61, -7.41]$} & {\scriptsize$[-15.69, -8.04]$} & {\scriptsize$[-17.94, -3.50]$} \\[2pt]
+Rule $-$ AO & $-2.02$ & $-2.02$ & $-3.88$ & $-4.73$ & $-2.36$ \\
+ & {\scriptsize$[-4.23, 0.18]$} & {\scriptsize$[-4.23, 0.18]$} & {\scriptsize$[-7.30, -0.47]$} & {\scriptsize$[-8.18, -1.29]$} & {\scriptsize$[-4.43, -0.28]$} \\[2pt]
+\multicolumn{6}{@{}l}{\emph{Input-identical pair, $B\ge B_{\min}$ (exploratory)}} \\
+Difference between the pair & ${+}7.91$ & ${+}7.91$ & ${+}3.34$ & ${+}4.74$ & ${+}7.41$ \\
+ & {\scriptsize$[7.45, 8.36]$} & {\scriptsize$[7.45, 8.36]$} & {\scriptsize$[2.51, 4.17]$} & {\scriptsize$[3.96, 5.52]$} & {\scriptsize$[4.60, 10.21]$} \\[2pt]
+Rule $-$ AO over the pair & ${+}0.36$ & ${+}0.36$ & $-0.71$ & $-0.01$ & ${+}0.23$ \\
+ & {\scriptsize$[0.10, 0.61]$} & {\scriptsize$[0.10, 0.61]$} & {\scriptsize$[-1.49, 0.07]$} & {\scriptsize$[-0.40, 0.38]$} & {\scriptsize$[-0.12, 0.58]$} \\[2pt]
+\multicolumn{6}{@{}l}{\emph{Budget-only rule (post hoc)}} \\
+Rule $-$ budget-only rule & ${+}0.15$ & ${+}0.16$ & $-0.57$ & $-0.06$ & ${+}0.17$ \\
+ & {\scriptsize$[-0.27, 0.56]$} & {\scriptsize$[-0.15, 0.47]$} & {\scriptsize$[-1.09, -0.05]$} & {\scriptsize$[-0.61, 0.48]$} & {\scriptsize$[0.00, 0.35]$} \\[2pt]
+\bottomrule
+\end{tabularx}
+\caption[Worst-condition regret and exploratory comparisons of the update-choice rules]{Worst-condition regret and exploratory comparisons of the update-choice rules, with the columns of \cref{tab:update_choice_tests}. The regret of an action is, for each seed, its largest shortfall over the four conditions from the best fixed arm of that seed and condition, with budgets averaged; negative differences favour the rule. The input-identical pair (no shift and label swap) uses the budgets at which the guard permits a switch; a rule that ignores the labels must act identically in both conditions. Its first row is the rule's gain over MIS split under the swap minus that under no shift. The budget-only rule is compared over all 16 cells; it selects MIS split below $B_{\min}$ and AO otherwise; it was defined after the second block was scored. Means in percentage points with nominal 95\% intervals over five seeds.}
+\label{tab:update_choice_regret}
+\end{table}

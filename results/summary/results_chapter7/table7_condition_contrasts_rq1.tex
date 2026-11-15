@@ -1,0 +1,27 @@
+\begin{table}[tbp]
+\centering\small
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y r r r r c c@{}}
+\toprule
+ & \multicolumn{2}{c}{SPA $-$ AO, Random} & \multicolumn{2}{c}{Interaction, mean of 6} & \multicolumn{2}{c}{Functions $+$\,/\,$-$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Condition & 1\% & below full & 1\% & below full & 1\% & below full \\
+\midrule
+$\rho=0$ (no shift) & ${+}2.26$ & ${+}0.62$ & ${+}5.84$ & ${+}1.06$ & 4\,/\,0 & 5\,/\,0 \\
+ & {\scriptsize$[0.89, 3.63]$} & {\scriptsize$[0.13, 1.11]$} & {\scriptsize$[2.06, 9.63]$} & {\scriptsize$[0.51, 1.60]$} &  &  \\[2pt]
+$\rho=0.6$ & ${+}4.13$ & ${+}0.02$ & ${+}1.96$ & ${+}0.89$ & 0\,/\,0 & 4\,/\,0 \\
+ & {\scriptsize$[0.32, 7.94]$} & {\scriptsize$[-0.66, 0.70]$} & {\scriptsize$[-2.78, 6.71]$} & {\scriptsize$[-0.02, 1.80]$} &  &  \\[2pt]
+$\rho=1$ & ${+}2.29$ & $-2.54$ & ${+}0.93$ & ${+}0.68$ & 0\,/\,1 & 0\,/\,0 \\
+ & {\scriptsize$[0.05, 4.54]$} & {\scriptsize$[-3.73, -1.34]$} & {\scriptsize$[-2.14, 4.00]$} & {\scriptsize$[-0.31, 1.68]$} &  &  \\[2pt]
+Class-dependent & ${+}1.96$ & $-0.59$ & ${+}8.29$ & ${+}1.90$ & 1\,/\,1 & 3\,/\,0 \\
+ & {\scriptsize$[-0.58, 4.50]$} & {\scriptsize$[-1.78, 0.60]$} & {\scriptsize$[0.06, 16.52]$} & {\scriptsize$[0.45, 3.35]$} &  &  \\[2pt]
+Label swap & ${+}1.76$ & $-6.51$ & ${+}7.05$ & ${+}1.94$ & 2\,/\,0 & 3\,/\,0 \\
+ & {\scriptsize$[-3.07, 6.59]$} & {\scriptsize$[-8.12, -4.89]$} & {\scriptsize$[1.47, 12.63]$} & {\scriptsize$[0.55, 3.32]$} &  &  \\[2pt]
+Common, ratio 10 & ${+}6.36$ & ${+}1.51$ & ${+}7.25$ & ${+}1.46$ & 1\,/\,0 & 4\,/\,0 \\
+ & {\scriptsize$[-2.91, 15.62]$} & {\scriptsize$[0.31, 2.71]$} & {\scriptsize$[0.11, 14.39]$} & {\scriptsize$[0.24, 2.68]$} &  &  \\[2pt]
+\bottomrule
+\end{tabularx}
+\caption[Update regime and acquisition by condition]{Update regime and acquisition by condition (core block, zero exposure). $\rho$ is the share of unseen fine types in the uniform conditions; ``Common, ratio 10'' is the common label shift. SPA $-$ AO compares the two regimes for Random on the same batch. The interaction is the gain of a function over Random under SPA minus its gain under AO, averaged over the six other functions. ``1\%'' is the smallest budget (7 labels under the common label shift, 25 otherwise); ``below full'' averages the seven budgets below the full pool within each seed. The last two columns count the functions whose own interaction interval lies above\,/\,below zero. Means in percentage points with nominal 95\% intervals over five seeds, pointwise and unadjusted.}
+\label{tab:condition_contrasts_rq1}
+\end{table}

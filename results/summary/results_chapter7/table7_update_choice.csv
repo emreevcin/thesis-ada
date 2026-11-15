@@ -1,0 +1,86 @@
+split,method,rule,quantity,mean,low,high
+primary,random,c80_lcb_tier,H1a: rule minus MIS split,5.395555555555553,4.530033597511229,6.2610775135998775
+primary,random,c80_lcb_tier,H1a: rule minus AO,-0.03777777777777848,-0.37790541914887893,0.302349863593322
+primary,random,c80_lcb_tier,H1b: rule minus MIS split,0.0,0.0,0.0
+primary,random,c80_lcb_tier,H1c mean: rule minus Equal,2.2292857142857128,1.8963613778378476,2.5622100507335777
+primary,random,c80_lcb_tier,H1c mean: rule minus MIS split,2.0233333333333325,1.6987625990667112,2.347904067599954
+primary,random,c80_lcb_tier,H1c mean: rule minus $\alpha=0.50$,1.6183928571428559,1.2349920632699651,2.001793651015747
+primary,random,c80_lcb_tier,H1c mean: rule minus $\alpha=0.75$,2.671964285714284,0.9213147758912827,4.422613795537285
+primary,random,c80_lcb_tier,H1c mean: rule minus AO,0.8524404761904754,-0.263170953491463,1.9680519058724137
+primary,random,c80_lcb_tier,H1c regret: rule,0.4366666666666646,0.04263013494749446,0.8307031983858347
+primary,random,c80_lcb_tier,H1c regret: rule minus Equal,-4.993333333333328,-5.8148513570628735,-4.171815309603782
+primary,random,c80_lcb_tier,H1c regret: rule minus MIS split,-5.008333333333328,-5.855119159066273,-4.161547507600384
+primary,random,c80_lcb_tier,H1c regret: rule minus $\alpha=0.50$,-4.1033333333333335,-5.087704167638043,-3.118962499028625
+primary,random,c80_lcb_tier,H1c regret: rule minus $\alpha=0.75$,-5.304761904761909,-10.335716020214212,-0.2738077893096058
+primary,random,c80_lcb_tier,H1c regret: rule minus AO,-2.0226190476190538,-4.228639727117461,0.18340163187935365
+primary,random,c80_lcb_tier,"Pair: swap minus no shift, rule minus MIS split",7.906666666666664,7.454788912124948,8.35854442120838
+primary,random,c80_lcb_tier,Pair: rule minus AO,0.35666666666666536,0.10127731223814518,0.6120560210951855
+primary,random,c80_lcb_tier,"Budget-only rule: rule minus it, all 16 cells",0.14636904761904682,-0.2650638114833943,0.557801906721488
+primary,random,excess_t_lcb,H1a: rule minus MIS split,5.437777777777777,4.586809780671056,6.2887457748844975
+primary,random,excess_t_lcb,H1a: rule minus AO,0.004444444444444192,-0.007895311578656434,0.016784200467544818
+primary,random,excess_t_lcb,H1b: rule minus MIS split,0.0,0.0,0.0
+primary,random,excess_t_lcb,H1c mean: rule minus Equal,2.2451190476190463,1.9094438626910173,2.5807942325470754
+primary,random,excess_t_lcb,H1c mean: rule minus MIS split,2.039166666666666,1.720053667751646,2.3582796655816862
+primary,random,excess_t_lcb,H1c mean: rule minus $\alpha=0.50$,1.634226190476189,1.2422783854547805,2.0261739954975977
+primary,random,excess_t_lcb,H1c mean: rule minus $\alpha=0.75$,2.6877976190476174,0.9698452823849446,4.40574995571029
+primary,random,excess_t_lcb,H1c mean: rule minus AO,0.8682738095238088,-0.1450339497659886,1.8815815688136062
+primary,random,excess_t_lcb,H1c regret: rule,0.4366666666666646,0.04263013494749446,0.8307031983858347
+primary,random,excess_t_lcb,H1c regret: rule minus Equal,-4.993333333333328,-5.8148513570628735,-4.171815309603782
+primary,random,excess_t_lcb,H1c regret: rule minus MIS split,-5.008333333333328,-5.855119159066273,-4.161547507600384
+primary,random,excess_t_lcb,H1c regret: rule minus $\alpha=0.50$,-4.1033333333333335,-5.087704167638043,-3.118962499028625
+primary,random,excess_t_lcb,H1c regret: rule minus $\alpha=0.75$,-5.304761904761909,-10.335716020214212,-0.2738077893096058
+primary,random,excess_t_lcb,H1c regret: rule minus AO,-2.0226190476190538,-4.228639727117461,0.18340163187935365
+primary,random,excess_t_lcb,"Pair: swap minus no shift, rule minus MIS split",7.906666666666664,7.454788912124948,8.35854442120838
+primary,random,excess_t_lcb,Pair: rule minus AO,0.35666666666666536,0.10127731223814518,0.6120560210951855
+primary,random,excess_t_lcb,"Budget-only rule: rule minus it, all 16 cells",0.16220238095238032,-0.1481639023044206,0.47256866420918126
+primary,uherding_pool_bw,c80_lcb_tier,H1a: rule minus MIS split,1.659999999999999,1.1732194985479463,2.1467805014520516
+primary,uherding_pool_bw,c80_lcb_tier,H1a: rule minus AO,-2.57222222222222,-3.8143938958986303,-1.33005054854581
+primary,uherding_pool_bw,c80_lcb_tier,H1b: rule minus MIS split,-0.005999999999999941,-0.06397387580685863,0.05197387580685875
+primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus Equal,0.9807142857142853,0.6919623082701503,1.2694662631584204
+primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus MIS split,0.6187499999999997,0.4067191704931401,0.8307808295068593
+primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus $\alpha=0.50$,1.305833333333332,-0.41038061923584634,3.0220472859025103
+primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus $\alpha=0.75$,6.772380952380952,4.10454631928914,9.440215585472764
+primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus AO,2.289047619047618,0.7401673244113096,3.8379279136839264
+primary,uherding_pool_bw,c80_lcb_tier,H1c regret: rule,1.8733333333333348,1.177127458911931,2.5695392077547385
+primary,uherding_pool_bw,c80_lcb_tier,H1c regret: rule minus Equal,-1.5966666666666611,-2.4435456373558098,-0.7497876959775124
+primary,uherding_pool_bw,c80_lcb_tier,H1c regret: rule minus MIS split,-0.6466666666666668,-1.9320246527169642,0.6386913193836304
+primary,uherding_pool_bw,c80_lcb_tier,H1c regret: rule minus $\alpha=0.50$,-2.513095238095235,-8.57656947407752,3.550378997887049
+primary,uherding_pool_bw,c80_lcb_tier,H1c regret: rule minus $\alpha=0.75$,-11.010238095238094,-14.612187404347761,-7.408288786128426
+primary,uherding_pool_bw,c80_lcb_tier,H1c regret: rule minus AO,-3.881904761904758,-7.296305963519332,-0.4675035602901838
+primary,uherding_pool_bw,c80_lcb_tier,"Pair: swap minus no shift, rule minus MIS split",3.3399999999999976,2.5084043498145956,4.1715956501854
+primary,uherding_pool_bw,c80_lcb_tier,Pair: rule minus AO,-0.7100000000000003,-1.4868811153178005,0.06688111531779994
+primary,uherding_pool_bw,c80_lcb_tier,"Budget-only rule: rule minus it, all 16 cells",-0.5729761904761906,-1.093795778232273,-0.05215660272010825
+primary,uherding_pool_bw,excess_t_lcb,H1a: rule minus MIS split,3.015555555555553,2.057032688124571,3.974078422986535
+primary,uherding_pool_bw,excess_t_lcb,H1a: rule minus AO,-1.2166666666666661,-2.671559682979571,0.2382263496462389
+primary,uherding_pool_bw,excess_t_lcb,H1b: rule minus MIS split,-0.005999999999999943,-0.022658670631186578,0.010658670631186692
+primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus Equal,1.4890476190476183,1.0229678239907292,1.9551274141045074
+primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus MIS split,1.1270833333333325,0.7639119065168544,1.4902547601498108
+primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus $\alpha=0.50$,1.8141666666666652,0.011504120228563952,3.6168292131047663
+primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus $\alpha=0.75$,7.280714285714285,4.731347802088676,9.830080769339894
+primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus AO,2.7973809523809514,1.3656660367854556,4.229095867976447
+primary,uherding_pool_bw,excess_t_lcb,H1c regret: rule,1.0202380952380934,0.4448419483909868,1.5956342420851999
+primary,uherding_pool_bw,excess_t_lcb,H1c regret: rule minus Equal,-2.4497619047619024,-3.9160738362758867,-0.9834499732479183
+primary,uherding_pool_bw,excess_t_lcb,H1c regret: rule minus MIS split,-1.4997619047619082,-3.2772983548626193,0.27777454533880297
+primary,uherding_pool_bw,excess_t_lcb,H1c regret: rule minus $\alpha=0.50$,-3.3661904761904764,-9.764923594459312,3.032542642078359
+primary,uherding_pool_bw,excess_t_lcb,H1c regret: rule minus $\alpha=0.75$,-11.863333333333335,-15.689611892467243,-8.037054774199428
+primary,uherding_pool_bw,excess_t_lcb,H1c regret: rule minus AO,-4.734999999999999,-8.180433468657068,-1.2895665313429308
+primary,uherding_pool_bw,excess_t_lcb,"Pair: swap minus no shift, rule minus MIS split",4.7399999999999975,3.9594067942237325,5.520593205776263
+primary,uherding_pool_bw,excess_t_lcb,Pair: rule minus AO,-0.010000000000000387,-0.40007708847094337,0.38007708847094257
+primary,uherding_pool_bw,excess_t_lcb,"Budget-only rule: rule minus it, all 16 cells",-0.06464285714285775,-0.608374119095531,0.4790884048098154
+replication,random,c80_lcb_tier,H1a: rule minus MIS split,5.283333333333333,3.7747697707670596,6.791896895899606
+replication,random,c80_lcb_tier,H1a: rule minus AO,-0.06555555555555515,-0.28108220902355796,0.14997109791244764
+replication,random,c80_lcb_tier,H1b: rule minus MIS split,0.0,0.0,0.0
+replication,random,c80_lcb_tier,H1c mean: rule minus Equal,2.1683928571428566,1.557396828794511,2.779388885491202
+replication,random,c80_lcb_tier,H1c mean: rule minus MIS split,1.98125,1.4155386640376473,2.5469613359623526
+replication,random,c80_lcb_tier,H1c mean: rule minus $\alpha=0.50$,1.8274404761904761,1.131344072797412,2.5235368795835402
+replication,random,c80_lcb_tier,H1c mean: rule minus $\alpha=0.75$,4.452440476190477,1.480900714844534,7.423980237536419
+replication,random,c80_lcb_tier,H1c mean: rule minus AO,1.1110714285714285,0.23015917743225078,1.9919836797106063
+replication,random,c80_lcb_tier,H1c regret: rule,0.39095238095237905,0.24963192561145348,0.5322728362933047
+replication,random,c80_lcb_tier,H1c regret: rule minus Equal,-4.799047619047622,-7.733170129500145,-1.8649251085950982
+replication,random,c80_lcb_tier,H1c regret: rule minus MIS split,-4.759047619047618,-7.624344735700056,-1.89375050239518
+replication,random,c80_lcb_tier,H1c regret: rule minus $\alpha=0.50$,-4.410476190476186,-6.752713655929538,-2.0682387250228333
+replication,random,c80_lcb_tier,H1c regret: rule minus $\alpha=0.75$,-10.719761904761906,-17.94018537366183,-3.499338435861982
+replication,random,c80_lcb_tier,H1c regret: rule minus AO,-2.3561904761904797,-4.434439154478165,-0.2779417979027943
+replication,random,c80_lcb_tier,"Pair: swap minus no shift, rule minus MIS split",7.406666666666664,4.59978578711071,10.213547546222618
+replication,random,c80_lcb_tier,Pair: rule minus AO,0.22666666666666702,-0.12195874026220432,0.5752920735955384
+replication,random,c80_lcb_tier,"Budget-only rule: rule minus it, all 16 cells",0.17488095238095322,0.004713869968231615,0.34504803479367485
