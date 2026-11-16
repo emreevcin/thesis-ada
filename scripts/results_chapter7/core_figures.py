@@ -1,22 +1,19 @@
-"""Figures 7.1 and 7.2 of the thesis (core comparisons, official test).
+"""Figure 7.1 and the appendix figure of acquisition gains (core comparisons, test set).
 
-Figure 7.1  Random acquisition, Equal weights: test accuracy of SPA and AO against the
-            budget for no shift, rho = 1 and the label swap, with the no-update model f0.
-Figure 7.2  Gain over Random (function minus Random, paired within seed) under SPA and AO
-            for the six other acquisition functions, in one block per condition.
+Figure 7.1   Random acquisition, Equal weights: test accuracy of SPA and AO against the budget for
+             no shift, rho = 1 and the label swap, with the no-update model f0.
+Figure A     figA_acquisition_gains: gain over Random (function minus Random, paired within seed)
+             under SPA and AO for the six other acquisition functions, one block per condition.
 
-Statistics (thesis Section 6.4.3): five confirmation seeds of the core block; a paired
-difference is formed within seed; mean and nominal 95% Student-t interval
-mean +/- t_{0.975, n-1} s / sqrt(n). Squares mark budgets at which the interval of the
-difference between the solid and the dashed curve excludes zero (pointwise, unadjusted).
-Bands of Figure 7.1 are between-seed 95% intervals of each level; bands of Figure 7.2
-are paired 95% intervals of each gain. A band cut by the axis is marked by an open
-triangle at the axis edge.
+Statistics (thesis Section 6.4.3): five seeds of the core block; paired differences within seed;
+mean and nominal 95% Student-t interval. Bands of Figure 7.1 are between-seed 95% intervals of each
+level; bands of the gains figure are paired 95% intervals, clipped at the axis limits. No
+significance markers are drawn; the paired SPA - AO intervals are written to the values file and
+reported in Appendix Table A.1.
 
 Inputs  results/confirmation_repaired_scoring/core_scores/s[12]_*.csv (step 512)
         results/summary/confirmation_repaired/source_model_official_test/source_model_official_test.csv
-Outputs figures/results_chapter7/fig7_1_source_replay.{pdf,png}
-        figures/results_chapter7/fig7_2_acquisition_by_regime.{pdf,png}
+Outputs figures/results_chapter7/fig7_1_source_replay.{pdf,png}, figA_acquisition_gains.{pdf,png}
         results/summary/results_chapter7/fig7_1_values.csv, fig7_2_values.csv
 """
 
@@ -111,16 +108,7 @@ def draw_curve(axis, x, mean, low, high, regime, limits, size=3.0, width=1.4):
     axis.plot(x, mean, linestyle="-" if regime == SPA else "--", color=colour, linewidth=width,
               marker="o", markersize=size, markerfacecolor=colour if regime == SPA else "white",
               markeredgecolor=colour, markeredgewidth=0.8)
-    bottom, top = limits
-    for xi, lo, hi in zip(x, low, high):  # band cut by the axis: open triangle at the edge
-        if lo < bottom:
-            EDGE_MARKS.append(1)
-            axis.plot(xi, bottom, marker="v", markersize=3.4, markerfacecolor="white",
-                      markeredgecolor=colour, markeredgewidth=0.8, clip_on=False, zorder=6)
-        if hi > top:
-            EDGE_MARKS.append(1)
-            axis.plot(xi, top, marker="^", markersize=3.4, markerfacecolor="white",
-                      markeredgecolor=colour, markeredgewidth=0.8, clip_on=False, zorder=6)
+    bottom, top = limits  # bands are clipped at the axis limits (stated in the caption)
     assert all(bottom <= m <= top for m in mean), "a mean lies outside the axis"
 
 
@@ -146,6 +134,8 @@ def legend_items(first, second, test_up, test_down):
     labels = [first, second, test_up, test_down, "band continues beyond the axis"]
     if not EDGE_MARKS:
         handles, labels = handles[:4], labels[:4]
+    if test_up is None:  # no significance markers in this figure
+        handles, labels = handles[:2] + handles[4:], labels[:2] + labels[4:]
     return handles, labels
 
 
@@ -165,7 +155,7 @@ def figure_7_1(out_rows):
                                      quantity="accuracy", budget=b, n=s[0], mean=s[1], low=s[2], high=s[3]))
         diffs = [summary(paired(accuracy(condition, "random", b, SPA), accuracy(condition, "random", b, AO)))
                  for b in grid]
-        mark_tests(axis, x, [d[2] for d in diffs], [d[3] for d in diffs], limits[condition])
+        # Paired SPA - AO intervals are recorded in the values file and reported in Table A.1, not marked here.
         for b, d in zip(grid, diffs):
             out_rows.append(dict(figure="7.1", condition=condition, method="random", regime="SPA-AO",
                                  quantity="paired difference", budget=b, n=d[0], mean=d[1], low=d[2], high=d[3]))
@@ -181,10 +171,10 @@ def figure_7_1(out_rows):
     axes[0].set_ylabel("Test accuracy (%)")
     axes[1].set_xlabel("Labelling budget: % of target pool (labels)")
     handles, labels = legend_items("SPA: source and acquired examples", "AO: acquired examples only",
-                                   "SPA above AO (pointwise 95%, unadjusted)", "AO above SPA")
+                                   None, None)
     handles.append(Line2D([], [], color=REF, linestyle=":"))
     labels.append(r"no-update model $f_0$")
-    fig.legend(handles, labels, loc="outside lower center", ncol=2, frameon=False, columnspacing=1.5)
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, columnspacing=1.5)
     return fig
 
 
@@ -218,7 +208,6 @@ def figure_7_2(out_rows):
                     out_rows.append(dict(figure="7.2", condition=condition, method=function, regime=regime,
                                          quantity="gain over random", budget=b, n=v[0], mean=v[1], low=v[2], high=v[3]))
             inter = [summary([a - c for a, c in zip(per_regime[SPA][b], per_regime[AO][b])]) for b in grid]
-            mark_tests(axis, x, [v[2] for v in inter], [v[3] for v in inter], limits[condition], strip="top")
             for b, v in zip(grid, inter):
                 out_rows.append(dict(figure="7.2", condition=condition, method=function, regime="SPA-AO",
                                      quantity="interaction", budget=b, n=v[0], mean=v[1], low=v[2], high=v[3]))
@@ -229,8 +218,7 @@ def figure_7_2(out_rows):
             axis.grid(axis="x", visible=False)
         block.suptitle(title, fontsize=9, fontweight="bold", x=0.02, ha="left")
         block.supylabel("Gain over Random (pp)", fontsize=7.5)
-    handles, labels = legend_items("gain over Random under SPA", "gain over Random under AO",
-                                   "SPA gain above AO gain (pointwise 95%, unadjusted)", "AO gain above SPA gain")
+    handles, labels = legend_items("gain over Random under SPA", "gain over Random under AO", None, None)
     blocks[3].legend(handles, labels, loc="center", ncol=2, frameon=False, fontsize=7,
                      handletextpad=0.4, columnspacing=1.2)
     blocks[3].suptitle("Labelling budget: % of target pool", fontsize=7.5, y=0.98)
@@ -251,7 +239,7 @@ def main():
     figures = ROOT / "figures/results_chapter7"
     figures.mkdir(parents=True, exist_ok=True)
     for name, build, values in (("fig7_1_source_replay", figure_7_1, "fig7_1_values.csv"),
-                                ("fig7_2_acquisition_by_regime", figure_7_2, "fig7_2_values.csv")):
+                                ("figA_acquisition_gains", figure_7_2, "fig7_2_values.csv")):
         rows = []
         fig = build(rows)
         fig.savefig(figures / f"{name}.pdf")

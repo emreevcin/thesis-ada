@@ -224,16 +224,18 @@ def figure_7_6(out):
 def main():
     fg.apply_style()
     plt.rcParams.update({"axes.grid": True, "grid.alpha": 0.35, "grid.linewidth": 0.3})
-    mode = sys.argv[1] if len(sys.argv) > 1 else "symlog"
+    # The relative fixed-share figure is superseded by revised_figures.fixed_share_absolute; figure_7_5 is kept
+    # for reference and can still be drawn with the argument "relative".
+    mode = sys.argv[1] if len(sys.argv) > 1 else "update_choice"
     out_dir = ROOT / "figures/results_chapter7"
-    rows = []
-    fig = figure_7_5(rows, mode)
-    suffix = "" if mode == "symlog" else f"_{mode}"
-    fig.savefig(out_dir / f"fig7_5_fixed_share{suffix}.pdf")
-    fig.savefig(out_dir / f"fig7_5_fixed_share{suffix}.png", dpi=300)
-    plt.close(fig)
-    if not suffix:
+    if mode == "relative":
+        rows = []
+        fig = figure_7_5(rows, "symlog")
+        fig.savefig(out_dir / "fig7_5_fixed_share.pdf")
+        fig.savefig(out_dir / "fig7_5_fixed_share.png", dpi=300)
+        plt.close(fig)
         write(rows, "fig7_5_values.csv")
+    else:
         rows = []
         fig = figure_7_6(rows)
         fig.savefig(out_dir / "fig7_6_update_choice.pdf")

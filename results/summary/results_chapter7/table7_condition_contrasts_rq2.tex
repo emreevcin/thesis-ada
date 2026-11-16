@@ -2,26 +2,26 @@
 \centering\footnotesize
 \renewcommand{\arraystretch}{1.05}
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}Y r r r r r c@{}}
+\begin{tabularx}{\textwidth}{@{}Y r r r c@{}}
 \toprule
- & \multicolumn{3}{c}{Test accuracy} & \multicolumn{2}{c}{Macro class recall} & \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}
-Condition & MIS $-$ Equal & split $-$ Equal & MIS $-$ split & MIS $-$ Equal & MIS $-$ split & $\alpha/\beta$ \\
+Condition & MIS $-$ Equal & split $-$ Equal & MIS $-$ split & $\alpha/\beta$ \\
 \midrule
-$\rho=0$ (no shift) & $-0.02$ & ${+}0.03$ & $-0.05$ & $-0.02$ & $-0.05$ & 1.05 \\
- & {\scriptsize$[-0.07, 0.03]$} & {\scriptsize$[-0.02, 0.07]$} & {\scriptsize$[-0.12, 0.02]$} & {\scriptsize$[-0.07, 0.03]$} & {\scriptsize$[-0.12, 0.02]$} & {\scriptsize 0.93--1.12} \\[2pt]
-$\rho=0.6$ & ${+}0.23$ & ${+}0.22$ & ${+}0.01$ & ${+}0.23$ & ${+}0.01$ & 1.53 \\
- & {\scriptsize$[0.11, 0.36]$} & {\scriptsize$[0.14, 0.30]$} & {\scriptsize$[-0.13, 0.16]$} & {\scriptsize$[0.11, 0.36]$} & {\scriptsize$[-0.13, 0.16]$} & {\scriptsize 1.19--1.82} \\[2pt]
-$\rho=1$ & ${+}0.80$ & ${+}0.87$ & $-0.07$ & ${+}0.80$ & $-0.07$ & 2.07 \\
- & {\scriptsize$[0.17, 1.42]$} & {\scriptsize$[0.47, 1.27]$} & {\scriptsize$[-0.52, 0.37]$} & {\scriptsize$[0.17, 1.42]$} & {\scriptsize$[-0.52, 0.37]$} & {\scriptsize 1.71--2.49} \\[2pt]
-Class-dependent & ${+}0.20$ & ${+}0.27$ & $-0.07$ & ${+}0.20$ & $-0.07$ & 1.49 \\
- & {\scriptsize$[0.06, 0.34]$} & {\scriptsize$[0.10, 0.44]$} & {\scriptsize$[-0.15, 0.00]$} & {\scriptsize$[0.06, 0.34]$} & {\scriptsize$[-0.15, 0.00]$} & {\scriptsize 1.23--1.74} \\[2pt]
-Label swap & ${+}0.05$ & ${+}0.04$ & ${+}0.01$ & ${+}0.05$ & ${+}0.01$ & 1.05 \\
- & {\scriptsize$[-0.02, 0.12]$} & {\scriptsize$[-0.06, 0.14]$} & {\scriptsize$[-0.07, 0.10]$} & {\scriptsize$[-0.02, 0.12]$} & {\scriptsize$[-0.07, 0.10]$} & {\scriptsize 0.93--1.12} \\[2pt]
-Common, ratio 10 & ${+}0.36$ & ${+}0.01$ & ${+}0.35$ & $-0.79$ & $-0.66$ & 1.56 \\
- & {\scriptsize$[-0.31, 1.04]$} & {\scriptsize$[-0.10, 0.13]$} & {\scriptsize$[-0.25, 0.95]$} & {\scriptsize$[-1.17, -0.41]$} & {\scriptsize$[-1.13, -0.19]$} & {\scriptsize 0.74--2.93} \\[2pt]
+$\rho=0$ (no shift) & $-0.02$ & ${+}0.03$ & $-0.05$ & 1.05 \\
+ & {\scriptsize$[-0.07, 0.03]$} & {\scriptsize$[-0.02, 0.07]$} & {\scriptsize$[-0.12, 0.02]$} & {\scriptsize 0.93--1.12} \\[2pt]
+$\rho=0.6$ & ${+}0.23$ & ${+}0.22$ & ${+}0.01$ & 1.53 \\
+ & {\scriptsize$[0.11, 0.36]$} & {\scriptsize$[0.14, 0.30]$} & {\scriptsize$[-0.13, 0.16]$} & {\scriptsize 1.19--1.82} \\[2pt]
+$\rho=1$ & ${+}0.80$ & ${+}0.87$ & $-0.07$ & 2.07 \\
+ & {\scriptsize$[0.17, 1.42]$} & {\scriptsize$[0.47, 1.27]$} & {\scriptsize$[-0.52, 0.37]$} & {\scriptsize 1.71--2.49} \\[2pt]
+Class-dependent & ${+}0.20$ & ${+}0.27$ & $-0.07$ & 1.49 \\
+ & {\scriptsize$[0.06, 0.34]$} & {\scriptsize$[0.10, 0.44]$} & {\scriptsize$[-0.15, 0.00]$} & {\scriptsize 1.23--1.74} \\[2pt]
+Label swap & ${+}0.05$ & ${+}0.04$ & ${+}0.01$ & 1.05 \\
+ & {\scriptsize$[-0.02, 0.12]$} & {\scriptsize$[-0.06, 0.14]$} & {\scriptsize$[-0.07, 0.10]$} & {\scriptsize 0.93--1.12} \\[2pt]
+Common, ratio 10 & ${+}0.36$ & ${+}0.01$ & ${+}0.35$ & 1.56 \\
+ & {\scriptsize$[-0.31, 1.04]$} & {\scriptsize$[-0.10, 0.13]$} & {\scriptsize$[-0.25, 0.95]$} & {\scriptsize 0.74--2.93} \\[2pt]
+Common, ratio 10, macro class recall & $-0.79$ & $-0.13$ & $-0.66$ &  \\
+ & {\scriptsize$[-1.17, -0.41]$} & {\scriptsize$[-0.28, 0.02]$} & {\scriptsize$[-1.13, -0.19]$} & {\scriptsize } \\[2pt]
 \bottomrule
 \end{tabularx}
-\caption[Weighting contrasts by condition]{Weighting contrasts by condition (SPA, core block, zero exposure; conditions as in \cref{tab:condition_contrasts_rq1}), averaged within each seed over the seven acquisition functions and the seven budgets below the full pool. ``split'' is MIS split, which has the full-set acquired share of MIS and uniform weights within each group, so MIS $-$ split compares the two at the same full-set share. Macro class recall equals accuracy on a class-balanced test set, so the two metrics differ only under the common label shift. $\alpha/\beta$ is the acquired weight share of MIS over the count share at the 10\% budget: the mean over the seven functions, with their range below; Equal has $\alpha/\beta=1$. Means in percentage points with nominal 95\% intervals over five seeds, pointwise and unadjusted.}
+\caption[Weighting contrasts by condition]{Weighting contrasts by condition (SPA, core block, zero exposure; conditions as in \cref{tab:condition_contrasts_rq1}), averaged within each seed over the seven acquisition functions and the seven budgets below the full pool. ``split'' is MIS split, which has the full-set acquired share of MIS and uniform weights within each group, so MIS $-$ split compares the two at the same full-set share. Test accuracy, except the last row: macro class recall, which equals accuracy on a class-balanced test set and therefore differs from it only under the common label shift. $\alpha/\beta$ is the acquired weight share of MIS over the count share at the 10\% budget: the mean over the seven functions, with their range below; Equal has $\alpha/\beta=1$. Means in percentage points with nominal 95\% intervals over five seeds, pointwise and unadjusted.}
 \label{tab:condition_contrasts_rq2}
 \end{table}

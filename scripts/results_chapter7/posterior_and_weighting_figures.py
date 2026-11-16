@@ -1,27 +1,19 @@
-"""Figures 7.3 and 7.4 of the thesis (core comparisons, official test).
+"""Figure 7.6 of the thesis: the label swap (core comparisons, test set).
 
-Figure 7.3  Label swap. (a) Random acquisition, Equal weights: accuracy on the affected and the
-            unaffected fine types for SPA and AO, with the original-label control (thin) and f0.
-            (b) Four acquisition functions minus Random under AO: affected share of the batch,
-            affected-type and unaffected-type accuracy, and coverage of the affected types
-            (reduction of the mean cosine 1-NN distance from affected pool examples to acquired
-            examples of the same fine type). Coverage is a descriptive diagnostic.
-Figure 7.4  Weighting under SPA. Top: IW, MIS and MIS split minus Equal, averaged over the seven
-            acquisition functions within each seed. Bottom: acquired weight share divided by the
-            count share (alpha / beta) of MIS for each function (thin) and their mean, and of IW.
-
-Statistics: five confirmation seeds of the core block; paired differences within seed; mean and
-nominal 95% Student-t interval. Squares mark budgets at which the paired interval of the
-difference between the solid and the dashed curve excludes zero (pointwise, unadjusted).
-Open triangles mark bands that continue beyond the axis.
+(a) Random acquisition, Equal weights: accuracy on the relabelled and the unchanged fine types for SPA and
+    AO, with the original-label control (thin) and f0; bands are between-seed 95% intervals.
+(b) All seven acquisition functions under AO: share of relabelled images in the batch, accuracy on the
+    relabelled and the unchanged fine types, and the mean cosine 1-NN distance from relabelled pool images
+    to acquired images of the same fine type (descriptive). Only Random carries a band.
+No significance markers are drawn. The function-averaged weighting figure formerly drawn here (figure_7_4)
+is superseded by revised_figures.weighting_by_function and is no longer written.
 
 Inputs  results/confirmation_repaired_scoring/core_scores/s[12]_*.csv (step 512)
         results/confirmation_supplemental/posterior_swap_conflict_and_confusion_detail.csv (core)
         results/summary/confirmation_repaired/source_model_official_test/source_model_official_test.csv
         results/summary/share_sweep/existing_weight_shares_by_budget.csv
 Outputs figures/results_chapter7/fig7_3_label_swap_affected_types.{pdf,png}
-        figures/results_chapter7/fig7_4_weighting_and_share.{pdf,png}
-        results/summary/results_chapter7/fig7_3_values.csv, fig7_4_values.csv
+        results/summary/results_chapter7/fig7_3_values.csv
 """
 
 import csv
@@ -156,6 +148,10 @@ def record(out, **fields):
 
 
 # --------------------------------------------------------------------------- Figure 7.3
+PROFILE_ABS = [("aff_share", "detail", 100, "Relabelled share of the batch (%)", (0, 50)),
+               ("affected_accuracy", "score", 1, "Accuracy on relabelled fine types (%)", (0, 100)),
+               ("unaffected_accuracy", "score", 1, "Accuracy on unchanged fine types (%)", (40, 100)),
+               ("cov_1nn_dist_all", "detail", 1, "Cosine distance to nearest acquired relabelled image", (0, 0.65))]
 PROFILE = [("aff_share", "detail", 100, 1, "Affected share\nof the batch (pp)", "pp", (-12, 30)),
            ("affected_accuracy", "score", 1, 1, "Affected-type\naccuracy (pp)", "pp", (-35, 30)),
            ("unaffected_accuracy", "score", 1, 1, "Unaffected-type\naccuracy (pp)", "pp", (-45, 12)),
@@ -165,13 +161,13 @@ PROFILE = [("aff_share", "detail", 100, 1, "Affected share\nof the batch (pp)", 
 
 def figure_7_3(out):
     EDGE.clear()
-    fig = plt.figure(figsize=(TEXT_WIDTH, 7.45), layout="constrained")
-    top, bottom, legend = fig.subfigures(3, 1, height_ratios=[0.95, 1.8, 0.13])
+    fig = plt.figure(figsize=(TEXT_WIDTH, 7.2), layout="constrained")
+    top, bottom, legend = fig.subfigures(3, 1, height_ratios=[0.95, 1.55, 0.22])
     # (a) Random, SPA and AO, swap and its original-label control
     budgets_full = BUDGETS + [POOL]
     x_full = np.array([100 * b / POOL for b in budgets_full])
     for axis, field, title, limits in zip(top.subplots(1, 2), ("affected_accuracy", "unaffected_accuracy"),
-                                          ("Affected fine types", "Unaffected fine types"), ((0, 100), (80, 100))):
+                                          ("Relabelled fine types", "Unchanged fine types"), ((0, 100), (70, 100))):
         for condition in ("posterior_control", "posterior_swap"):
             swap = condition == "posterior_swap"
             per = {}
@@ -179,14 +175,12 @@ def figure_7_3(out):
                 per[regime] = [score(condition, "random", b, regime, "equal", field) for b in budgets_full]
                 colour = (BLACK if regime == SPA else ORANGE) if swap else (CONTROL_SPA if regime == SPA else CONTROL_AO)
                 rows = curve(axis, x_full, per[regime], colour, "-" if regime == SPA else "--", band=swap,
-                             width=1.4 if swap else 0.9, size=2.8 if swap else 2.2, open_marker=regime == AO,
-                             limits=limits)
+                             width=1.4 if swap else 0.9, size=2.8 if swap else 2.2, open_marker=regime == AO)
                 for b, r in zip(budgets_full, rows):
                     record(out, figure="7.3a", condition=condition, method="random", regime=regime, quantity=field,
                            budget=b, n=r[0], mean=r[1], low=r[2], high=r[3])
             if swap:
                 diffs = [summary(paired(s, a).values()) for s, a in zip(per[SPA], per[AO])]
-                squares(axis, x_full, diffs, limits[1] - 0.04 * (limits[1] - limits[0]))
                 for b, r in zip(budgets_full, diffs):
                     record(out, figure="7.3a", condition=condition, method="random", regime="SPA-AO", quantity=field,
                            budget=b, n=r[0], mean=r[1], low=r[2], high=r[3])
@@ -201,46 +195,39 @@ def figure_7_3(out):
         x_axis(axis, 100, True)
     top.suptitle("(a) Random acquisition under the label swap; thin lines: same fine types, original labels",
                  fontsize=8.5, x=0.01, ha="left")
-    # (b) profile grid, AO, function minus Random
+    # (b) all seven functions under AO, absolute values; only Random carries a band
     x = np.array([100 * b / POOL for b in BUDGETS])
-    axes = bottom.subplots(4, 4, sharex=True, sharey="col")
-    for i, function in enumerate(PROFILE_FUNCTIONS):
-        for j, (field, source, scale, sign, title, unit, limits) in enumerate(PROFILE):
-            axis = axes[i, j]
-            axis.axhline(0, color=REF, linewidth=0.8)
+    axes = bottom.subplots(2, 2, sharex=True)
+    for axis, (field, source, scale, title, limits) in zip(axes.flat, PROFILE_ABS):
+        for function in ALL_FUNCTIONS:
             per = []
             for b in BUDGETS:
                 if source == "detail":
-                    a, r = diagnostic(function, b, field, scale), diagnostic("random", b, field, scale)
+                    per.append(diagnostic(function, b, field, scale))
                 else:
-                    a = score("posterior_swap", function, b, AO, "equal", field)
-                    r = score("posterior_swap", "random", b, AO, "equal", field)
-                per.append(paired(a, r, sign))
-            rows = curve(axis, x, per, fg.ACQUISITION[function], band=True, width=1.3, size=2.4,
-                         limits=limits, alpha=0.16)
+                    per.append(score("posterior_swap", function, b, AO, "equal", field))
+            rows = curve(axis, x, per, fg.ACQUISITION[function], band=function == "random",
+                         width=1.6 if function == "random" else 1.1, size=2.6 if function == "random" else 2.0,
+                         alpha=0.15)
             for b, r in zip(BUDGETS, rows):
                 record(out, figure="7.3b", condition="posterior_swap", method=function, regime=AO,
-                       quantity=f"{field} minus random" + (" (sign flipped)" if sign < 0 else ""),
-                       budget=b, n=r[0], mean=r[1], low=r[2], high=r[3])
-            axis.set_ylim(*limits)
-            x_axis(axis, 80, i == 3)
-            if i == 0:
-                axis.set_title(title, fontsize=7.5)
-        axes[i, 0].set_ylabel(SHORT[function], fontsize=7.5, color=fg.ACQUISITION[function], fontweight="bold")
-    bottom.suptitle("(b) Acquisition functions minus Random under AO, label swap; up = more than Random",
+                       quantity=field, budget=b, n=r[0], mean=r[1], low=r[2], high=r[3])
+        axis.set_ylim(*limits)
+        axis.set_title(title, fontsize=8)
+        x_axis(axis, 80, True)
+    for axis in axes[1]:
+        axis.set_xlabel("Labelling budget: % of target pool", fontsize=7)
+    bottom.suptitle("(b) All acquisition functions under AO with equal weights, label swap",
                     fontsize=8.5, x=0.01, ha="left")
-    bottom.supxlabel("Labelling budget: % of target pool", fontsize=7.5)
     handles = [Line2D([], [], color=BLACK, marker="o", markersize=3),
                Line2D([], [], color=ORANGE, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
-               Line2D([], [], color=CONTROL_SPA, linewidth=0.9),
-               Line2D([], [], linestyle="", marker="s", markersize=3, color=ORANGE),
-               Line2D([], [], linestyle="", marker="s", markersize=3, color=BLACK)]
-    labels = ["SPA", "AO", "original labels", "AO above SPA", "SPA above AO (pointwise 95%, unadjusted)"]
-    if EDGE:
-        handles.append(Line2D([], [], linestyle="", marker="v", markerfacecolor="white", markeredgecolor="#555555",
-                              markersize=4))
-        labels.append("band continues beyond the axis")
-    legend.legend(handles, labels, loc="center", ncol=3, frameon=False, fontsize=7, columnspacing=1.2)
+               Line2D([], [], color=CONTROL_SPA, linewidth=0.9)]
+    labels = ["(a) SPA", "(a) AO", "(a) original labels"]
+    handles += [Line2D([], [], color=fg.ACQUISITION[f], marker="o", markersize=3,
+                       linewidth=1.6 if f == "random" else 1.1) for f in ALL_FUNCTIONS]
+    labels += [f"(b) {SHORT[f]}" for f in ALL_FUNCTIONS]
+    legend.legend(handles, labels, loc="center", ncol=5, frameon=False, fontsize=6.8, columnspacing=1.0,
+                  handletextpad=0.4)
     return fig
 
 
@@ -346,13 +333,7 @@ def main():
     plt.close(fig)
     write(rows, "fig7_3_values.csv")
     print(f"fig7_3: {len(rows)} plotted values")
-    rows = []
-    fig, marks = figure_7_4(rows)
-    fig.savefig(out_dir / "fig7_4_weighting_and_share.pdf")
-    fig.savefig(out_dir / "fig7_4_weighting_and_share.png", dpi=300)
-    plt.close(fig)
-    write(rows, "fig7_4_values.csv")
-    print(f"fig7_4: {len(rows)} plotted values; MIS-vs-MIS-split marks: {marks}")
+    # The function-averaged weighting figure is superseded by revised_figures.weighting_by_function.
 
 
 if __name__ == "__main__":

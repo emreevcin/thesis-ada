@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y r r@{}}
+\toprule
+Comparison & Random & UHerding-PB \\
+\midrule
+Rule $-$ MIS split, label swap and $\rho=1$ at 5--20\% & ${+}5.40$ & ${+}1.66$ \\
+ & {\scriptsize$[4.53, 6.26]$} & {\scriptsize$[1.17, 2.15]$} \\[2pt]
+Rule $-$ AO, the same cells & $-0.04$ & $-2.57$ \\
+ & {\scriptsize$[-0.38, 0.30]$} & {\scriptsize$[-3.81, -1.33]$} \\[2pt]
+Rule $-$ AO, all 16 cells & ${+}0.85$ & ${+}2.29$ \\
+ & {\scriptsize$[-0.26, 1.97]$} & {\scriptsize$[0.74, 3.84]$} \\[2pt]
+Rule $-$ budget-only rule, all 16 cells & ${+}0.15$ & $-0.57$ \\
+ & {\scriptsize$[-0.27, 0.56]$} & {\scriptsize$[-1.09, -0.05]$} \\[2pt]
+\bottomrule
+\end{tabularx}
+\caption[The update-choice rule against its comparators]{The confident-error rule against its comparators on the second block, test accuracy in percentage points averaged within each seed over the stated cells. The first three comparisons were specified before the second block was scored (\cref{sec:update_choice_design}); the budget-only rule, which selects MIS split below $B_{\min}$ and AO otherwise without using labels, was defined afterwards. Only the Random column tests the prespecified comparisons; the UHerding-PB column is secondary. Means with nominal 95\% intervals over five seeds. All comparisons, including the secondary rule, the worst-condition regret and the core block, are in \cref{app:update_choice}.}
+\label{tab:update_choice_main}
+\end{table}

@@ -370,24 +370,25 @@ def write_tables(rq1, rq2, b_rows):
     body = []
     for r in rq2:
         body += pair_lines(r["label"], [r["acc_mis_minus_equal"], r["acc_split_minus_equal"],
-                                        r["acc_mis_minus_split"], r["macro_mis_minus_equal"],
-                                        r["macro_mis_minus_split"],
+                                        r["acc_mis_minus_split"],
                                         [f"{r['alpha_over_beta_10pct']:.2f}",
                                          f"{r['alpha_over_beta_10pct_min']:.2f}--{r['alpha_over_beta_10pct_max']:.2f}"]])
-    head = [r" & \multicolumn{3}{c}{Test accuracy} & \multicolumn{2}{c}{Macro class recall} & \\",
-            r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}",
-            r"Condition & MIS $-$ Equal & split $-$ Equal & MIS $-$ split & MIS $-$ Equal & MIS $-$ split"
-            r" & $\alpha/\beta$ \\"]
+    common = [r for r in rq2 if r["condition"].startswith("label_common")][0]
+    body += pair_lines(common["label"] + ", macro class recall",
+                       [common["macro_mis_minus_equal"], common["macro_split_minus_equal"],
+                        common["macro_mis_minus_split"], ["", ""]])
+    head = [r"Condition & MIS $-$ Equal & split $-$ Equal & MIS $-$ split & $\alpha/\beta$ \\"]
     caption = (r"Weighting contrasts by condition (SPA, core block, zero exposure; conditions as in "
                r"\cref{tab:condition_contrasts_rq1}), averaged within each seed over "
                r"the seven acquisition functions and the seven budgets below the full pool. ``split'' is MIS split, "
                r"which has the full-set acquired share of MIS and uniform weights within each group, so MIS $-$ split "
-               r"compares the two at the same full-set share. Macro class recall equals accuracy on a class-balanced test set, so "
-               r"the two metrics differ only under the common label shift. $\alpha/\beta$ is the acquired weight "
+               r"compares the two at the same full-set share. Test accuracy, except the last row: macro class recall, which "
+               r"equals accuracy on a class-balanced test set and therefore differs from it only under the common label "
+               r"shift. $\alpha/\beta$ is the acquired weight "
                r"share of MIS over the count share at the 10\% budget: the mean over the seven functions, with their "
                r"range below; Equal has $\alpha/\beta=1$. Means in percentage points with nominal "
                r"95\% intervals over five seeds, pointwise and unadjusted.")
-    tex2 = tex_table(head, body, "r r r r r c", caption, "tab:condition_contrasts_rq2",
+    tex2 = tex_table(head, body, "r r r c", caption, "tab:condition_contrasts_rq2",
                      "Weighting contrasts by condition", size=r"\footnotesize")
 
     index = {(r["split"], r["method"], r["rule"], r["quantity"]): (r["mean"], r["low"], r["high"]) for r in b_rows}
@@ -439,6 +440,26 @@ def write_tables(rq1, rq2, b_rows):
                 cells = [index[(split, method, rule, quantity)] for split, method, rule in COLUMNS]
                 body += pair_lines(row_label, [tuple(float(x) for x in c) for c in cells])
         update_choice.append((name, tex_table(head, body, "r r r r r", caption, label, short, size=r"\footnotesize")))
+    # Compact main-text table: the four comparisons that carry the findings of Section 7.5.
+    main_rows = [("Rule $-$ MIS split, label swap and $\\rho=1$ at 5--20\\%", "H1a: rule minus MIS split"),
+                 ("Rule $-$ AO, the same cells", "H1a: rule minus AO"),
+                 ("Rule $-$ AO, all 16 cells", f"H1c mean: rule minus {ARM_NAMES[f'{AO}:equal']}"),
+                 ("Rule $-$ budget-only rule, all 16 cells", "Budget-only rule: rule minus it, all 16 cells")]
+    body = []
+    for row_label, quantity in main_rows:
+        cells = [index[(split, method, rule, quantity)] for split, method, rule in (COLUMNS[0], COLUMNS[2])]
+        body += pair_lines(row_label, [tuple(float(x) for x in c) for c in cells])
+    caption = (r"The confident-error rule against its comparators on the second block, test accuracy in percentage "
+               r"points averaged within each seed over the stated cells. The first three comparisons were specified "
+               r"before the second block was scored (\cref{sec:update_choice_design}); the budget-only rule, which "
+               r"selects MIS split below $B_{\min}$ and AO otherwise without using labels, was defined afterwards. Only the "
+               r"Random column tests the prespecified comparisons; the UHerding-PB column is secondary. "
+               r"Means with nominal 95\% intervals over five seeds. All comparisons, including the secondary rule, the "
+               r"worst-condition regret and the core block, are in \cref{app:update_choice}.")
+    main_table = tex_table([r"Comparison & Random & UHerding-PB \\"], body, "r r", caption,
+                           "tab:update_choice_main", "The update-choice rule against its comparators",
+                           size=r"\footnotesize")
+    update_choice.append(("table7_update_choice_main.tex", main_table))
     for name, text in [("table7_condition_contrasts_rq1.tex", tex1),
                        ("table7_condition_contrasts_rq2.tex", tex2)] + update_choice:
         (OUT / name).write_text(text)

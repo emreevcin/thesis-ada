@@ -3,15 +3,15 @@
 Figure 7.7  Rare-class label shift (core block). Rows: recall of the rare class and overall test accuracy for
             Random under SPA and AO, each with the equal-class control of the same total size and the no-update
             model f0; then the mean over the six other acquisition functions minus Random for the rare-class
-            recall. Two marker strips separate the regime contrast (SPA minus AO) from attribution to the shift
-            (change from f0 in the shifted condition minus the same change in its control).
+            recall. No significance markers are drawn; the regime contrast and the change from f0 relative to the
+            control are written to the values file.
 Figure 7.8  Source exposure n_exp in {0, 10, 20} at rho = 1 (core block). (a) Random, SPA and AO with the f0 of each
             level. (b) Change from n_exp = 0 of SPA minus AO and of MIS split minus Equal, averaged over all seven
             acquisition functions within seed. Each level retrains and reselects the source model, so the contrasts
             measure the joint source-training and validation intervention.
 
 Statistics: the seed is the unit (five seeds). Differences are formed within seed; means over functions are
-taken within seed before the nominal 95% Student-t interval across seeds. Markers are pointwise and unadjusted.
+taken within seed before the nominal 95% Student-t interval across seeds.
 
 Inputs  results/confirmation_repaired_scoring/label_shift_scores/*.csv, core_scores/*.csv (step 512)
         results/summary/confirmation_repaired/source_model_official_test/source_model_official_test.csv
@@ -153,8 +153,6 @@ def figure_7_7(out):
             for k, b in enumerate(budgets):
                 spa, ao = curves[(condition, "source_plus_acquired")][k], curves[(condition, "acquired_only")][k]
                 m, lo, hi = t_interval(spa[s] - ao[s] for s in SEEDS)
-                if excludes_zero(lo, hi):
-                    axis.plot(x[k], limits[0] + 0.04 * span, "s", markersize=2.6, color=SPA if lo > 0 else AO, zorder=6)
                 out.append(dict(figure="7.7", condition=condition, metric=metric, method="random", budget=b,
                                 budget_percent=round(x[k], 3), quantity="SPA minus AO", mean=m, low=lo, high=hi))
                 for regime, colour, offset in [("source_plus_acquired", SPA, 0.11), ("acquired_only", AO, 0.16)]:
@@ -166,9 +164,6 @@ def figure_7_7(out):
                         out.append(dict(figure="7.7", condition=condition, metric=metric, method="random", budget=b,
                                         budget_percent=round(x[k], 3), quantity=f"{regime} {name}", mean=m, low=lo,
                                         high=hi))
-                    if excludes_zero(lo, hi):
-                        axis.plot(x[k], limits[0] + offset * span, "D", markersize=2.6, color=colour,
-                                  markerfacecolor="white", markeredgewidth=0.8, zorder=6)
             f0_line(axis, np.mean(list(base.values())))
             axis.set_ylim(*limits)
             budget_axis(axis, labels=False)
@@ -200,14 +195,9 @@ def figure_7_7(out):
                Line2D([], [], color=AO, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
                Line2D([], [], color=CTL_SPA, linewidth=0.9),
                Line2D([], [], color=CTL_AO, linestyle="--", linewidth=0.9),
-               Line2D([], [], color=REF, linestyle=":"),
-               Line2D([], [], linestyle="", marker="s", markersize=3, color=SPA),
-               Line2D([], [], linestyle="", marker="s", markersize=3, color=AO),
-               Line2D([], [], linestyle="", marker="D", markersize=3, color=SPA, markerfacecolor="white"),
-               Line2D([], [], linestyle="", marker="D", markersize=3, color=AO, markerfacecolor="white")]
+               Line2D([], [], color=REF, linestyle=":")]
     labels = ["SPA (Random in rows 1–2)", "AO", "SPA, equal-class control", "AO, equal-class control",
-              r"no-update model $f_0$", "SPA above AO", "AO above SPA",
-              r"SPA: change from $f_0$ differs from control's", r"AO: change from $f_0$ differs from control's"]
+              r"no-update model $f_0$"]
     fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=7,
                columnspacing=1.0, handletextpad=0.4)
     return fig
@@ -254,14 +244,12 @@ def figure_7_8(out):
             m, lo, hi = t_interval(s_[s] - a_[s] for s in SEEDS)
             out.append(dict(figure="7.8", panel="a", exposure=level, budget=b, quantity="SPA minus AO", mean=m,
                             low=lo, high=hi))
-            if excludes_zero(lo, hi):
-                axis.plot(xi, 61.2, "s", markersize=2.6, color=SPA if lo > 0 else AO, zorder=6)
         axis.set_ylim(60, 95)
         budget_axis(axis)
         axis.set_title(rf"$n_{{\mathrm{{exp}}}}={level}$", fontsize=7.8)
     axes[0].set_ylabel("Test accuracy (%)", fontsize=7.5)
 
-    bottom.suptitle(r"(b) All seven acquisition functions (mean within seed): change from $n_{\mathrm{exp}}=0$",
+    bottom.suptitle(r"(b) Change of each contrast from $n_{\mathrm{exp}}=0$, mean of the seven acquisition functions within seed",
                     fontsize=8.2, x=0.01, ha="left")
     panels = bottom.subplots(1, 2)
     contrasts = [("SPA minus AO", ("source_plus_acquired", "equal"), ("acquired_only", "equal"), (-3, 6)),
@@ -293,13 +281,11 @@ def figure_7_8(out):
     handles = [Line2D([], [], color=SPA, marker="o", markersize=3),
                Line2D([], [], color=AO, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
                Line2D([], [], color=REF, linestyle=":"),
-               Line2D([], [], linestyle="", marker="s", markersize=3, color=SPA),
-               Line2D([], [], linestyle="", marker="s", markersize=3, color=AO),
                Line2D([], [], color=EXPOSURE[10], marker="o", markersize=3),
                Line2D([], [], color=EXPOSURE[20], marker="o", markersize=3)]
-    labels = ["SPA", "AO", r"$f_0$ of that level", "SPA above AO", "AO above SPA",
-              r"$n_{\mathrm{exp}}=10$ minus $0$", r"$n_{\mathrm{exp}}=20$ minus $0$"]
-    fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=7,
+    labels = ["SPA", "AO", r"$f_0$ of that level",
+              r"(b) $n_{\mathrm{exp}}=10$, change from $0$", r"(b) $n_{\mathrm{exp}}=20$, change from $0$"]
+    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=False, fontsize=7,
                columnspacing=1.0, handletextpad=0.4)
     return fig
 

@@ -81,115 +81,199 @@ figure,condition,method,regime,quantity,budget,n,mean,low,high
 7.3a,posterior_swap,random,SPA-AO,unaffected_accuracy,2000,5,1.4,0.6769905579341544,2.1230094420658454
 7.3a,posterior_swap,random,SPA-AO,unaffected_accuracy,2500,5,1.275,1.0199672322531534,1.5300327677468464
 7.3a,posterior_swap,f0,none,unaffected_accuracy,0,5,94.35,,
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,25,5,-0.7999999999999993,-21.096554344053796,19.496554344053795
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,125,5,3.3600000000000003,-3.355095230952834,10.075095230952835
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,250,5,5.999999999999998,1.9650695971755043,10.034930402824493
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,500,5,6.280000000000001,3.55059770850985,9.009402291490153
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,1000,5,4.5,2.139205200312015,6.8607947996879854
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,1500,5,2.026666666666666,-0.3398173710089374,4.393150704342269
-7.3b,posterior_swap,entropy,acquired_only,aff_share minus random,2000,5,0.38999999999999985,-1.0787630786128106,1.8587630786128104
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,25,5,-25.6,-35.400497277195846,-15.799502722804156
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,125,5,-23.9,-37.77111529969862,-10.028884700301374
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,250,5,-19.9,-27.132093248809063,-12.667906751190934
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,500,5,-11.8,-18.859490462092367,-4.740509537907635
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,1000,5,-0.6,-5.063950446222164,3.8639504462221645
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,1500,5,-1.1,-3.9246150325226625,1.7246150325226624
-7.3b,posterior_swap,entropy,acquired_only,affected_accuracy minus random,2000,5,0.3,-4.942263638931215,5.542263638931215
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,25,5,4.2,-2.6067157983569498,11.00671579835695
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,125,5,2.525,-1.5422196372371588,6.592219637237159
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,250,5,1.425,-0.0941367028724518,2.944136702872452
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,500,5,1.625,0.2853472547053324,2.964652745294668
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,1000,5,0.325,-1.3488015257184425,1.9988015257184424
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,1500,5,0.95,-0.016785136387056143,1.916785136387056
-7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy minus random,2000,5,0.35,-0.12076917208711058,0.8207691720871105
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),25,5,-0.05399663957262872,-0.2356681432161054,0.12767486407084794
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),125,5,-0.06543814648560888,-0.08670288726307745,-0.0441734057081403
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),250,5,-0.03407195182075155,-0.05437695606000892,-0.013766947581494191
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),500,5,-0.008576625874025707,-0.027358544131807397,0.010205292383755983
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),1000,5,0.021826022554050507,0.0037593826250907833,0.03989266248301023
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),1500,5,0.020010152934260606,-0.002530833928119248,0.042551139796640464
-7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all minus random (sign flipped),2000,5,0.008968833183384574,-0.008386263647611018,0.026323930014380166
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,25,5,4.0,-10.899967978445199,18.899967978445197
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,125,5,7.360000000000001,-0.11972456252169827,14.8397245625217
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,250,5,6.879999999999998,3.1401377187391484,10.619862281260847
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,500,5,7.040000000000001,4.392022338611593,9.687977661388409
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,1000,5,5.4399999999999995,3.040984334065904,7.839015665934095
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,1500,5,2.8399999999999985,0.7137271902531692,4.966272809746828
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share minus random,2000,5,0.7600000000000009,-0.7334848950045849,2.2534848950045867
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,25,5,-13.0,-36.75037421005801,10.750374210058013
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,125,5,-12.9,-35.72518205902902,9.925182059029014
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,250,5,-16.1,-26.666918089501365,-5.5330819104986375
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,500,5,-9.799999999999999,-16.721650361642727,-2.878349638357272
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,1000,5,0.4,-4.416952225292691,5.216952225292692
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,1500,5,0.3,-3.173331716911979,3.7733317169119784
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy minus random,2000,5,1.1,-2.167487823958169,4.36748782395817
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,25,5,-8.125,-15.395794911830269,-0.8542050881697305
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,125,5,-0.675,-3.022697362705939,1.6726973627059392
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,250,5,0.475,-1.6286267280088875,2.5786267280088877
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,500,5,1.275,0.026564118317894847,2.523435881682105
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,1000,5,0.325,-0.6101201484051033,1.2601201484051034
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,1500,5,0.525,-0.5746790733454864,1.6246790733454866
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy minus random,2000,5,0.55,-0.005289021039559638,1.1052890210395598
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),25,5,-0.0028583772548532614,-0.19066190095873659,0.18494514644903004
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),125,5,-0.036812693450466547,-0.07012971936335723,-0.0034956675375758667
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),250,5,-0.028068536263779132,-0.05230326883020053,-0.0038338036973577343
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),500,5,-0.0022376279580026857,-0.02078579975968261,0.016310543843677236
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),1000,5,0.029410050160199375,0.011427425072779246,0.0473926752476195
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),1500,5,0.028657943808538942,0.009422006444219155,0.04789388117285873
-7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all minus random (sign flipped),2000,5,0.013839368635703342,-0.0029297823812611153,0.0306085196526678
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,25,5,-4.799999999999999,-23.183337645493857,13.583337645493861
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,125,5,5.279999999999999,-2.591797217816664,13.151797217816663
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,250,5,8.32,1.7553657718851348,14.884634228114866
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,500,5,9.52,5.288857982380712,13.751142017619287
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,1000,5,8.899999999999999,6.241272919960353,11.558727080039645
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,1500,5,7.093333333333334,5.775894608791611,8.410772057875056
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share minus random,2000,5,3.4499999999999993,2.719367510997666,4.180632489002333
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,25,5,0.5000000000000014,-14.393499574416277,15.39349957441628
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,125,5,14.2,-0.9029426676463235,29.30294266764632
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,250,5,12.399999999999999,2.788125086394997,22.011874913605
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,500,5,4.8,-0.5514133809103994,10.151413380910398
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,1000,5,6.1,0.843052120431107,11.356947879568892
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,1500,5,2.0,-0.01172560172674375,4.011725601726743
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy minus random,2000,5,0.6,-2.292037768263382,3.492037768263382
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,25,5,1.2,-8.315022596985637,10.715022596985635
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,125,5,-3.325,-6.956004825697947,0.30600482569794707
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,250,5,-3.275,-5.177168863109751,-1.3728311368902488
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,500,5,-2.2,-5.18266004024192,0.7826600402419199
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,1000,5,-1.475,-2.465173517121173,-0.4848264828788271
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,1500,5,-0.1,-1.1260176234310117,0.9260176234310117
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy minus random,2000,5,0.6,-0.4886709976662763,1.6886709976662764
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),25,5,0.0853752644935867,-0.09095184689469685,0.2617023758818703
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),125,5,0.03765617194965413,0.016223028780370553,0.0590893151189377
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),250,5,0.036618109202167765,0.014920917321163414,0.058315301083172115
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),500,5,0.042916078829187,0.02601426236181503,0.05981789529655897
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),1000,5,0.06116935602096798,0.044306686507970344,0.07803202553396561
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),1500,5,0.06511646441503623,0.056441426054820484,0.07379150277525197
-7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),2000,5,0.040888232132792635,0.03289542780587289,0.04888103645971238
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,25,5,19.2,2.2114226762127025,36.1885773237873
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,125,5,15.84,6.644306509984645,25.035693490015355
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,250,5,12.400000000000002,4.523503668909699,20.276496331090307
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,500,5,12.48,6.670392278883284,18.289607721116717
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,1000,5,10.26,7.541634789271555,12.978365210728445
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,1500,5,7.359999999999999,5.841984298696904,8.878015701303095
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share minus random,2000,5,3.129999999999999,2.5515924463473243,3.7084075536526737
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,25,5,6.6,-8.008692750652443,21.208692750652443
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,125,5,12.2,-8.551953841503884,32.95195384150388
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,250,5,5.6,-6.190905658979672,17.39090565897967
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,500,5,5.0,-2.914086195208302,12.914086195208302
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,1000,5,5.1,0.3841280962074345,9.815871903792566
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,1500,5,1.1,-0.2459317011689528,2.445931701168953
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy minus random,2000,5,1.8,0.1810682152912937,3.4189317847087066
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,25,5,-34.65,-52.89978139122408,-16.400218608775916
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,125,5,-12.225,-25.587498412378178,1.1374984123781786
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,250,5,-5.8,-10.948368903904527,-0.651631096095473
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,500,5,-2.4,-4.9864378189041805,0.1864378189041811
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,1000,5,-1.25,-2.296935196342527,-0.20306480365747293
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,1500,5,0.425,-0.829211251977894,1.6792112519778941
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy minus random,2000,5,0.175,-0.7002410168512563,1.0502410168512561
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),25,5,0.01924369759091855,-0.24145738751582113,0.2799447826976582
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),125,5,0.034003260243583376,0.001617169224324977,0.06638935126284178
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),250,5,0.029987812758857396,0.00409326396487892,0.05588236155283587
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),500,5,0.04425838422509394,0.018376552451498274,0.07014021599868961
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),1000,5,0.06808674013699073,0.05039339762341533,0.08578008265056614
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),1500,5,0.06654102128919111,0.056065660479850746,0.07701638209853147
-7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all minus random (sign flipped),2000,5,0.03731677008428381,0.029379477239073734,0.04525406292949388
+7.3b,posterior_swap,random,acquired_only,aff_share,25,5,26.4,13.933792395797163,38.866207604202835
+7.3b,posterior_swap,random,acquired_only,aff_share,125,5,20.32,15.177651886828805,25.462348113171196
+7.3b,posterior_swap,random,acquired_only,aff_share,250,5,19.6,16.640773163207516,22.559226836792487
+7.3b,posterior_swap,random,acquired_only,aff_share,500,5,19.28,17.73314378178071,20.82685621821929
+7.3b,posterior_swap,random,acquired_only,aff_share,1000,5,19.759999999999998,18.64734157262815,20.872658427371846
+7.3b,posterior_swap,random,acquired_only,aff_share,1500,5,20.0,19.080087947856445,20.919912052143555
+7.3b,posterior_swap,random,acquired_only,aff_share,2000,5,20.259999999999998,19.586461656032036,20.93353834396796
+7.3b,posterior_swap,entropy,acquired_only,aff_share,25,5,25.6,10.86651733606412,40.33348266393588
+7.3b,posterior_swap,entropy,acquired_only,aff_share,125,5,23.68,19.923684219670495,27.436315780329505
+7.3b,posterior_swap,entropy,acquired_only,aff_share,250,5,25.6,22.995463624459127,28.204536375540876
+7.3b,posterior_swap,entropy,acquired_only,aff_share,500,5,25.56,24.08665173360641,27.03334826639359
+7.3b,posterior_swap,entropy,acquired_only,aff_share,1000,5,24.259999999999998,22.59043511421115,25.929564885788846
+7.3b,posterior_swap,entropy,acquired_only,aff_share,1500,5,22.026666666666664,20.369459944013293,23.683873389320034
+7.3b,posterior_swap,entropy,acquired_only,aff_share,2000,5,20.65,19.38374620876667,21.916253791233327
+7.3b,posterior_swap,badge,acquired_only,aff_share,25,5,27.2,16.432546390648376,37.96745360935162
+7.3b,posterior_swap,badge,acquired_only,aff_share,125,5,24.8,18.517621883271804,31.082378116728197
+7.3b,posterior_swap,badge,acquired_only,aff_share,250,5,26.32,24.621142267621273,28.018857732378727
+7.3b,posterior_swap,badge,acquired_only,aff_share,500,5,26.28,24.97064779883634,27.589352201163663
+7.3b,posterior_swap,badge,acquired_only,aff_share,1000,5,24.62,22.900844561517896,26.339155438482106
+7.3b,posterior_swap,badge,acquired_only,aff_share,1500,5,22.46666666666667,20.74218852177768,24.191144811555656
+7.3b,posterior_swap,badge,acquired_only,aff_share,2000,5,20.89,19.78168011534401,21.99831988465599
+7.3b,posterior_swap,clue,acquired_only,aff_share,25,5,27.2,20.724272861165176,33.67572713883482
+7.3b,posterior_swap,clue,acquired_only,aff_share,125,5,27.52,23.509598276777037,31.530401723222962
+7.3b,posterior_swap,clue,acquired_only,aff_share,250,5,26.639999999999997,25.29808344602933,27.981916553970663
+7.3b,posterior_swap,clue,acquired_only,aff_share,500,5,26.24,24.043974083187127,28.43602591681287
+7.3b,posterior_swap,clue,acquired_only,aff_share,1000,5,25.099999999999998,23.52206048361697,26.677939516383027
+7.3b,posterior_swap,clue,acquired_only,aff_share,1500,5,22.933333333333334,21.304906266121286,24.56176040054538
+7.3b,posterior_swap,clue,acquired_only,aff_share,2000,5,21.140000000000004,20.040408553976334,22.239591446023674
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,25,5,45.6,33.63870842443836,57.56129157556164
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,125,5,36.16,28.357448245517134,43.96255175448286
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,250,5,32.00000000000001,26.850461464141844,37.14953853585817
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,500,5,31.76,27.050180064794837,36.469819935205166
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,1000,5,30.02,27.670005316336336,32.36999468366366
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,1500,5,27.360000000000003,25.819580258558705,28.9004197414413
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,aff_share,2000,5,23.39,22.795490551541185,23.984509448458816
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,25,5,21.6,14.936531747525283,28.26346825247472
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,125,5,25.6,19.98087018825546,31.219129811744544
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,250,5,27.920000000000005,24.147302476965955,31.692697523034056
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,500,5,28.8,25.773802197881633,31.82619780211837
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,1000,5,28.660000000000004,26.217990654031816,31.10200934596819
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,1500,5,27.093333333333334,25.472709432369985,28.713957234296682
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,aff_share,2000,5,23.71,22.810971812335545,24.609028187664457
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,25,5,30.4,20.100922928283673,40.699077071716324
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,125,5,27.68,24.99616689205867,30.36383310794133
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,250,5,26.48,24.543641018264744,28.416358981735257
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,500,5,26.32,24.5941317072473,28.0458682927527
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,1000,5,25.2,23.47056217232171,26.92943782767829
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,1500,5,22.839999999999996,21.22360971102589,24.456390288974102
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,aff_share,2000,5,21.020000000000003,19.718768119710738,22.321231880289268
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,25,5,39.8,23.956007343374957,55.64399265662504
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,125,5,50.4,24.598473080470804,76.20152691952919
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,250,5,63.1,48.69054413531404,77.50945586468596
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,500,5,74.4,63.30811049198822,85.4918895080118
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,1000,5,78.8,71.60530977456865,85.99469022543134
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,1500,5,83.3,77.43321972969675,89.16678027030325
+7.3b,posterior_swap,random,acquired_only,affected_accuracy,2000,5,83.3,80.086032429268,86.51396757073199
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,25,5,14.2,5.546127473411238,22.85387252658876
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,125,5,26.5,6.9511842825603445,46.04881571743965
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,250,5,43.2,24.785239613246173,61.61476038675383
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,500,5,62.6,49.24561652070525,75.95438347929476
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,1000,5,78.2,71.70941002972793,84.69058997027207
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,1500,5,82.2,77.20239881064397,87.19760118935604
+7.3b,posterior_swap,entropy,acquired_only,affected_accuracy,2000,5,83.6,76.31480696881081,90.88519303118917
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,25,5,25.3,13.897967778724183,36.702032221275815
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,125,5,35.8,18.122088174927217,53.47791182507278
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,250,5,49.4,28.76538974528629,70.03461025471371
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,500,5,65.3,48.65521738342508,81.94478261657491
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,1000,5,79.4,71.86769324660624,86.93230675339377
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,1500,5,81.8,77.81021843620542,85.78978156379458
+7.3b,posterior_swap,badge,acquired_only,affected_accuracy,2000,5,85.4,82.07405516419414,88.72594483580588
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,25,5,28.4,8.99763424574197,47.80236575425803
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,125,5,41.8,24.380157699508572,59.21984230049142
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,250,5,47.0,28.557004920470433,65.44299507952957
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,500,5,65.2,50.80928031692716,79.59071968307285
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,1000,5,79.0,72.96482319481977,85.03517680518023
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,1500,5,83.5,76.69912619341743,90.30087380658257
+7.3b,posterior_swap,clue,acquired_only,affected_accuracy,2000,5,84.4,80.02324448431155,88.77675551568846
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,25,5,46.4,36.90918627681819,55.89081372318181
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,125,5,62.6,45.94480028678633,79.25519971321367
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,250,5,68.7,53.40055298468605,83.99944701531395
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,500,5,79.4,69.16662444594786,89.63337555405215
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,1000,5,83.9,77.45709177712253,90.34290822287748
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,1500,5,84.4,79.10651972898617,89.69348027101384
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,affected_accuracy,2000,5,85.1,80.46657976536096,89.73342023463903
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,25,5,40.3,26.951390141156374,53.64860985884362
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,125,5,64.6,48.09007047718942,81.10992952281057
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,250,5,75.5,61.877016233992386,89.12298376600761
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,500,5,79.2,71.13396105618301,87.266038943817
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,1000,5,84.9,79.51627319532419,90.28372680467582
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,1500,5,85.3,80.98532926811825,89.61467073188174
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,affected_accuracy,2000,5,83.9,78.8106920570166,88.98930794298342
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,25,5,26.8,10.068606419776295,43.53139358022371
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,125,5,37.5,18.229190739271793,56.77080926072821
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,250,5,47.0,29.81741590245018,64.18258409754982
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,500,5,64.6,50.8124967658796,78.38750323412039
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,1000,5,79.2,69.76825619241487,88.63174380758514
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,1500,5,83.6,80.64207592657101,86.55792407342898
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,affected_accuracy,2000,5,84.4,79.10651972898617,89.69348027101384
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,25,5,83.85,77.04788656377322,90.65211343622677
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,125,5,89.675,85.10940426449844,94.24059573550156
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,250,5,91.675,89.47564185330903,93.87435814669097
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,500,5,91.9,89.82229873263287,93.97770126736714
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,1000,5,93.3,90.92171909858776,95.67828090141224
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,1500,5,92.75,90.89722989683337,94.60277010316663
+7.3b,posterior_swap,random,acquired_only,unaffected_accuracy,2000,5,93.3,91.62619847428155,94.97380152571844
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,25,5,88.05,84.25358567498867,91.84641432501132
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,125,5,92.2,89.46155727275767,94.93844272724233
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,250,5,93.1,90.9792656978357,95.22073430216429
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,500,5,93.525,92.07565310482853,94.97434689517148
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,1000,5,93.625,92.38333600179624,94.86666399820376
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,1500,5,93.7,91.74105614045415,95.65894385954586
+7.3b,posterior_swap,entropy,acquired_only,unaffected_accuracy,2000,5,93.65,92.05429871165128,95.24570128834873
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,25,5,82.4,76.0921742684163,88.70782573158371
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,125,5,91.4,89.64608092777563,93.15391907222438
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,250,5,92.225,89.33504538245586,95.11495461754413
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,500,5,93.5,91.62140607156168,95.37859392843832
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,1000,5,94.05,93.00536829422906,95.09463170577094
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,1500,5,93.9,92.05570049204705,95.74429950795296
+7.3b,posterior_swap,badge,acquired_only,unaffected_accuracy,2000,5,93.625,91.19809076786811,96.05190923213189
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,25,5,82.8,75.10929091052255,90.49070908947745
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,125,5,91.525,88.55894304327121,94.4910569567288
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,250,5,92.45,90.83479247093665,94.06520752906336
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,500,5,93.375,91.79218276095834,94.95781723904166
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,1000,5,93.775,92.42906829883106,95.12093170116896
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,1500,5,93.65,92.4015641183179,94.8984358816821
+7.3b,posterior_swap,clue,acquired_only,unaffected_accuracy,2000,5,93.75,92.19404464041304,95.30595535958696
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,25,5,49.2,32.379934980778245,66.02006501922176
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,125,5,77.45,62.71766189377847,92.18233810622154
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,250,5,85.875,82.11781214312336,89.63218785687664
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,500,5,89.5,87.8611034699638,91.1388965300362
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,1000,5,92.05,89.6691882040742,94.43081179592579
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,1500,5,93.175,92.1419627898727,94.2080372101273
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,unaffected_accuracy,2000,5,93.475,91.7418053939821,95.20819460601788
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,25,5,85.05,78.07202370076799,92.02797629923201
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,125,5,86.35,83.1552025138632,89.54479748613679
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,250,5,88.4,85.30672364429284,91.49327635570717
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,500,5,89.7,86.3038163027551,93.09618369724491
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,1000,5,91.825,89.24275678523829,94.40724321476172
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,1500,5,92.65,91.56687499356606,93.73312500643395
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,unaffected_accuracy,2000,5,93.9,93.24701871348472,94.55298128651529
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,25,5,75.725,65.53172126145537,85.91827873854461
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,125,5,89.0,83.45905267024324,94.54094732975676
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,250,5,92.15,89.82861542639625,94.47138457360376
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,500,5,93.175,91.72898111586831,94.62101888413169
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,1000,5,93.625,92.02703583938936,95.22296416061064
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,1500,5,93.275,90.95880984904711,95.5911901509529
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,unaffected_accuracy,2000,5,93.85,92.243016214634,95.45698378536599
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,25,5,0.446645106383705,0.27327110565647605,0.620019107110934
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,125,5,0.3260137405246265,0.3007292208313552,0.3512982602178978
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,250,5,0.2866025970610229,0.2713895578902423,0.3018156362318036
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,500,5,0.23918801109497378,0.22949064064448285,0.24888538154546472
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,1000,5,0.16969253348154414,0.1594984021148718,0.1798866648482165
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,1500,5,0.10693926831250615,0.0969461107370029,0.1169324258880094
+7.3b,posterior_swap,random,acquired_only,cov_1nn_dist_all,2000,5,0.048902652902020796,0.03990186277284905,0.05790344303119254
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,25,5,0.5006417459563337,0.4689961970227473,0.5322872948899201
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,125,5,0.39145188701023537,0.3644076750695135,0.41849609895095724
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,250,5,0.3206745488817745,0.30521089443333815,0.3361382033302108
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,500,5,0.2477646369689995,0.2321593208263558,0.26336995311164324
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,1000,5,0.14786651092749362,0.13466076096872162,0.1610722608862656
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,1500,5,0.08692911537824556,0.0717145925936045,0.10214363816288662
+7.3b,posterior_swap,entropy,acquired_only,cov_1nn_dist_all,2000,5,0.03993381971863623,0.026210898566567727,0.05365674087070473
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,25,5,0.44940001633417825,0.4264222892255076,0.4723777434428489
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,125,5,0.36207221789978056,0.3341146446926168,0.3900297911069443
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,250,5,0.310461653902221,0.2938410021850445,0.32708230561939755
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,500,5,0.23857408074521524,0.2256030815942698,0.25154507989616065
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,1000,5,0.14318508061018465,0.12907282634988335,0.15729733487048594
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,1500,5,0.08178100640805808,0.06598269941851284,0.09757931339760331
+7.3b,posterior_swap,badge,acquired_only,cov_1nn_dist_all,2000,5,0.036920139510502895,0.025606357079328006,0.04823392194167778
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,25,5,0.42170023297750714,0.39778550847094774,0.44561495748406654
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,125,5,0.3486057361627912,0.33165280103078176,0.3655586712948007
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,250,5,0.3077332044651918,0.2922819816771485,0.32318442725323515
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,500,5,0.23997897604157764,0.22159158189372052,0.25836637018943476
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,1000,5,0.1389426796670845,0.12827524893235412,0.1496101104018149
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,1500,5,0.07661246755172968,0.06256162648061914,0.09066330862284022
+7.3b,posterior_swap,clue,acquired_only,cov_1nn_dist_all,2000,5,0.03316272261337756,0.022178842680825726,0.0441466025459294
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,25,5,0.42740140879278654,0.26695534310045055,0.5878474744851225
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,125,5,0.2920104802810431,0.2698023445221881,0.3142186160398981
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,250,5,0.2566147843021655,0.2385311629305128,0.2746984056738182
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,500,5,0.19492962686987986,0.17307583822872,0.21678341551103972
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,1000,5,0.1016057933445534,0.08680936608737606,0.11640222060173074
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,1500,5,0.04039824702331505,0.028751503092076153,0.05204499095455395
+7.3b,posterior_swap,maxherding_conditioned,acquired_only,cov_1nn_dist_all,2000,5,0.011585882817736993,0.0064358831888711235,0.016735882446602863
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,25,5,0.3612698418901183,0.35419033879699996,0.3683493449832366
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,125,5,0.28835756857497236,0.27416792821328734,0.3025472089366574
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,250,5,0.24998448785885516,0.23998514102028246,0.25998383469742786
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,500,5,0.19627193226578682,0.18482215557324197,0.20772170895833167
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,1000,5,0.10852317746057613,0.0956741197420182,0.12137223517913406
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,1500,5,0.041822803897469917,0.03019385042736978,0.05345175736757005
+7.3b,posterior_swap,maxherding_unconditioned,acquired_only,cov_1nn_dist_all,2000,5,0.008014420769228172,0.00030674104445512895,0.015722100494001214
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,25,5,0.44950348363855835,0.4054315042091642,0.4935754630679525
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,125,5,0.362826433975093,0.3394574218416042,0.3861954461085818
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,250,5,0.3146711333248021,0.2965149294085231,0.33282733724108116
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,500,5,0.24142563905297648,0.2245131120757636,0.25833816603018933
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,1000,5,0.14028248332134474,0.12630801020421265,0.15425695643847684
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,1500,5,0.07828132450396721,0.06465864541861069,0.09190400358932374
+7.3b,posterior_swap,uherding_pool_bw,acquired_only,cov_1nn_dist_all,2000,5,0.03506328426631746,0.02224531750301942,0.047881251029615504
