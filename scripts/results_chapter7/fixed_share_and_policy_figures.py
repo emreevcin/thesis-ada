@@ -157,7 +157,7 @@ def figure_7_6(out):
     grid = fig.add_gridspec(2, 3, width_ratios=[1, 1, 0.5])
     xlims = [(-1.5, 9.5), (-6, 4)]
     titles = ["(a) Rule minus MIS split\n(gain over a fixed update)",
-              "(b) Rule minus budget-only rule\n(label-blind, post hoc)"]
+              "(b) Rule minus budget-only\nrule (label-blind, post hoc)"]
     for i, (method, method_name) in enumerate(METHODS):
         rows_y = {}
         for j, comparator in enumerate(("mis_split", "gate")):
@@ -200,7 +200,7 @@ def figure_7_6(out):
         axis.axis("off")
         axis.set_ylim(-0.9, len(POLICY_CONDITIONS) - 0.4)
         if i == 0:
-            axis.set_title("Choices of the\nprimary rule", fontsize=7.5)
+            axis.set_title("Choices of the\nprimary rule", fontsize=7.5, loc="left")
         for condition, label in POLICY_CONDITIONS:
             selected = [(c, b) for (m, c, b, t) in cells if m == method and t == seeds[0]
                         and (condition == "ALL" or c == condition) and (condition == "ALL" or b >= GUARD)]

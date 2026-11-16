@@ -24,7 +24,7 @@ Checks  results/confirmation_repaired_scoring/core_analysis/budget_averaged.csv
 Outputs results/summary/results_chapter7/table7_condition_contrasts_rq1.{csv,tex}
         results/summary/results_chapter7/table7_condition_contrasts_rq2.{csv,tex}
         results/summary/results_chapter7/table7_update_choice.csv,
-        table7_update_choice_tests.tex, table7_update_choice_regret.tex
+        table7_update_choice_tests.tex, table7_update_choice_exploratory.tex
 """
 
 import csv
@@ -397,28 +397,29 @@ def write_tables(rq1, rq2, b_rows):
              ("H1a: rule $-$ MIS split", "H1a: rule minus MIS split"),
              ("H1a: rule $-$ AO", "H1a: rule minus AO"),
              ("H1b: rule $-$ MIS split", "H1b: rule minus MIS split")] +
-             [(f"H1c: rule $-$ {ARM_NAMES[a]}", f"H1c mean: rule minus {ARM_NAMES[a]}") for a in ARMS])],
-         r"Prespecified tests of the update-choice rules: mean accuracy differences. ``Primary'' and ``secondary'' "
+             [(f"H1c: rule $-$ {ARM_NAMES[a]}", f"H1c mean: rule minus {ARM_NAMES[a]}") for a in ARMS]),
+          ("Worst-condition regret (prespecified, H1c)", [
+             ("Regret of the rule", "H1c regret: rule")] +
+             [(f"Rule $-$ {ARM_NAMES[a]}", f"H1c regret: rule minus {ARM_NAMES[a]}") for a in ARMS])],
+         r"Prespecified tests of the update-choice rules: mean accuracy differences and worst-condition regret. "
+         r"``Primary'' and ``secondary'' "
          r"are the confident-error and excess-error rules. H1a averages the label swap and $\rho=1$ at 5--20\%; "
          r"H1b averages $\rho=0$, the common label shift and every 1\% budget, where the guard keeps MIS split; "
-         r"H1c averages all 16 condition--budget cells. Only the primary rule with Random tests the prespecified "
+         r"H1c averages all 16 condition--budget cells; the regret of an action is, for each seed, its largest "
+         r"shortfall over the four conditions from the best fixed arm of that seed and condition, with budgets "
+         r"averaged, and negative differences favour the rule. Only the primary rule with Random tests the prespecified "
          r"hypotheses; the other second-block columns are secondary. The core-block column applies the rules "
          r"retrospectively to runs whose outcomes were known when the rules were designed and is a consistency "
          r"check only. Means in percentage points with nominal 95\% intervals over five seeds; a difference that "
          r"is zero in every seed is shown without an interval."),
-        ("table7_update_choice_regret.tex", "tab:update_choice_regret",
-         "Worst-condition regret and exploratory comparisons of the update-choice rules",
-         [("Worst-condition regret (prespecified, H1c)", [
-             ("Regret of the rule", "H1c regret: rule")] +
-             [(f"Rule $-$ {ARM_NAMES[a]}", f"H1c regret: rule minus {ARM_NAMES[a]}") for a in ARMS]),
-          ("Input-identical pair, $B\\ge B_{\\min}$ (exploratory)", [
+        ("table7_update_choice_exploratory.tex", "tab:update_choice_exploratory",
+         "Exploratory comparisons of the update-choice rules",
+         [("Input-identical pair, $B\\ge B_{\\min}$ (exploratory)", [
               ("Rule $-$ AO over the pair", "Pair: rule minus AO")]),
           ("Budget-only rule (post hoc)", [
               ("Rule $-$ budget-only rule", "Budget-only rule: rule minus it, all 16 cells")])],
-         r"Worst-condition regret and exploratory comparisons of the update-choice rules, with the columns of "
-         r"\cref{tab:update_choice_tests}. The regret of an action is, for each seed, its largest shortfall over the "
-         r"four conditions from the best fixed arm of that seed and condition, with budgets averaged; negative "
-         r"differences favour the rule. The input-identical pair (no shift and label swap) uses the budgets at "
+         r"Exploratory comparisons of the update-choice rules, with the columns of "
+         r"\cref{tab:update_choice_tests}. The input-identical pair (no shift and label swap) uses the budgets at "
          r"which the guard permits a switch; a rule that ignores the labels must act identically in both "
                   r"conditions. The budget-only rule is compared over all 16 cells; it selects MIS split below $B_{\min}$ and AO otherwise; it was defined "
          r"after the second block was scored. Means in percentage points with nominal 95\% intervals over five "
