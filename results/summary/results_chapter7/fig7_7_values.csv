@@ -1,283 +1,514 @@
 figure,condition,metric,method,budget,budget_percent,quantity,mean,low,high
-7.7,label_rare_2,changed_class_recall,random,23,1.022,SPA minus AO,12.8,-10.485752289241532,36.08575228924153
-7.7,label_rare_2,changed_class_recall,random,23,1.022,source_plus_acquired minus f0,0.0,-2.3229406353851942,2.3229406353851942
-7.7,label_rare_2,changed_class_recall,random,23,1.022,"source_plus_acquired minus f0, shifted minus control",-0.3333333333333314,-1.03680766179629,0.3701409951296271
-7.7,label_rare_2,changed_class_recall,random,23,1.022,acquired_only minus f0,-12.8,-35.22570306195138,9.62570306195138
-7.7,label_rare_2,changed_class_recall,random,23,1.022,"acquired_only minus f0, shifted minus control",-11.02222222222222,-32.75307212996439,10.708627685519945
-7.7,label_rare_2,changed_class_recall,random,113,5.022,SPA minus AO,7.0,-3.2765981571637983,17.276598157163797
-7.7,label_rare_2,changed_class_recall,random,113,5.022,source_plus_acquired minus f0,-0.6,-3.0204487271690716,1.8204487271690715
-7.7,label_rare_2,changed_class_recall,random,113,5.022,"source_plus_acquired minus f0, shifted minus control",-0.4888888888888914,-1.6939910036258323,0.7162132258480496
-7.7,label_rare_2,changed_class_recall,random,113,5.022,acquired_only minus f0,-7.6,-17.201844779480382,2.0018447794803844
-7.7,label_rare_2,changed_class_recall,random,113,5.022,"acquired_only minus f0, shifted minus control",-5.266666666666666,-15.191160456696817,4.657827123363486
-7.7,label_rare_2,changed_class_recall,random,225,10.0,SPA minus AO,5.8,-0.30817923143515724,11.908179231435156
-7.7,label_rare_2,changed_class_recall,random,225,10.0,source_plus_acquired minus f0,-0.6,-1.7105780420791192,0.5105780420791194
-7.7,label_rare_2,changed_class_recall,random,225,10.0,"source_plus_acquired minus f0, shifted minus control",0.5111111111111114,-0.019641864022213018,1.041864086244436
-7.7,label_rare_2,changed_class_recall,random,225,10.0,acquired_only minus f0,-6.4,-13.511169178797529,0.7111691787975278
-7.7,label_rare_2,changed_class_recall,random,225,10.0,"acquired_only minus f0, shifted minus control",-3.17777777777778,-7.831436642798095,1.4758810872425352
-7.7,label_rare_2,changed_class_recall,random,450,20.0,SPA minus AO,2.6,-1.1865662816394589,6.386566281639459
-7.7,label_rare_2,changed_class_recall,random,450,20.0,source_plus_acquired minus f0,-1.2,-4.1644321650666205,1.7644321650666204
-7.7,label_rare_2,changed_class_recall,random,450,20.0,"source_plus_acquired minus f0, shifted minus control",-0.97777777777778,-2.2361909128731376,0.2806353573175776
-7.7,label_rare_2,changed_class_recall,random,450,20.0,acquired_only minus f0,-3.8,-8.719873261135412,1.119873261135413
-7.7,label_rare_2,changed_class_recall,random,450,20.0,"acquired_only minus f0, shifted minus control",-1.9111111111111114,-6.794093054165967,2.971870831943744
-7.7,label_rare_2,changed_class_recall,random,900,40.0,SPA minus AO,3.4,0.1621364305825872,6.637863569417412
-7.7,label_rare_2,changed_class_recall,random,900,40.0,source_plus_acquired minus f0,-1.0,-4.165634478083321,2.1656344780833208
-7.7,label_rare_2,changed_class_recall,random,900,40.0,"source_plus_acquired minus f0, shifted minus control",-1.1111111111111085,-3.446310093540626,1.224087871318409
-7.7,label_rare_2,changed_class_recall,random,900,40.0,acquired_only minus f0,-4.4,-9.413002154028703,0.6130021540287025
-7.7,label_rare_2,changed_class_recall,random,900,40.0,"acquired_only minus f0, shifted minus control",-1.9555555555555515,-4.397533724216618,0.4864226131055156
-7.7,label_rare_2,changed_class_recall,random,1350,60.0,SPA minus AO,1.8,-1.4139675707319965,5.013967570731997
-7.7,label_rare_2,changed_class_recall,random,1350,60.0,source_plus_acquired minus f0,-2.0,-6.888436049366723,2.8884360493667227
-7.7,label_rare_2,changed_class_recall,random,1350,60.0,"source_plus_acquired minus f0, shifted minus control",-1.7777777777777772,-5.729631604326787,2.1740760487712323
-7.7,label_rare_2,changed_class_recall,random,1350,60.0,acquired_only minus f0,-3.8,-8.395834411373464,0.7958344113734643
-7.7,label_rare_2,changed_class_recall,random,1350,60.0,"acquired_only minus f0, shifted minus control",-2.799999999999997,-5.11555447794131,-0.4844455220586843
-7.7,label_rare_2,changed_class_recall,random,1800,80.0,SPA minus AO,1.2,-1.1883883880999846,3.5883883880999843
-7.7,label_rare_2,changed_class_recall,random,1800,80.0,source_plus_acquired minus f0,-1.2,-4.1644321650666205,1.7644321650666204
-7.7,label_rare_2,changed_class_recall,random,1800,80.0,"source_plus_acquired minus f0, shifted minus control",-0.8666666666666657,-3.401953552066769,1.6686202187334374
-7.7,label_rare_2,changed_class_recall,random,1800,80.0,acquired_only minus f0,-2.4,-7.095394725411879,2.2953947254118785
-7.7,label_rare_2,changed_class_recall,random,1800,80.0,"acquired_only minus f0, shifted minus control",-1.3999999999999972,-5.583022587014611,2.783022587014617
-7.7,label_rare_2,changed_class_recall,random,2250,100.0,SPA minus AO,3.0,-2.1942531684178483,8.194253168417848
-7.7,label_rare_2,changed_class_recall,random,2250,100.0,source_plus_acquired minus f0,-0.4,-2.974769267929082,2.174769267929082
-7.7,label_rare_2,changed_class_recall,random,2250,100.0,"source_plus_acquired minus f0, shifted minus control",-0.5111111111111114,-4.525801000307801,3.5035787780855787
-7.7,label_rare_2,changed_class_recall,random,2250,100.0,acquired_only minus f0,-3.4,-7.842312168316477,1.0423121683164775
-7.7,label_rare_2,changed_class_recall,random,2250,100.0,"acquired_only minus f0, shifted minus control",-2.9555555555555513,-7.426695490163412,1.5155843790523091
-7.7,label_rare_2,target_accuracy,random,23,1.022,SPA minus AO,5.511111111111111,2.4469109059703347,8.575311316251888
-7.7,label_rare_2,target_accuracy,random,23,1.022,source_plus_acquired minus f0,0.2888888888888914,-0.4450413766578052,1.022819154435588
-7.7,label_rare_2,target_accuracy,random,23,1.022,"source_plus_acquired minus f0, shifted minus control",-0.022222222222220013,-0.4519045050609171,0.40746006061647705
-7.7,label_rare_2,target_accuracy,random,23,1.022,acquired_only minus f0,-5.22222222222222,-8.860619740233629,-1.583824704210811
-7.7,label_rare_2,target_accuracy,random,23,1.022,"acquired_only minus f0, shifted minus control",-2.799999999999997,-6.075560286398318,0.47556028639832393
-7.7,label_rare_2,target_accuracy,random,113,5.022,SPA minus AO,1.8666666666666685,0.8278160329830924,2.905517300350245
-7.7,label_rare_2,target_accuracy,random,113,5.022,source_plus_acquired minus f0,0.6666666666666685,0.3431155341344289,0.9902177991989081
-7.7,label_rare_2,target_accuracy,random,113,5.022,"source_plus_acquired minus f0, shifted minus control",0.2444444444444457,-0.708397285884564,1.1972861747734553
-7.7,label_rare_2,target_accuracy,random,113,5.022,acquired_only minus f0,-1.2,-2.4239084853682202,0.023908485368220322
-7.7,label_rare_2,target_accuracy,random,113,5.022,"acquired_only minus f0, shifted minus control",0.08888888888888573,-0.712007858709992,0.8897856364877633
-7.7,label_rare_2,target_accuracy,random,225,10.0,SPA minus AO,0.44444444444444003,-0.31747928456693136,1.2063681734558114
-7.7,label_rare_2,target_accuracy,random,225,10.0,source_plus_acquired minus f0,0.5333333333333343,-0.23728418331658674,1.3039508499832553
-7.7,label_rare_2,target_accuracy,random,225,10.0,"source_plus_acquired minus f0, shifted minus control",0.08888888888888573,-0.2404924627851881,0.4182702405629596
-7.7,label_rare_2,target_accuracy,random,225,10.0,acquired_only minus f0,0.08888888888889426,-0.5684275718730978,0.7462053496508863
-7.7,label_rare_2,target_accuracy,random,225,10.0,"acquired_only minus f0, shifted minus control",1.0000000000000058,0.19554632854584442,1.804453671454167
-7.7,label_rare_2,target_accuracy,random,450,20.0,SPA minus AO,0.5333333333333286,-0.3890582706181801,1.4557249372848373
-7.7,label_rare_2,target_accuracy,random,450,20.0,source_plus_acquired minus f0,0.6666666666666657,-0.09525706234471287,1.4285903956780444
-7.7,label_rare_2,target_accuracy,random,450,20.0,"source_plus_acquired minus f0, shifted minus control",-0.3777777777777828,-1.1679076865330669,0.4123521309775012
-7.7,label_rare_2,target_accuracy,random,450,20.0,acquired_only minus f0,0.13333333333333713,-1.1288554272131484,1.3955220938798225
-7.7,label_rare_2,target_accuracy,random,450,20.0,"acquired_only minus f0, shifted minus control",2.842170943040401e-15,-0.9151407994965338,0.9151407994965396
-7.7,label_rare_2,target_accuracy,random,900,40.0,SPA minus AO,0.6222222222222286,-0.4311839458092156,1.6756283902536726
-7.7,label_rare_2,target_accuracy,random,900,40.0,source_plus_acquired minus f0,0.8000000000000028,-0.32674203458104467,1.9267420345810504
-7.7,label_rare_2,target_accuracy,random,900,40.0,"source_plus_acquired minus f0, shifted minus control",-0.4444444444444485,-1.1809635373084308,0.2920746484195339
-7.7,label_rare_2,target_accuracy,random,900,40.0,acquired_only minus f0,0.17777777777777432,-1.2004685697243962,1.5560241252799447
-7.7,label_rare_2,target_accuracy,random,900,40.0,"acquired_only minus f0, shifted minus control",0.6,0.19073659266845044,1.0092634073315496
-7.7,label_rare_2,target_accuracy,random,1350,60.0,SPA minus AO,0.06666666666666857,-0.6134207139915873,0.7467540473249243
-7.7,label_rare_2,target_accuracy,random,1350,60.0,source_plus_acquired minus f0,1.2444444444444458,0.16515658797197674,2.323732300916915
-7.7,label_rare_2,target_accuracy,random,1350,60.0,"source_plus_acquired minus f0, shifted minus control",0.2,-1.0470176713152306,1.4470176713152305
-7.7,label_rare_2,target_accuracy,random,1350,60.0,acquired_only minus f0,1.1777777777777771,0.49769039711952034,1.857865158436034
-7.7,label_rare_2,target_accuracy,random,1350,60.0,"acquired_only minus f0, shifted minus control",0.04444444444444571,-0.2578166136258993,0.34670550251479076
-7.7,label_rare_2,target_accuracy,random,1800,80.0,SPA minus AO,0.2888888888888886,-0.4050509807463029,0.98282875852408
-7.7,label_rare_2,target_accuracy,random,1800,80.0,source_plus_acquired minus f0,1.755555555555557,0.9911377978482049,2.519973313262909
-7.7,label_rare_2,target_accuracy,random,1800,80.0,"source_plus_acquired minus f0, shifted minus control",0.17777777777777715,-0.43611733321954504,0.7916728887750993
-7.7,label_rare_2,target_accuracy,random,1800,80.0,acquired_only minus f0,1.4666666666666686,0.7537853869689193,2.179547946364418
-7.7,label_rare_2,target_accuracy,random,1800,80.0,"acquired_only minus f0, shifted minus control",0.7111111111111057,0.46048948152232894,0.9617327406998825
-7.7,label_rare_2,target_accuracy,random,2250,100.0,SPA minus AO,0.37777777777778565,-0.4534401319156407,1.208995687471212
-7.7,label_rare_2,target_accuracy,random,2250,100.0,source_plus_acquired minus f0,1.711111111111117,1.2272573343705473,2.194964887851687
-7.7,label_rare_2,target_accuracy,random,2250,100.0,"source_plus_acquired minus f0, shifted minus control",0.4444444444444485,-0.7139491252800038,1.602838014168901
-7.7,label_rare_2,target_accuracy,random,2250,100.0,acquired_only minus f0,1.3333333333333315,0.8654791686675251,1.801187497999138
-7.7,label_rare_2,target_accuracy,random,2250,100.0,"acquired_only minus f0, shifted minus control",-0.13333333333333713,-0.5402647364552448,0.2735980697885705
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,23,1.022,source_plus_acquired minus random,-0.16666666666666663,-1.3188820933013288,0.9855487599679954
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,113,5.022,source_plus_acquired minus random,-0.1333333333333334,-1.7979145089094732,1.5312478422428066
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,225,10.0,source_plus_acquired minus random,-0.6000000000000001,-2.500056984071655,1.3000569840716552
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,450,20.0,source_plus_acquired minus random,0.3666666666666667,-0.3561576494347908,1.0894909827681243
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,900,40.0,source_plus_acquired minus random,-0.5666666666666667,-2.2325337297853456,1.0992003964520123
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,1350,60.0,source_plus_acquired minus random,0.8,-1.592866900167431,3.192866900167431
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,1800,80.0,source_plus_acquired minus random,-0.16666666666666666,-0.8684479136653837,0.5351145803320504
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,23,1.022,acquired_only minus random,-7.466666666666666,-29.20928307612382,14.275949742790491
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,113,5.022,acquired_only minus random,-2.1999999999999997,-10.417266506349156,6.0172665063491575
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,225,10.0,acquired_only minus random,-1.8333333333333335,-5.211658475578067,1.5449918089113996
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,450,20.0,acquired_only minus random,-2.7666666666666666,-5.312161985171443,-0.22117134816189
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,900,40.0,acquired_only minus random,-1.0333333333333332,-3.644438537404068,1.5777718707374015
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,1350,60.0,acquired_only minus random,-0.1333333333333334,-2.3204876451391634,2.053820978472497
-7.7,label_rare_2,changed_class_recall,mean of 6 functions,1800,80.0,acquired_only minus random,-1.0,-2.3006228703885268,0.30062287038852675
-7.7,label_rare_5,changed_class_recall,random,21,1.0,SPA minus AO,19.5,-9.735189120884002,48.735189120884
-7.7,label_rare_5,changed_class_recall,random,21,1.0,source_plus_acquired minus f0,-0.5,-1.8882225525988994,0.8882225525988994
-7.7,label_rare_5,changed_class_recall,random,21,1.0,"source_plus_acquired minus f0, shifted minus control",-0.6190476190476204,-2.0422434734579467,0.8041482353627056
-7.7,label_rare_5,changed_class_recall,random,21,1.0,acquired_only minus f0,-20.0,-49.20221089366883,9.202210893668827
-7.7,label_rare_5,changed_class_recall,random,21,1.0,"acquired_only minus f0, shifted minus control",-18.452380952380956,-49.57956168381124,12.67479977904933
-7.7,label_rare_5,changed_class_recall,random,105,5.0,SPA minus AO,9.5,-6.83743911979084,25.83743911979084
-7.7,label_rare_5,changed_class_recall,random,105,5.0,source_plus_acquired minus f0,-1.5,-4.276445105197799,1.2764451051977987
-7.7,label_rare_5,changed_class_recall,random,105,5.0,"source_plus_acquired minus f0, shifted minus control",-1.6190476190476204,-3.663524895813244,0.425429657718003
-7.7,label_rare_5,changed_class_recall,random,105,5.0,acquired_only minus f0,-11.0,-26.91922686577658,4.919226865776579
-7.7,label_rare_5,changed_class_recall,random,105,5.0,"acquired_only minus f0, shifted minus control",-9.214285714285722,-23.728092580890966,5.299521152319521
-7.7,label_rare_5,changed_class_recall,random,210,10.0,SPA minus AO,10.5,-3.623075162613313,24.62307516261331
-7.7,label_rare_5,changed_class_recall,random,210,10.0,source_plus_acquired minus f0,-1.5,-4.276445105197799,1.2764451051977987
-7.7,label_rare_5,changed_class_recall,random,210,10.0,"source_plus_acquired minus f0, shifted minus control",-1.5,-3.3121923521476626,0.31219235214766283
-7.7,label_rare_5,changed_class_recall,random,210,10.0,acquired_only minus f0,-12.0,-27.270448078587894,3.2704480785878935
-7.7,label_rare_5,changed_class_recall,random,210,10.0,"acquired_only minus f0, shifted minus control",-10.452380952380958,-23.31391647174034,2.4091545669784242
-7.7,label_rare_5,changed_class_recall,random,420,20.0,SPA minus AO,11.500000000000002,-3.9585921120741574,26.95859211207416
-7.7,label_rare_5,changed_class_recall,random,420,20.0,source_plus_acquired minus f0,-2.0,-5.4004369032912845,1.400436903291285
-7.7,label_rare_5,changed_class_recall,random,420,20.0,"source_plus_acquired minus f0, shifted minus control",-1.4047619047619122,-3.5427517743149077,0.7332279647910833
-7.7,label_rare_5,changed_class_recall,random,420,20.0,acquired_only minus f0,-13.5,-31.54689318378569,4.546893183785691
-7.7,label_rare_5,changed_class_recall,random,420,20.0,"acquired_only minus f0, shifted minus control",-13.380952380952385,-31.505468008167966,4.743563246263198
-7.7,label_rare_5,changed_class_recall,random,840,40.0,SPA minus AO,5.0,-1.5849177481381336,11.584917748138134
-7.7,label_rare_5,changed_class_recall,random,840,40.0,source_plus_acquired minus f0,-3.5,-9.936923169822705,2.9369231698227054
-7.7,label_rare_5,changed_class_recall,random,840,40.0,"source_plus_acquired minus f0, shifted minus control",-3.7380952380952435,-9.951340513499225,2.4751500373087394
-7.7,label_rare_5,changed_class_recall,random,840,40.0,acquired_only minus f0,-8.5,-15.64631297746757,-1.353687022532431
-7.7,label_rare_5,changed_class_recall,random,840,40.0,"acquired_only minus f0, shifted minus control",-8.976190476190482,-16.53989414728744,-1.4124868050935238
-7.7,label_rare_5,changed_class_recall,random,1260,60.0,SPA minus AO,4.0,-2.4369231698227054,10.436923169822705
-7.7,label_rare_5,changed_class_recall,random,1260,60.0,source_plus_acquired minus f0,-2.5,-7.876562827045087,2.8765628270450874
-7.7,label_rare_5,changed_class_recall,random,1260,60.0,"source_plus_acquired minus f0, shifted minus control",-2.7380952380952466,-6.900663768914949,1.4244732927244557
-7.7,label_rare_5,changed_class_recall,random,1260,60.0,acquired_only minus f0,-6.5,-16.217557868192294,3.2175578681922943
-7.7,label_rare_5,changed_class_recall,random,1260,60.0,"acquired_only minus f0, shifted minus control",-6.023809523809533,-14.697036264141056,2.649417216521991
-7.7,label_rare_5,changed_class_recall,random,1680,80.0,SPA minus AO,3.5,-0.039286942455686535,7.0392869424556865
-7.7,label_rare_5,changed_class_recall,random,1680,80.0,source_plus_acquired minus f0,-2.5,-6.889945165425423,1.8899451654254227
-7.7,label_rare_5,changed_class_recall,random,1680,80.0,"source_plus_acquired minus f0, shifted minus control",-2.3809523809523854,-6.441217806868535,1.6793130449637643
-7.7,label_rare_5,changed_class_recall,random,1680,80.0,acquired_only minus f0,-6.0,-13.79137975262677,1.7913797526267707
-7.7,label_rare_5,changed_class_recall,random,1680,80.0,"acquired_only minus f0, shifted minus control",-6.000000000000005,-12.566309677738431,0.5663096777384196
-7.7,label_rare_5,changed_class_recall,random,2100,100.0,SPA minus AO,4.0,-0.7076917208711055,8.707691720871106
-7.7,label_rare_5,changed_class_recall,random,2100,100.0,source_plus_acquired minus f0,-2.5,-6.889945165425423,1.8899451654254227
-7.7,label_rare_5,changed_class_recall,random,2100,100.0,"source_plus_acquired minus f0, shifted minus control",-2.5000000000000058,-5.518511469896962,0.5185114698969504
-7.7,label_rare_5,changed_class_recall,random,2100,100.0,acquired_only minus f0,-6.5,-15.16944706231164,2.16944706231164
-7.7,label_rare_5,changed_class_recall,random,2100,100.0,"acquired_only minus f0, shifted minus control",-6.380952380952382,-14.204515912093726,1.4426111501889611
-7.7,label_rare_5,target_accuracy,random,21,1.0,SPA minus AO,3.0,0.7621441432711062,5.237855856728894
-7.7,label_rare_5,target_accuracy,random,21,1.0,source_plus_acquired minus f0,0.21428571428571103,-0.2692367897963363,0.6978082183677583
-7.7,label_rare_5,target_accuracy,random,21,1.0,"source_plus_acquired minus f0, shifted minus control",-0.023809523809526924,-0.360884470710072,0.3132654230910181
-7.7,label_rare_5,target_accuracy,random,21,1.0,acquired_only minus f0,-2.785714285714289,-5.014275258840958,-0.5571533125876202
-7.7,label_rare_5,target_accuracy,random,21,1.0,"acquired_only minus f0, shifted minus control",-0.047619047619051,-1.9336638421355816,1.8384257468974796
-7.7,label_rare_5,target_accuracy,random,105,5.0,SPA minus AO,1.0714285714285723,0.29626893585093395,1.8465882070062105
-7.7,label_rare_5,target_accuracy,random,105,5.0,source_plus_acquired minus f0,0.5238095238095241,-0.14218831814073674,1.1898073657597847
-7.7,label_rare_5,target_accuracy,random,105,5.0,"source_plus_acquired minus f0, shifted minus control",-0.023809523809521237,-0.8017828152281435,0.754163767609101
-7.7,label_rare_5,target_accuracy,random,105,5.0,acquired_only minus f0,-0.5476190476190481,-1.9715823304240094,0.8763442351859132
-7.7,label_rare_5,target_accuracy,random,105,5.0,"acquired_only minus f0, shifted minus control",-0.14285714285714163,-1.5506165770973461,1.2649022913830628
-7.7,label_rare_5,target_accuracy,random,210,10.0,SPA minus AO,0.8809523809523853,0.23156557955958967,1.5303391823451808
-7.7,label_rare_5,target_accuracy,random,210,10.0,source_plus_acquired minus f0,0.7857142857142861,0.01337855619180306,1.5580500152367693
-7.7,label_rare_5,target_accuracy,random,210,10.0,"source_plus_acquired minus f0, shifted minus control",0.47619047619047594,-0.6446885049693051,1.597069457350257
-7.7,label_rare_5,target_accuracy,random,210,10.0,acquired_only minus f0,-0.09523809523809916,-1.0779719954053972,0.887495804929199
-7.7,label_rare_5,target_accuracy,random,210,10.0,"acquired_only minus f0, shifted minus control",0.6190476190476147,-0.11559019592177266,1.3536854340170021
-7.7,label_rare_5,target_accuracy,random,420,20.0,SPA minus AO,0.19047619047618697,-0.9809222050322464,1.3618745859846202
-7.7,label_rare_5,target_accuracy,random,420,20.0,source_plus_acquired minus f0,1.0238095238095184,0.19024665061784118,1.8573723970011957
-7.7,label_rare_5,target_accuracy,random,420,20.0,"source_plus_acquired minus f0, shifted minus control",0.5952380952380935,-0.6370640520929051,1.8275402425690919
-7.7,label_rare_5,target_accuracy,random,420,20.0,acquired_only minus f0,0.8333333333333315,-0.18004994064739233,1.8467166073140553
-7.7,label_rare_5,target_accuracy,random,420,20.0,"acquired_only minus f0, shifted minus control",0.8095238095238102,-0.46804736350123344,2.087094982548854
-7.7,label_rare_5,target_accuracy,random,840,40.0,SPA minus AO,-2.842170943040401e-15,-0.9860633300330085,0.9860633300330027
-7.7,label_rare_5,target_accuracy,random,840,40.0,source_plus_acquired minus f0,1.238095238095235,0.5720973961449756,1.9040930800454945
-7.7,label_rare_5,target_accuracy,random,840,40.0,"source_plus_acquired minus f0, shifted minus control",0.45238095238094617,-0.6655701727171162,1.5703320774790084
-7.7,label_rare_5,target_accuracy,random,840,40.0,acquired_only minus f0,1.238095238095238,0.41111149597333263,2.065078980217143
-7.7,label_rare_5,target_accuracy,random,840,40.0,"acquired_only minus f0, shifted minus control",0.6428571428571445,-0.8667604805355588,2.152474766249848
-7.7,label_rare_5,target_accuracy,random,1260,60.0,SPA minus AO,0.07142857142857509,-0.35442848624642886,0.4972856291035791
-7.7,label_rare_5,target_accuracy,random,1260,60.0,source_plus_acquired minus f0,1.5238095238095242,0.9867631746906982,2.06085587292835
-7.7,label_rare_5,target_accuracy,random,1260,60.0,"source_plus_acquired minus f0, shifted minus control",0.5952380952380935,0.09396577595329769,1.0965104145228892
-7.7,label_rare_5,target_accuracy,random,1260,60.0,acquired_only minus f0,1.452380952380949,0.7403993109784688,2.164362593783429
-7.7,label_rare_5,target_accuracy,random,1260,60.0,"acquired_only minus f0, shifted minus control",0.3333333333333314,-0.5374087615347967,1.2040754282014594
-7.7,label_rare_5,target_accuracy,random,1680,80.0,SPA minus AO,0.0714285714285694,-0.714925284514313,0.8577824273714518
-7.7,label_rare_5,target_accuracy,random,1680,80.0,source_plus_acquired minus f0,1.6428571428571417,0.9156929486386671,2.3700213370756162
-7.7,label_rare_5,target_accuracy,random,1680,80.0,"source_plus_acquired minus f0, shifted minus control",0.09523809523809348,-0.4997144273043006,0.6901906177804875
-7.7,label_rare_5,target_accuracy,random,1680,80.0,acquired_only minus f0,1.5714285714285723,1.3786985970584886,1.764158545798656
-7.7,label_rare_5,target_accuracy,random,1680,80.0,"acquired_only minus f0, shifted minus control",0.3333333333333314,-0.5247703248083311,1.1914369914749938
-7.7,label_rare_5,target_accuracy,random,2100,100.0,SPA minus AO,0.07142857142857224,-0.19709460313084087,0.33995174598798533
-7.7,label_rare_5,target_accuracy,random,2100,100.0,source_plus_acquired minus f0,1.714285714285711,1.1553101517366726,2.2732612768347495
-7.7,label_rare_5,target_accuracy,random,2100,100.0,"source_plus_acquired minus f0, shifted minus control",0.47619047619047306,-0.42900096059026727,1.3813819129712135
-7.7,label_rare_5,target_accuracy,random,2100,100.0,acquired_only minus f0,1.6428571428571388,1.1160803141409916,2.169633971573286
-7.7,label_rare_5,target_accuracy,random,2100,100.0,"acquired_only minus f0, shifted minus control",0.42857142857142205,-0.18624838446708702,1.0433912416099311
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,21,1.0,source_plus_acquired minus random,0.16666666666666666,-0.42321449040928116,0.7565478237426144
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,105,5.0,source_plus_acquired minus random,0.6666666666666667,-3.1104156674112673,4.443749000744601
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,210,10.0,source_plus_acquired minus random,-0.5,-1.3501092258228211,0.3501092258228212
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,420,20.0,source_plus_acquired minus random,-2.2204460492503132e-17,-0.8960938045075145,0.8960938045075145
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,840,40.0,source_plus_acquired minus random,0.41666666666666663,-4.268227381622779,5.101560714956113
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,1260,60.0,source_plus_acquired minus random,0.25,-1.5271899594983902,2.02718995949839
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,1680,80.0,source_plus_acquired minus random,1.0,-0.6603951634787166,2.6603951634787166
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,21,1.0,acquired_only minus random,-24.249999999999996,-48.24290115707525,-0.25709884292473717
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,105,5.0,acquired_only minus random,-8.833333333333332,-22.459656812331897,4.792990145665232
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,210,10.0,acquired_only minus random,-2.3333333333333335,-11.056642748750942,6.389976082084274
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,420,20.0,acquired_only minus random,1.333333333333334,-10.443853144150053,13.11051981081672
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,840,40.0,acquired_only minus random,0.0,-1.3190143658680504,1.3190143658680504
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,1260,60.0,acquired_only minus random,-1.0833333333333333,-5.631984101442227,3.465317434775561
-7.7,label_rare_5,changed_class_recall,mean of 6 functions,1680,80.0,acquired_only minus random,-1.0833333333333335,-4.023650019179666,1.8569833525129984
-7.7,label_rare_10,changed_class_recall,random,21,1.024,SPA minus AO,18.0,-6.283976770630591,42.28397677063059
-7.7,label_rare_10,changed_class_recall,random,21,1.024,source_plus_acquired minus f0,0.0,0.0,0.0
-7.7,label_rare_10,changed_class_recall,random,21,1.024,"source_plus_acquired minus f0, shifted minus control",-0.2439024390243901,-1.8138836999567562,1.3260788219079762
-7.7,label_rare_10,changed_class_recall,random,21,1.024,acquired_only minus f0,-18.0,-42.28397677063059,6.283976770630591
-7.7,label_rare_10,changed_class_recall,random,21,1.024,"acquired_only minus f0, shifted minus control",-15.804878048780484,-38.2612902987771,6.65153420121613
-7.7,label_rare_10,changed_class_recall,random,103,5.024,SPA minus AO,8.0,-8.189317847087064,24.189317847087064
-7.7,label_rare_10,changed_class_recall,random,103,5.024,source_plus_acquired minus f0,0.0,0.0,0.0
-7.7,label_rare_10,changed_class_recall,random,103,5.024,"source_plus_acquired minus f0, shifted minus control",-0.36585365853658514,-2.7359897239493387,2.004282406876168
-7.7,label_rare_10,changed_class_recall,random,103,5.024,acquired_only minus f0,-8.0,-24.189317847087064,8.189317847087064
-7.7,label_rare_10,changed_class_recall,random,103,5.024,"acquired_only minus f0, shifted minus control",-5.439024390243896,-20.222926819451672,9.34487803896388
-7.7,label_rare_10,changed_class_recall,random,205,10.0,SPA minus AO,11.0,-0.9419419404999232,22.941941940499923
-7.7,label_rare_10,changed_class_recall,random,205,10.0,source_plus_acquired minus f0,0.0,0.0,0.0
-7.7,label_rare_10,changed_class_recall,random,205,10.0,"source_plus_acquired minus f0, shifted minus control",0.0,-3.256462678330922,3.256462678330922
-7.7,label_rare_10,changed_class_recall,random,205,10.0,acquired_only minus f0,-11.0,-22.941941940499923,0.9419419404999232
-7.7,label_rare_10,changed_class_recall,random,205,10.0,"acquired_only minus f0, shifted minus control",-8.80487804878049,-20.4000210207155,2.7902649231545222
-7.7,label_rare_10,changed_class_recall,random,410,20.0,SPA minus AO,8.0,-3.2779733314952217,19.27797333149522
-7.7,label_rare_10,changed_class_recall,random,410,20.0,source_plus_acquired minus f0,-2.0,-5.4004369032912845,1.400436903291285
-7.7,label_rare_10,changed_class_recall,random,410,20.0,"source_plus_acquired minus f0, shifted minus control",-1.1463414634146347,-2.1484789129945407,-0.1442040138347287
-7.7,label_rare_10,changed_class_recall,random,410,20.0,acquired_only minus f0,-10.0,-22.416639982037665,2.4166399820376636
-7.7,label_rare_10,changed_class_recall,random,410,20.0,"acquired_only minus f0, shifted minus control",-7.682926829268294,-19.293187398726342,3.927333740189755
-7.7,label_rare_10,changed_class_recall,random,820,40.0,SPA minus AO,15.0,-2.5597806617016907,32.559780661701694
-7.7,label_rare_10,changed_class_recall,random,820,40.0,source_plus_acquired minus f0,-1.0,-3.7764451051977987,1.7764451051977987
-7.7,label_rare_10,changed_class_recall,random,820,40.0,"source_plus_acquired minus f0, shifted minus control",0.5853658536585357,-2.0052415231584177,3.1759732304754893
-7.7,label_rare_10,changed_class_recall,random,820,40.0,acquired_only minus f0,-16.0,-35.33570272774112,3.335702727741122
-7.7,label_rare_10,changed_class_recall,random,820,40.0,"acquired_only minus f0, shifted minus control",-15.75609756097561,-35.93520421439141,4.423009092440195
-7.7,label_rare_10,changed_class_recall,random,1230,60.0,SPA minus AO,10.0,-5.207216137916381,25.207216137916383
-7.7,label_rare_10,changed_class_recall,random,1230,60.0,source_plus_acquired minus f0,-3.0,-8.552890210395597,2.5528902103955975
-7.7,label_rare_10,changed_class_recall,random,1230,60.0,"source_plus_acquired minus f0, shifted minus control",-3.8536585365853653,-9.628196471202607,1.9208793980318766
-7.7,label_rare_10,changed_class_recall,random,1230,60.0,acquired_only minus f0,-13.0,-31.41685332991985,5.416853329919849
-7.7,label_rare_10,changed_class_recall,random,1230,60.0,"acquired_only minus f0, shifted minus control",-12.390243902439021,-30.459896623307223,5.679408818429181
-7.7,label_rare_10,changed_class_recall,random,1640,80.0,SPA minus AO,13.0,3.584616558257789,22.41538344174221
-7.7,label_rare_10,changed_class_recall,random,1640,80.0,source_plus_acquired minus f0,0.0,-4.389945165425423,4.389945165425423
-7.7,label_rare_10,changed_class_recall,random,1640,80.0,"source_plus_acquired minus f0, shifted minus control",0.12195121951219505,-3.494795206839517,3.7386976458639074
-7.7,label_rare_10,changed_class_recall,random,1640,80.0,acquired_only minus f0,-13.0,-25.87384633964541,-0.1261536603545892
-7.7,label_rare_10,changed_class_recall,random,1640,80.0,"acquired_only minus f0, shifted minus control",-12.390243902439025,-25.3616772320258,0.581189427147752
-7.7,label_rare_10,changed_class_recall,random,2050,100.0,SPA minus AO,14.0,0.5406829883104702,27.459317011689528
-7.7,label_rare_10,changed_class_recall,random,2050,100.0,source_plus_acquired minus f0,-1.0,-3.7764451051977987,1.7764451051977987
-7.7,label_rare_10,changed_class_recall,random,2050,100.0,"source_plus_acquired minus f0, shifted minus control",-0.7560975609756071,-2.429983416639912,0.9177882946886975
-7.7,label_rare_10,changed_class_recall,random,2050,100.0,acquired_only minus f0,-15.0,-29.559800963950792,-0.44019903604920785
-7.7,label_rare_10,changed_class_recall,random,2050,100.0,"acquired_only minus f0, shifted minus control",-14.390243902439021,-29.149465989939777,0.3689781850617351
-7.7,label_rare_10,target_accuracy,random,21,1.024,SPA minus AO,4.707317073170733,-0.03730637165961159,9.451940518001077
-7.7,label_rare_10,target_accuracy,random,21,1.024,source_plus_acquired minus f0,0.46341463414634065,-0.18257556742204506,1.1094048357147264
-7.7,label_rare_10,target_accuracy,random,21,1.024,"source_plus_acquired minus f0, shifted minus control",0.1707317073170742,-0.440610018783983,0.7820734334181314
-7.7,label_rare_10,target_accuracy,random,21,1.024,acquired_only minus f0,-4.243902439024393,-9.21484995788003,0.7270450798312451
-7.7,label_rare_10,target_accuracy,random,21,1.024,"acquired_only minus f0, shifted minus control",-1.560975609756099,-6.278702016938387,3.156750797426189
-7.7,label_rare_10,target_accuracy,random,103,5.024,SPA minus AO,1.0487804878048792,0.20162641050928154,1.8959345651004769
-7.7,label_rare_10,target_accuracy,random,103,5.024,source_plus_acquired minus f0,0.682926829268294,-0.03213347302429437,1.3979871315608823
-7.7,label_rare_10,target_accuracy,random,103,5.024,"source_plus_acquired minus f0, shifted minus control",0.34146341463415125,-0.3474670811030796,1.0303939103713822
-7.7,label_rare_10,target_accuracy,random,103,5.024,acquired_only minus f0,-0.36585365853658514,-1.5866603890611786,0.8549530719880084
-7.7,label_rare_10,target_accuracy,random,103,5.024,"acquired_only minus f0, shifted minus control",0.365853658536588,-0.005054052144295218,0.7367613692174713
-7.7,label_rare_10,target_accuracy,random,205,10.0,SPA minus AO,0.19512195121951378,-1.0654186945675586,1.455662597006586
-7.7,label_rare_10,target_accuracy,random,205,10.0,source_plus_acquired minus f0,0.39024390243902474,-0.19031849568388226,0.9708063005619317
-7.7,label_rare_10,target_accuracy,random,205,10.0,"source_plus_acquired minus f0, shifted minus control",0.2439024390243958,-0.6390345174496846,1.1268393954984761
-7.7,label_rare_10,target_accuracy,random,205,10.0,acquired_only minus f0,0.19512195121951095,-1.3733981821176504,1.7636420845566725
-7.7,label_rare_10,target_accuracy,random,205,10.0,"acquired_only minus f0, shifted minus control",0.8780487804878107,-0.4394134586345574,2.1955110196101786
-7.7,label_rare_10,target_accuracy,random,410,20.0,SPA minus AO,0.2439024390243844,-1.6013401232429088,2.0891450012916777
-7.7,label_rare_10,target_accuracy,random,410,20.0,source_plus_acquired minus f0,1.1219512195121921,0.8306843429146378,1.4132180961097465
-7.7,label_rare_10,target_accuracy,random,410,20.0,"source_plus_acquired minus f0, shifted minus control",0.7804878048780524,-0.23866507880091659,1.7996406885570213
-7.7,label_rare_10,target_accuracy,random,410,20.0,acquired_only minus f0,0.8780487804878078,-0.9116850181073123,2.6677825790829277
-7.7,label_rare_10,target_accuracy,random,410,20.0,"acquired_only minus f0, shifted minus control",1.219512195121959,-1.11160661969212,3.550631009936038
-7.7,label_rare_10,target_accuracy,random,820,40.0,SPA minus AO,-0.07317073170731873,-0.6845124578083819,0.5381709943937445
-7.7,label_rare_10,target_accuracy,random,820,40.0,source_plus_acquired minus f0,1.3658536585365852,0.7470562699983596,1.9846510470748109
-7.7,label_rare_10,target_accuracy,random,820,40.0,"source_plus_acquired minus f0, shifted minus control",1.1463414634146347,0.3408082451316742,1.9518746816975954
-7.7,label_rare_10,target_accuracy,random,820,40.0,acquired_only minus f0,1.439024390243904,1.371306216946397,1.506742563541411
-7.7,label_rare_10,target_accuracy,random,820,40.0,"acquired_only minus f0, shifted minus control",1.121951219512195,0.10957019078492092,2.134332248239469
-7.7,label_rare_10,target_accuracy,random,1230,60.0,SPA minus AO,-0.2926829268292721,-1.139837004124867,0.5544711504663228
-7.7,label_rare_10,target_accuracy,random,1230,60.0,source_plus_acquired minus f0,1.634146341463412,1.184954796831223,2.083337886095601
-7.7,label_rare_10,target_accuracy,random,1230,60.0,"source_plus_acquired minus f0, shifted minus control",0.2439024390243901,-0.8374700701793379,1.325274948228118
-7.7,label_rare_10,target_accuracy,random,1230,60.0,acquired_only minus f0,1.9268292682926842,0.9970905617140023,2.856567974871366
-7.7,label_rare_10,target_accuracy,random,1230,60.0,"acquired_only minus f0, shifted minus control",1.292682926829275,0.0975003320493093,2.4878655216092405
-7.7,label_rare_10,target_accuracy,random,1640,80.0,SPA minus AO,0.3414634146341456,-0.6065910115309485,1.2895178407992398
-7.7,label_rare_10,target_accuracy,random,1640,80.0,source_plus_acquired minus f0,2.0243902439024337,1.262748923571118,2.7860315642337494
-7.7,label_rare_10,target_accuracy,random,1640,80.0,"source_plus_acquired minus f0, shifted minus control",0.8048780487804891,-0.0006551695024614723,1.6104112670634396
-7.7,label_rare_10,target_accuracy,random,1640,80.0,acquired_only minus f0,1.6829268292682884,1.3916599526707296,1.9741937058658472
-7.7,label_rare_10,target_accuracy,random,1640,80.0,"acquired_only minus f0, shifted minus control",0.7317073170731732,-0.0023401894843113613,1.4657548236306577
-7.7,label_rare_10,target_accuracy,random,2050,100.0,SPA minus AO,1.8536585365853653,-1.1962916093765084,4.9036086825472385
-7.7,label_rare_10,target_accuracy,random,2050,100.0,source_plus_acquired minus f0,2.073170731707313,1.631702253470279,2.514639209944347
-7.7,label_rare_10,target_accuracy,random,2050,100.0,"source_plus_acquired minus f0, shifted minus control",0.8780487804878078,0.31758116934470015,1.4385163916309154
-7.7,label_rare_10,target_accuracy,random,2050,100.0,acquired_only minus f0,0.2195121951219477,-2.6262629640799653,3.065287354323861
-7.7,label_rare_10,target_accuracy,random,2050,100.0,"acquired_only minus f0, shifted minus control",-0.2682926829268297,-3.4326231487662042,2.896037782912545
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,21,1.024,source_plus_acquired minus random,0.0,0.0,0.0
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,103,5.024,source_plus_acquired minus random,-0.5,-1.066739483881881,0.06673948388188078
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,205,10.0,source_plus_acquired minus random,-0.16666666666666669,-1.0323755280696414,0.6990421947363081
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,410,20.0,source_plus_acquired minus random,1.0000000000000002,-1.4703601375555169,3.4703601375555175
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,820,40.0,source_plus_acquired minus random,-0.33333333333333337,-1.902563906957035,1.235897240290368
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,1230,60.0,source_plus_acquired minus random,1.1666666666666667,-4.575796275252238,6.909129608585572
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,1640,80.0,source_plus_acquired minus random,-2.166666666666667,-5.056482354103881,0.7231490207705469
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,21,1.024,acquired_only minus random,-27.833333333333332,-51.13866426041683,-4.528002406249833
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,103,5.024,acquired_only minus random,-22.5,-40.496395646877644,-4.503604353122359
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,205,10.0,acquired_only minus random,-12.500000000000002,-16.828544307014877,-8.171455692985127
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,410,20.0,acquired_only minus random,-10.5,-16.052890210395596,-4.9471097896044025
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,820,40.0,acquired_only minus random,0.3333333333333332,-8.217987381220032,8.8846540478867
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,1230,60.0,acquired_only minus random,-0.1666666666666668,-9.109664877841958,8.776331544508626
-7.7,label_rare_10,changed_class_recall,mean of 6 functions,1640,80.0,acquired_only minus random,1.1666666666666667,-3.827934375913653,6.161267709246987
+A.4,label_rare_2,changed_class_recall,random,23,1.022,SPA minus AO,12.8,-10.485752289241532,36.08575228924153
+A.4,label_rare_2,changed_class_recall,random,23,1.022,source_plus_acquired minus f0,0.0,-2.3229406353851942,2.3229406353851942
+A.4,label_rare_2,changed_class_recall,random,23,1.022,"source_plus_acquired minus f0, shifted minus control",-0.3333333333333314,-1.03680766179629,0.3701409951296271
+A.4,label_rare_2,changed_class_recall,random,23,1.022,acquired_only minus f0,-12.8,-35.22570306195138,9.62570306195138
+A.4,label_rare_2,changed_class_recall,random,23,1.022,"acquired_only minus f0, shifted minus control",-11.02222222222222,-32.75307212996439,10.708627685519945
+A.4,label_rare_2,changed_class_recall,random,113,5.022,SPA minus AO,7.0,-3.2765981571637983,17.276598157163797
+A.4,label_rare_2,changed_class_recall,random,113,5.022,source_plus_acquired minus f0,-0.6,-3.0204487271690716,1.8204487271690715
+A.4,label_rare_2,changed_class_recall,random,113,5.022,"source_plus_acquired minus f0, shifted minus control",-0.4888888888888914,-1.6939910036258323,0.7162132258480496
+A.4,label_rare_2,changed_class_recall,random,113,5.022,acquired_only minus f0,-7.6,-17.201844779480382,2.0018447794803844
+A.4,label_rare_2,changed_class_recall,random,113,5.022,"acquired_only minus f0, shifted minus control",-5.266666666666666,-15.191160456696817,4.657827123363486
+A.4,label_rare_2,changed_class_recall,random,225,10.0,SPA minus AO,5.8,-0.30817923143515724,11.908179231435156
+A.4,label_rare_2,changed_class_recall,random,225,10.0,source_plus_acquired minus f0,-0.6,-1.7105780420791192,0.5105780420791194
+A.4,label_rare_2,changed_class_recall,random,225,10.0,"source_plus_acquired minus f0, shifted minus control",0.5111111111111114,-0.019641864022213018,1.041864086244436
+A.4,label_rare_2,changed_class_recall,random,225,10.0,acquired_only minus f0,-6.4,-13.511169178797529,0.7111691787975278
+A.4,label_rare_2,changed_class_recall,random,225,10.0,"acquired_only minus f0, shifted minus control",-3.17777777777778,-7.831436642798095,1.4758810872425352
+A.4,label_rare_2,changed_class_recall,random,450,20.0,SPA minus AO,2.6,-1.1865662816394589,6.386566281639459
+A.4,label_rare_2,changed_class_recall,random,450,20.0,source_plus_acquired minus f0,-1.2,-4.1644321650666205,1.7644321650666204
+A.4,label_rare_2,changed_class_recall,random,450,20.0,"source_plus_acquired minus f0, shifted minus control",-0.97777777777778,-2.2361909128731376,0.2806353573175776
+A.4,label_rare_2,changed_class_recall,random,450,20.0,acquired_only minus f0,-3.8,-8.719873261135412,1.119873261135413
+A.4,label_rare_2,changed_class_recall,random,450,20.0,"acquired_only minus f0, shifted minus control",-1.9111111111111114,-6.794093054165967,2.971870831943744
+A.4,label_rare_2,changed_class_recall,random,900,40.0,SPA minus AO,3.4,0.1621364305825872,6.637863569417412
+A.4,label_rare_2,changed_class_recall,random,900,40.0,source_plus_acquired minus f0,-1.0,-4.165634478083321,2.1656344780833208
+A.4,label_rare_2,changed_class_recall,random,900,40.0,"source_plus_acquired minus f0, shifted minus control",-1.1111111111111085,-3.446310093540626,1.224087871318409
+A.4,label_rare_2,changed_class_recall,random,900,40.0,acquired_only minus f0,-4.4,-9.413002154028703,0.6130021540287025
+A.4,label_rare_2,changed_class_recall,random,900,40.0,"acquired_only minus f0, shifted minus control",-1.9555555555555515,-4.397533724216618,0.4864226131055156
+A.4,label_rare_2,changed_class_recall,random,1350,60.0,SPA minus AO,1.8,-1.4139675707319965,5.013967570731997
+A.4,label_rare_2,changed_class_recall,random,1350,60.0,source_plus_acquired minus f0,-2.0,-6.888436049366723,2.8884360493667227
+A.4,label_rare_2,changed_class_recall,random,1350,60.0,"source_plus_acquired minus f0, shifted minus control",-1.7777777777777772,-5.729631604326787,2.1740760487712323
+A.4,label_rare_2,changed_class_recall,random,1350,60.0,acquired_only minus f0,-3.8,-8.395834411373464,0.7958344113734643
+A.4,label_rare_2,changed_class_recall,random,1350,60.0,"acquired_only minus f0, shifted minus control",-2.799999999999997,-5.11555447794131,-0.4844455220586843
+A.4,label_rare_2,changed_class_recall,random,1800,80.0,SPA minus AO,1.2,-1.1883883880999846,3.5883883880999843
+A.4,label_rare_2,changed_class_recall,random,1800,80.0,source_plus_acquired minus f0,-1.2,-4.1644321650666205,1.7644321650666204
+A.4,label_rare_2,changed_class_recall,random,1800,80.0,"source_plus_acquired minus f0, shifted minus control",-0.8666666666666657,-3.401953552066769,1.6686202187334374
+A.4,label_rare_2,changed_class_recall,random,1800,80.0,acquired_only minus f0,-2.4,-7.095394725411879,2.2953947254118785
+A.4,label_rare_2,changed_class_recall,random,1800,80.0,"acquired_only minus f0, shifted minus control",-1.3999999999999972,-5.583022587014611,2.783022587014617
+A.4,label_rare_2,changed_class_recall,random,2250,100.0,SPA minus AO,3.0,-2.1942531684178483,8.194253168417848
+A.4,label_rare_2,changed_class_recall,random,2250,100.0,source_plus_acquired minus f0,-0.4,-2.974769267929082,2.174769267929082
+A.4,label_rare_2,changed_class_recall,random,2250,100.0,"source_plus_acquired minus f0, shifted minus control",-0.5111111111111114,-4.525801000307801,3.5035787780855787
+A.4,label_rare_2,changed_class_recall,random,2250,100.0,acquired_only minus f0,-3.4,-7.842312168316477,1.0423121683164775
+A.4,label_rare_2,changed_class_recall,random,2250,100.0,"acquired_only minus f0, shifted minus control",-2.9555555555555513,-7.426695490163412,1.5155843790523091
+A.4,label_rare_2,target_accuracy,random,23,1.022,SPA minus AO,5.511111111111111,2.4469109059703347,8.575311316251888
+A.4,label_rare_2,target_accuracy,random,23,1.022,source_plus_acquired minus f0,0.2888888888888914,-0.4450413766578052,1.022819154435588
+A.4,label_rare_2,target_accuracy,random,23,1.022,"source_plus_acquired minus f0, shifted minus control",-0.022222222222220013,-0.4519045050609171,0.40746006061647705
+A.4,label_rare_2,target_accuracy,random,23,1.022,acquired_only minus f0,-5.22222222222222,-8.860619740233629,-1.583824704210811
+A.4,label_rare_2,target_accuracy,random,23,1.022,"acquired_only minus f0, shifted minus control",-2.799999999999997,-6.075560286398318,0.47556028639832393
+A.4,label_rare_2,target_accuracy,random,113,5.022,SPA minus AO,1.8666666666666685,0.8278160329830924,2.905517300350245
+A.4,label_rare_2,target_accuracy,random,113,5.022,source_plus_acquired minus f0,0.6666666666666685,0.3431155341344289,0.9902177991989081
+A.4,label_rare_2,target_accuracy,random,113,5.022,"source_plus_acquired minus f0, shifted minus control",0.2444444444444457,-0.708397285884564,1.1972861747734553
+A.4,label_rare_2,target_accuracy,random,113,5.022,acquired_only minus f0,-1.2,-2.4239084853682202,0.023908485368220322
+A.4,label_rare_2,target_accuracy,random,113,5.022,"acquired_only minus f0, shifted minus control",0.08888888888888573,-0.712007858709992,0.8897856364877633
+A.4,label_rare_2,target_accuracy,random,225,10.0,SPA minus AO,0.44444444444444003,-0.31747928456693136,1.2063681734558114
+A.4,label_rare_2,target_accuracy,random,225,10.0,source_plus_acquired minus f0,0.5333333333333343,-0.23728418331658674,1.3039508499832553
+A.4,label_rare_2,target_accuracy,random,225,10.0,"source_plus_acquired minus f0, shifted minus control",0.08888888888888573,-0.2404924627851881,0.4182702405629596
+A.4,label_rare_2,target_accuracy,random,225,10.0,acquired_only minus f0,0.08888888888889426,-0.5684275718730978,0.7462053496508863
+A.4,label_rare_2,target_accuracy,random,225,10.0,"acquired_only minus f0, shifted minus control",1.0000000000000058,0.19554632854584442,1.804453671454167
+A.4,label_rare_2,target_accuracy,random,450,20.0,SPA minus AO,0.5333333333333286,-0.3890582706181801,1.4557249372848373
+A.4,label_rare_2,target_accuracy,random,450,20.0,source_plus_acquired minus f0,0.6666666666666657,-0.09525706234471287,1.4285903956780444
+A.4,label_rare_2,target_accuracy,random,450,20.0,"source_plus_acquired minus f0, shifted minus control",-0.3777777777777828,-1.1679076865330669,0.4123521309775012
+A.4,label_rare_2,target_accuracy,random,450,20.0,acquired_only minus f0,0.13333333333333713,-1.1288554272131484,1.3955220938798225
+A.4,label_rare_2,target_accuracy,random,450,20.0,"acquired_only minus f0, shifted minus control",2.842170943040401e-15,-0.9151407994965338,0.9151407994965396
+A.4,label_rare_2,target_accuracy,random,900,40.0,SPA minus AO,0.6222222222222286,-0.4311839458092156,1.6756283902536726
+A.4,label_rare_2,target_accuracy,random,900,40.0,source_plus_acquired minus f0,0.8000000000000028,-0.32674203458104467,1.9267420345810504
+A.4,label_rare_2,target_accuracy,random,900,40.0,"source_plus_acquired minus f0, shifted minus control",-0.4444444444444485,-1.1809635373084308,0.2920746484195339
+A.4,label_rare_2,target_accuracy,random,900,40.0,acquired_only minus f0,0.17777777777777432,-1.2004685697243962,1.5560241252799447
+A.4,label_rare_2,target_accuracy,random,900,40.0,"acquired_only minus f0, shifted minus control",0.6,0.19073659266845044,1.0092634073315496
+A.4,label_rare_2,target_accuracy,random,1350,60.0,SPA minus AO,0.06666666666666857,-0.6134207139915873,0.7467540473249243
+A.4,label_rare_2,target_accuracy,random,1350,60.0,source_plus_acquired minus f0,1.2444444444444458,0.16515658797197674,2.323732300916915
+A.4,label_rare_2,target_accuracy,random,1350,60.0,"source_plus_acquired minus f0, shifted minus control",0.2,-1.0470176713152306,1.4470176713152305
+A.4,label_rare_2,target_accuracy,random,1350,60.0,acquired_only minus f0,1.1777777777777771,0.49769039711952034,1.857865158436034
+A.4,label_rare_2,target_accuracy,random,1350,60.0,"acquired_only minus f0, shifted minus control",0.04444444444444571,-0.2578166136258993,0.34670550251479076
+A.4,label_rare_2,target_accuracy,random,1800,80.0,SPA minus AO,0.2888888888888886,-0.4050509807463029,0.98282875852408
+A.4,label_rare_2,target_accuracy,random,1800,80.0,source_plus_acquired minus f0,1.755555555555557,0.9911377978482049,2.519973313262909
+A.4,label_rare_2,target_accuracy,random,1800,80.0,"source_plus_acquired minus f0, shifted minus control",0.17777777777777715,-0.43611733321954504,0.7916728887750993
+A.4,label_rare_2,target_accuracy,random,1800,80.0,acquired_only minus f0,1.4666666666666686,0.7537853869689193,2.179547946364418
+A.4,label_rare_2,target_accuracy,random,1800,80.0,"acquired_only minus f0, shifted minus control",0.7111111111111057,0.46048948152232894,0.9617327406998825
+A.4,label_rare_2,target_accuracy,random,2250,100.0,SPA minus AO,0.37777777777778565,-0.4534401319156407,1.208995687471212
+A.4,label_rare_2,target_accuracy,random,2250,100.0,source_plus_acquired minus f0,1.711111111111117,1.2272573343705473,2.194964887851687
+A.4,label_rare_2,target_accuracy,random,2250,100.0,"source_plus_acquired minus f0, shifted minus control",0.4444444444444485,-0.7139491252800038,1.602838014168901
+A.4,label_rare_2,target_accuracy,random,2250,100.0,acquired_only minus f0,1.3333333333333315,0.8654791686675251,1.801187497999138
+A.4,label_rare_2,target_accuracy,random,2250,100.0,"acquired_only minus f0, shifted minus control",-0.13333333333333713,-0.5402647364552448,0.2735980697885705
+A.4,label_rare_2,changed_class_recall,random,23,1.022,acquired_only level,82.8,58.941950506096774,106.65804949390322
+A.4,label_rare_2,changed_class_recall,random,113,5.022,acquired_only level,88.0,76.4852817810664,99.5147182189336
+A.4,label_rare_2,changed_class_recall,random,225,10.0,acquired_only level,89.2,79.52617037026047,98.87382962973953
+A.4,label_rare_2,changed_class_recall,random,450,20.0,acquired_only level,91.8,84.43325866803205,99.16674133196794
+A.4,label_rare_2,changed_class_recall,random,900,40.0,acquired_only level,91.2,83.67793432102738,98.72206567897263
+A.4,label_rare_2,changed_class_recall,random,1350,60.0,acquired_only level,91.8,85.38406848272021,98.21593151727978
+A.4,label_rare_2,changed_class_recall,random,1800,80.0,acquired_only level,93.2,86.49041723014668,99.90958276985333
+A.4,label_rare_2,changed_class_recall,entropy,23,1.022,acquired_only level,72.2,56.70654071142968,87.69345928857032
+A.4,label_rare_2,changed_class_recall,entropy,113,5.022,acquired_only level,85.4,75.56025347772918,95.23974652227083
+A.4,label_rare_2,changed_class_recall,entropy,225,10.0,acquired_only level,88.4,78.91934448771703,97.88065551228298
+A.4,label_rare_2,changed_class_recall,entropy,450,20.0,acquired_only level,87.2,79.78112255160241,94.6188774483976
+A.4,label_rare_2,changed_class_recall,entropy,900,40.0,acquired_only level,89.4,83.73714089207091,95.0628591079291
+A.4,label_rare_2,changed_class_recall,entropy,1350,60.0,acquired_only level,92.4,86.1545411732832,98.6454588267168
+A.4,label_rare_2,changed_class_recall,entropy,1800,80.0,acquired_only level,90.8,82.68631717495748,98.91368282504251
+A.4,label_rare_2,changed_class_recall,entropy,23,1.022,acquired_only minus random,-10.6,-41.44979109721733,20.249791097217333
+A.4,label_rare_2,changed_class_recall,entropy,113,5.022,acquired_only minus random,-2.6,-11.449850722431224,6.2498507224312245
+A.4,label_rare_2,changed_class_recall,entropy,225,10.0,acquired_only minus random,-0.8,-6.517050381974056,4.9170503819740565
+A.4,label_rare_2,changed_class_recall,entropy,450,20.0,acquired_only minus random,-4.6,-7.458525190987027,-1.7414748090129724
+A.4,label_rare_2,changed_class_recall,entropy,900,40.0,acquired_only minus random,-1.8,-6.047144330946824,2.4471443309468244
+A.4,label_rare_2,changed_class_recall,entropy,1350,60.0,acquired_only minus random,0.6,-1.4777012673671392,2.6777012673671394
+A.4,label_rare_2,changed_class_recall,entropy,1800,80.0,acquired_only minus random,-2.4,-4.8204487271690715,0.020448727169071645
+A.4,label_rare_2,changed_class_recall,badge,23,1.022,acquired_only level,83.0,68.95217547063865,97.04782452936135
+A.4,label_rare_2,changed_class_recall,badge,113,5.022,acquired_only level,85.8,76.32747889977868,95.27252110022131
+A.4,label_rare_2,changed_class_recall,badge,225,10.0,acquired_only level,85.2,78.15417219917924,92.24582780082076
+A.4,label_rare_2,changed_class_recall,badge,450,20.0,acquired_only level,89.0,82.60814335755744,95.39185664244256
+A.4,label_rare_2,changed_class_recall,badge,900,40.0,acquired_only level,90.2,84.21935421221919,96.18064578778082
+A.4,label_rare_2,changed_class_recall,badge,1350,60.0,acquired_only level,92.2,84.47569219621276,99.92430780378724
+A.4,label_rare_2,changed_class_recall,badge,1800,80.0,acquired_only level,92.6,86.11237987201119,99.0876201279888
+A.4,label_rare_2,changed_class_recall,badge,23,1.022,acquired_only minus random,0.2,-15.831416189949504,16.231416189949503
+A.4,label_rare_2,changed_class_recall,badge,113,5.022,acquired_only minus random,-2.2,-11.953189693103578,7.553189693103579
+A.4,label_rare_2,changed_class_recall,badge,225,10.0,acquired_only minus random,-4.0,-9.119511816120866,1.1195118161208661
+A.4,label_rare_2,changed_class_recall,badge,450,20.0,acquired_only minus random,-2.8,-7.719873261135413,2.119873261135413
+A.4,label_rare_2,changed_class_recall,badge,900,40.0,acquired_only minus random,-1.0,-3.3229406353851942,1.3229406353851942
+A.4,label_rare_2,changed_class_recall,badge,1350,60.0,acquired_only minus random,0.4,-2.0204487271690716,2.8204487271690715
+A.4,label_rare_2,changed_class_recall,badge,1800,80.0,acquired_only minus random,-0.6,-1.280087380658257,0.08008738065825705
+A.4,label_rare_2,changed_class_recall,clue,23,1.022,acquired_only level,58.6,22.74621297377074,94.45378702622926
+A.4,label_rare_2,changed_class_recall,clue,113,5.022,acquired_only level,81.6,72.03838097250173,91.16161902749826
+A.4,label_rare_2,changed_class_recall,clue,225,10.0,acquired_only level,86.6,75.89717323817919,97.3028267618208
+A.4,label_rare_2,changed_class_recall,clue,450,20.0,acquired_only level,89.0,81.19626277766884,96.80373722233116
+A.4,label_rare_2,changed_class_recall,clue,900,40.0,acquired_only level,89.8,82.07569219621276,97.52430780378724
+A.4,label_rare_2,changed_class_recall,clue,1350,60.0,acquired_only level,91.8,84.64560143105976,98.95439856894023
+A.4,label_rare_2,changed_class_recall,clue,1800,80.0,acquired_only level,93.0,85.29567750215755,100.70432249784245
+A.4,label_rare_2,changed_class_recall,clue,23,1.022,acquired_only minus random,-24.2,-64.15959493075106,15.759594930751053
+A.4,label_rare_2,changed_class_recall,clue,113,5.022,acquired_only minus random,-6.4,-19.050356535860587,6.250356535860588
+A.4,label_rare_2,changed_class_recall,clue,225,10.0,acquired_only minus random,-2.6,-6.773912214472125,1.573912214472125
+A.4,label_rare_2,changed_class_recall,clue,450,20.0,acquired_only minus random,-2.8,-6.013967570731996,0.41396757073199675
+A.4,label_rare_2,changed_class_recall,clue,900,40.0,acquired_only minus random,-1.4,-2.815714776982275,0.01571477698227497
+A.4,label_rare_2,changed_class_recall,clue,1350,60.0,acquired_only minus random,0.0,-1.9632431614775607,1.9632431614775607
+A.4,label_rare_2,changed_class_recall,clue,1800,80.0,acquired_only minus random,-0.2,-3.7555845893987647,3.3555845893987644
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,23,1.022,acquired_only level,82.8,67.96744130539419,97.6325586946058
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,113,5.022,acquired_only level,87.0,77.66684855632364,96.33315144367636
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,225,10.0,acquired_only level,86.4,80.60261241931413,92.19738758068588
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,450,20.0,acquired_only level,88.2,81.72427286116518,94.67572713883483
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,900,40.0,acquired_only level,89.4,86.82523073207092,91.97476926792909
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,1350,60.0,acquired_only level,92.8,86.69182076856484,98.90817923143516
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,1800,80.0,acquired_only level,91.6,82.57762133480381,100.62237866519618
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,23,1.022,acquired_only minus random,0.0,-16.069837853659983,16.069837853659983
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,113,5.022,acquired_only minus random,-1.0,-6.823920385580317,4.823920385580317
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,225,10.0,acquired_only minus random,-2.8,-7.224925361215612,1.6249253612156123
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,450,20.0,acquired_only minus random,-3.6,-7.954683990665105,0.754683990665105
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,900,40.0,acquired_only minus random,-1.8,-6.9495385358581645,3.349538535858165
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,1350,60.0,acquired_only minus random,1.0,-2.041443227583276,4.041443227583276
+A.4,label_rare_2,changed_class_recall,maxherding_conditioned,1800,80.0,acquired_only minus random,-1.6,-5.584948392348919,2.384948392348919
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,23,1.022,acquired_only level,91.2,86.95285566905318,95.44714433094683
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,113,5.022,acquired_only level,91.0,83.70687534639507,98.29312465360493
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,225,10.0,acquired_only level,90.6,83.06769324660623,98.13230675339376
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,450,20.0,acquired_only level,90.8,85.15076993495467,96.44923006504533
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,900,40.0,acquired_only level,90.6,84.54251192906155,96.65748807093844
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,1350,60.0,acquired_only level,89.6,82.22280196818816,96.97719803181182
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,1800,80.0,acquired_only level,92.6,87.14515086830052,98.05484913169947
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,23,1.022,acquired_only minus random,8.4,-13.40172470359679,30.20172470359679
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,113,5.022,acquired_only minus random,3.0,-1.8884360493667227,7.888436049366723
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,225,10.0,acquired_only minus random,1.4,-3.2953947254118794,6.095394725411879
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,450,20.0,acquired_only minus random,-1.0,-4.165634478083321,2.1656344780833208
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,900,40.0,acquired_only minus random,-0.6,-4.584948392348919,3.384948392348919
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,1350,60.0,acquired_only minus random,-2.2,-5.5317341262373585,1.1317341262373581
+A.4,label_rare_2,changed_class_recall,maxherding_unconditioned,1800,80.0,acquired_only minus random,-0.6,-3.0204487271690716,1.8204487271690715
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,23,1.022,acquired_only level,64.2,47.41685438285359,80.98314561714642
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,113,5.022,acquired_only level,84.0,75.00328960492467,92.99671039507533
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,225,10.0,acquired_only level,87.0,77.30229416044408,96.69770583955592
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,450,20.0,acquired_only level,90.0,83.03117809384442,96.96882190615558
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,900,40.0,acquired_only level,91.6,86.00561812761785,97.19438187238214
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,1350,60.0,acquired_only level,91.2,82.99185901255191,99.40814098744809
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,1800,80.0,acquired_only level,92.6,86.3545411732832,98.8454588267168
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,23,1.022,acquired_only minus random,-18.6,-50.48200509830326,13.282005098303259
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,113,5.022,acquired_only minus random,-4.0,-16.10224363584536,8.102243635845358
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,225,10.0,acquired_only minus random,-2.2,-7.497119652860752,3.0971196528607514
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,450,20.0,acquired_only minus random,-1.8,-3.1601747613165143,-0.439825238683486
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,900,40.0,acquired_only minus random,0.4,-4.12824492965987,4.928244929659871
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,1350,60.0,acquired_only minus random,-0.6,-5.042312168316477,3.8423121683164774
+A.4,label_rare_2,changed_class_recall,uherding_pool_bw,1800,80.0,acquired_only minus random,-0.6,-2.2658670631186792,1.065867063118679
+A.4,label_rare_5,changed_class_recall,random,21,1.0,SPA minus AO,19.5,-9.735189120884002,48.735189120884
+A.4,label_rare_5,changed_class_recall,random,21,1.0,source_plus_acquired minus f0,-0.5,-1.8882225525988994,0.8882225525988994
+A.4,label_rare_5,changed_class_recall,random,21,1.0,"source_plus_acquired minus f0, shifted minus control",-0.6190476190476204,-2.0422434734579467,0.8041482353627056
+A.4,label_rare_5,changed_class_recall,random,21,1.0,acquired_only minus f0,-20.0,-49.20221089366883,9.202210893668827
+A.4,label_rare_5,changed_class_recall,random,21,1.0,"acquired_only minus f0, shifted minus control",-18.452380952380956,-49.57956168381124,12.67479977904933
+A.4,label_rare_5,changed_class_recall,random,105,5.0,SPA minus AO,9.5,-6.83743911979084,25.83743911979084
+A.4,label_rare_5,changed_class_recall,random,105,5.0,source_plus_acquired minus f0,-1.5,-4.276445105197799,1.2764451051977987
+A.4,label_rare_5,changed_class_recall,random,105,5.0,"source_plus_acquired minus f0, shifted minus control",-1.6190476190476204,-3.663524895813244,0.425429657718003
+A.4,label_rare_5,changed_class_recall,random,105,5.0,acquired_only minus f0,-11.0,-26.91922686577658,4.919226865776579
+A.4,label_rare_5,changed_class_recall,random,105,5.0,"acquired_only minus f0, shifted minus control",-9.214285714285722,-23.728092580890966,5.299521152319521
+A.4,label_rare_5,changed_class_recall,random,210,10.0,SPA minus AO,10.5,-3.623075162613313,24.62307516261331
+A.4,label_rare_5,changed_class_recall,random,210,10.0,source_plus_acquired minus f0,-1.5,-4.276445105197799,1.2764451051977987
+A.4,label_rare_5,changed_class_recall,random,210,10.0,"source_plus_acquired minus f0, shifted minus control",-1.5,-3.3121923521476626,0.31219235214766283
+A.4,label_rare_5,changed_class_recall,random,210,10.0,acquired_only minus f0,-12.0,-27.270448078587894,3.2704480785878935
+A.4,label_rare_5,changed_class_recall,random,210,10.0,"acquired_only minus f0, shifted minus control",-10.452380952380958,-23.31391647174034,2.4091545669784242
+A.4,label_rare_5,changed_class_recall,random,420,20.0,SPA minus AO,11.500000000000002,-3.9585921120741574,26.95859211207416
+A.4,label_rare_5,changed_class_recall,random,420,20.0,source_plus_acquired minus f0,-2.0,-5.4004369032912845,1.400436903291285
+A.4,label_rare_5,changed_class_recall,random,420,20.0,"source_plus_acquired minus f0, shifted minus control",-1.4047619047619122,-3.5427517743149077,0.7332279647910833
+A.4,label_rare_5,changed_class_recall,random,420,20.0,acquired_only minus f0,-13.5,-31.54689318378569,4.546893183785691
+A.4,label_rare_5,changed_class_recall,random,420,20.0,"acquired_only minus f0, shifted minus control",-13.380952380952385,-31.505468008167966,4.743563246263198
+A.4,label_rare_5,changed_class_recall,random,840,40.0,SPA minus AO,5.0,-1.5849177481381336,11.584917748138134
+A.4,label_rare_5,changed_class_recall,random,840,40.0,source_plus_acquired minus f0,-3.5,-9.936923169822705,2.9369231698227054
+A.4,label_rare_5,changed_class_recall,random,840,40.0,"source_plus_acquired minus f0, shifted minus control",-3.7380952380952435,-9.951340513499225,2.4751500373087394
+A.4,label_rare_5,changed_class_recall,random,840,40.0,acquired_only minus f0,-8.5,-15.64631297746757,-1.353687022532431
+A.4,label_rare_5,changed_class_recall,random,840,40.0,"acquired_only minus f0, shifted minus control",-8.976190476190482,-16.53989414728744,-1.4124868050935238
+A.4,label_rare_5,changed_class_recall,random,1260,60.0,SPA minus AO,4.0,-2.4369231698227054,10.436923169822705
+A.4,label_rare_5,changed_class_recall,random,1260,60.0,source_plus_acquired minus f0,-2.5,-7.876562827045087,2.8765628270450874
+A.4,label_rare_5,changed_class_recall,random,1260,60.0,"source_plus_acquired minus f0, shifted minus control",-2.7380952380952466,-6.900663768914949,1.4244732927244557
+A.4,label_rare_5,changed_class_recall,random,1260,60.0,acquired_only minus f0,-6.5,-16.217557868192294,3.2175578681922943
+A.4,label_rare_5,changed_class_recall,random,1260,60.0,"acquired_only minus f0, shifted minus control",-6.023809523809533,-14.697036264141056,2.649417216521991
+A.4,label_rare_5,changed_class_recall,random,1680,80.0,SPA minus AO,3.5,-0.039286942455686535,7.0392869424556865
+A.4,label_rare_5,changed_class_recall,random,1680,80.0,source_plus_acquired minus f0,-2.5,-6.889945165425423,1.8899451654254227
+A.4,label_rare_5,changed_class_recall,random,1680,80.0,"source_plus_acquired minus f0, shifted minus control",-2.3809523809523854,-6.441217806868535,1.6793130449637643
+A.4,label_rare_5,changed_class_recall,random,1680,80.0,acquired_only minus f0,-6.0,-13.79137975262677,1.7913797526267707
+A.4,label_rare_5,changed_class_recall,random,1680,80.0,"acquired_only minus f0, shifted minus control",-6.000000000000005,-12.566309677738431,0.5663096777384196
+A.4,label_rare_5,changed_class_recall,random,2100,100.0,SPA minus AO,4.0,-0.7076917208711055,8.707691720871106
+A.4,label_rare_5,changed_class_recall,random,2100,100.0,source_plus_acquired minus f0,-2.5,-6.889945165425423,1.8899451654254227
+A.4,label_rare_5,changed_class_recall,random,2100,100.0,"source_plus_acquired minus f0, shifted minus control",-2.5000000000000058,-5.518511469896962,0.5185114698969504
+A.4,label_rare_5,changed_class_recall,random,2100,100.0,acquired_only minus f0,-6.5,-15.16944706231164,2.16944706231164
+A.4,label_rare_5,changed_class_recall,random,2100,100.0,"acquired_only minus f0, shifted minus control",-6.380952380952382,-14.204515912093726,1.4426111501889611
+A.4,label_rare_5,target_accuracy,random,21,1.0,SPA minus AO,3.0,0.7621441432711062,5.237855856728894
+A.4,label_rare_5,target_accuracy,random,21,1.0,source_plus_acquired minus f0,0.21428571428571103,-0.2692367897963363,0.6978082183677583
+A.4,label_rare_5,target_accuracy,random,21,1.0,"source_plus_acquired minus f0, shifted minus control",-0.023809523809526924,-0.360884470710072,0.3132654230910181
+A.4,label_rare_5,target_accuracy,random,21,1.0,acquired_only minus f0,-2.785714285714289,-5.014275258840958,-0.5571533125876202
+A.4,label_rare_5,target_accuracy,random,21,1.0,"acquired_only minus f0, shifted minus control",-0.047619047619051,-1.9336638421355816,1.8384257468974796
+A.4,label_rare_5,target_accuracy,random,105,5.0,SPA minus AO,1.0714285714285723,0.29626893585093395,1.8465882070062105
+A.4,label_rare_5,target_accuracy,random,105,5.0,source_plus_acquired minus f0,0.5238095238095241,-0.14218831814073674,1.1898073657597847
+A.4,label_rare_5,target_accuracy,random,105,5.0,"source_plus_acquired minus f0, shifted minus control",-0.023809523809521237,-0.8017828152281435,0.754163767609101
+A.4,label_rare_5,target_accuracy,random,105,5.0,acquired_only minus f0,-0.5476190476190481,-1.9715823304240094,0.8763442351859132
+A.4,label_rare_5,target_accuracy,random,105,5.0,"acquired_only minus f0, shifted minus control",-0.14285714285714163,-1.5506165770973461,1.2649022913830628
+A.4,label_rare_5,target_accuracy,random,210,10.0,SPA minus AO,0.8809523809523853,0.23156557955958967,1.5303391823451808
+A.4,label_rare_5,target_accuracy,random,210,10.0,source_plus_acquired minus f0,0.7857142857142861,0.01337855619180306,1.5580500152367693
+A.4,label_rare_5,target_accuracy,random,210,10.0,"source_plus_acquired minus f0, shifted minus control",0.47619047619047594,-0.6446885049693051,1.597069457350257
+A.4,label_rare_5,target_accuracy,random,210,10.0,acquired_only minus f0,-0.09523809523809916,-1.0779719954053972,0.887495804929199
+A.4,label_rare_5,target_accuracy,random,210,10.0,"acquired_only minus f0, shifted minus control",0.6190476190476147,-0.11559019592177266,1.3536854340170021
+A.4,label_rare_5,target_accuracy,random,420,20.0,SPA minus AO,0.19047619047618697,-0.9809222050322464,1.3618745859846202
+A.4,label_rare_5,target_accuracy,random,420,20.0,source_plus_acquired minus f0,1.0238095238095184,0.19024665061784118,1.8573723970011957
+A.4,label_rare_5,target_accuracy,random,420,20.0,"source_plus_acquired minus f0, shifted minus control",0.5952380952380935,-0.6370640520929051,1.8275402425690919
+A.4,label_rare_5,target_accuracy,random,420,20.0,acquired_only minus f0,0.8333333333333315,-0.18004994064739233,1.8467166073140553
+A.4,label_rare_5,target_accuracy,random,420,20.0,"acquired_only minus f0, shifted minus control",0.8095238095238102,-0.46804736350123344,2.087094982548854
+A.4,label_rare_5,target_accuracy,random,840,40.0,SPA minus AO,-2.842170943040401e-15,-0.9860633300330085,0.9860633300330027
+A.4,label_rare_5,target_accuracy,random,840,40.0,source_plus_acquired minus f0,1.238095238095235,0.5720973961449756,1.9040930800454945
+A.4,label_rare_5,target_accuracy,random,840,40.0,"source_plus_acquired minus f0, shifted minus control",0.45238095238094617,-0.6655701727171162,1.5703320774790084
+A.4,label_rare_5,target_accuracy,random,840,40.0,acquired_only minus f0,1.238095238095238,0.41111149597333263,2.065078980217143
+A.4,label_rare_5,target_accuracy,random,840,40.0,"acquired_only minus f0, shifted minus control",0.6428571428571445,-0.8667604805355588,2.152474766249848
+A.4,label_rare_5,target_accuracy,random,1260,60.0,SPA minus AO,0.07142857142857509,-0.35442848624642886,0.4972856291035791
+A.4,label_rare_5,target_accuracy,random,1260,60.0,source_plus_acquired minus f0,1.5238095238095242,0.9867631746906982,2.06085587292835
+A.4,label_rare_5,target_accuracy,random,1260,60.0,"source_plus_acquired minus f0, shifted minus control",0.5952380952380935,0.09396577595329769,1.0965104145228892
+A.4,label_rare_5,target_accuracy,random,1260,60.0,acquired_only minus f0,1.452380952380949,0.7403993109784688,2.164362593783429
+A.4,label_rare_5,target_accuracy,random,1260,60.0,"acquired_only minus f0, shifted minus control",0.3333333333333314,-0.5374087615347967,1.2040754282014594
+A.4,label_rare_5,target_accuracy,random,1680,80.0,SPA minus AO,0.0714285714285694,-0.714925284514313,0.8577824273714518
+A.4,label_rare_5,target_accuracy,random,1680,80.0,source_plus_acquired minus f0,1.6428571428571417,0.9156929486386671,2.3700213370756162
+A.4,label_rare_5,target_accuracy,random,1680,80.0,"source_plus_acquired minus f0, shifted minus control",0.09523809523809348,-0.4997144273043006,0.6901906177804875
+A.4,label_rare_5,target_accuracy,random,1680,80.0,acquired_only minus f0,1.5714285714285723,1.3786985970584886,1.764158545798656
+A.4,label_rare_5,target_accuracy,random,1680,80.0,"acquired_only minus f0, shifted minus control",0.3333333333333314,-0.5247703248083311,1.1914369914749938
+A.4,label_rare_5,target_accuracy,random,2100,100.0,SPA minus AO,0.07142857142857224,-0.19709460313084087,0.33995174598798533
+A.4,label_rare_5,target_accuracy,random,2100,100.0,source_plus_acquired minus f0,1.714285714285711,1.1553101517366726,2.2732612768347495
+A.4,label_rare_5,target_accuracy,random,2100,100.0,"source_plus_acquired minus f0, shifted minus control",0.47619047619047306,-0.42900096059026727,1.3813819129712135
+A.4,label_rare_5,target_accuracy,random,2100,100.0,acquired_only minus f0,1.6428571428571388,1.1160803141409916,2.169633971573286
+A.4,label_rare_5,target_accuracy,random,2100,100.0,"acquired_only minus f0, shifted minus control",0.42857142857142205,-0.18624838446708702,1.0433912416099311
+A.4,label_rare_5,changed_class_recall,random,21,1.0,acquired_only level,76.0,45.69665655135043,106.30334344864957
+A.4,label_rare_5,changed_class_recall,random,105,5.0,acquired_only level,85.0,67.99781548354358,102.00218451645642
+A.4,label_rare_5,changed_class_recall,random,210,10.0,acquired_only level,84.0,67.93016214634002,100.06983785365998
+A.4,label_rare_5,changed_class_recall,random,420,20.0,acquired_only level,82.5,63.23919375539385,101.76080624460616
+A.4,label_rare_5,changed_class_recall,random,840,40.0,acquired_only level,87.5,78.99890774177179,96.00109225822821
+A.4,label_rare_5,changed_class_recall,random,1260,60.0,acquired_only level,89.5,78.43768659696097,100.56231340303903
+A.4,label_rare_5,changed_class_recall,random,1680,80.0,acquired_only level,90.0,80.9498961961407,99.0501038038593
+A.4,label_rare_5,changed_class_recall,entropy,21,1.0,acquired_only level,53.5,19.24154746596951,87.75845253403048
+A.4,label_rare_5,changed_class_recall,entropy,105,5.0,acquired_only level,75.0,55.61452704133532,94.38547295866468
+A.4,label_rare_5,changed_class_recall,entropy,210,10.0,acquired_only level,78.5,61.69734509557415,95.30265490442585
+A.4,label_rare_5,changed_class_recall,entropy,420,20.0,acquired_only level,83.0,74.6706646844066,91.3293353155934
+A.4,label_rare_5,changed_class_recall,entropy,840,40.0,acquired_only level,86.0,78.85368702253243,93.14631297746757
+A.4,label_rare_5,changed_class_recall,entropy,1260,60.0,acquired_only level,88.5,82.0630768301773,94.9369231698227
+A.4,label_rare_5,changed_class_recall,entropy,1680,80.0,acquired_only level,89.0,80.33055293768837,97.66944706231163
+A.4,label_rare_5,changed_class_recall,entropy,21,1.0,acquired_only minus random,-22.5,-63.73979070652226,18.739790706522257
+A.4,label_rare_5,changed_class_recall,entropy,105,5.0,acquired_only minus random,-9.999999999999998,-24.393397773666987,4.39339777366699
+A.4,label_rare_5,changed_class_recall,entropy,210,10.0,acquired_only minus random,-5.500000000000002,-11.470970970249963,0.4709709702499598
+A.4,label_rare_5,changed_class_recall,entropy,420,20.0,acquired_only minus random,0.5000000000000014,-13.101747613165141,14.101747613165145
+A.4,label_rare_5,changed_class_recall,entropy,840,40.0,acquired_only minus random,-1.5,-3.2002184516456422,0.20021845164564245
+A.4,label_rare_5,changed_class_recall,entropy,1260,60.0,acquired_only minus random,-1.0,-6.638986665747611,4.638986665747611
+A.4,label_rare_5,changed_class_recall,entropy,1680,80.0,acquired_only minus random,-1.0,-5.164667657796698,3.1646676577966977
+A.4,label_rare_5,changed_class_recall,badge,21,1.0,acquired_only level,36.0,-10.59343119228874,82.59343119228873
+A.4,label_rare_5,changed_class_recall,badge,105,5.0,acquired_only level,78.0,65.70031684716147,90.29968315283853
+A.4,label_rare_5,changed_class_recall,badge,210,10.0,acquired_only level,82.5,71.09458789656271,93.90541210343729
+A.4,label_rare_5,changed_class_recall,badge,420,20.0,acquired_only level,83.0,71.93768659696097,94.06231340303903
+A.4,label_rare_5,changed_class_recall,badge,840,40.0,acquired_only level,88.0,80.58891958733345,95.41108041266655
+A.4,label_rare_5,changed_class_recall,badge,1260,60.0,acquired_only level,88.5,79.5570017888247,97.4429982111753
+A.4,label_rare_5,changed_class_recall,badge,1680,80.0,acquired_only level,89.0,79.53358429590135,98.46641570409865
+A.4,label_rare_5,changed_class_recall,badge,21,1.0,acquired_only minus random,-40.0,-86.09442423696694,6.094424236966937
+A.4,label_rare_5,changed_class_recall,badge,105,5.0,acquired_only minus random,-7.0,-18.062313403039028,4.062313403039029
+A.4,label_rare_5,changed_class_recall,badge,210,10.0,acquired_only minus random,-1.5,-14.032505385071756,11.032505385071756
+A.4,label_rare_5,changed_class_recall,badge,420,20.0,acquired_only minus random,0.5000000000000014,-13.451463988053892,14.451463988053895
+A.4,label_rare_5,changed_class_recall,badge,840,40.0,acquired_only minus random,0.5,-2.097126584208924,3.097126584208924
+A.4,label_rare_5,changed_class_recall,badge,1260,60.0,acquired_only minus random,-1.0,-6.194253168417848,4.194253168417848
+A.4,label_rare_5,changed_class_recall,badge,1680,80.0,acquired_only minus random,-1.0,-2.7002184516456422,0.7002184516456424
+A.4,label_rare_5,changed_class_recall,clue,21,1.0,acquired_only level,28.5,-8.7240429579631,65.72404295796309
+A.4,label_rare_5,changed_class_recall,clue,105,5.0,acquired_only level,68.5,33.33930702714171,103.6606929728583
+A.4,label_rare_5,changed_class_recall,clue,210,10.0,acquired_only level,82.5,70.2789098765832,94.7210901234168
+A.4,label_rare_5,changed_class_recall,clue,420,20.0,acquired_only level,83.0,71.51041397156634,94.48958602843366
+A.4,label_rare_5,changed_class_recall,clue,840,40.0,acquired_only level,88.5,79.29157333504007,97.70842666495993
+A.4,label_rare_5,changed_class_recall,clue,1260,60.0,acquired_only level,88.5,79.5570017888247,97.4429982111753
+A.4,label_rare_5,changed_class_recall,clue,1680,80.0,acquired_only level,88.5,79.5570017888247,97.4429982111753
+A.4,label_rare_5,changed_class_recall,clue,21,1.0,acquired_only minus random,-47.5,-73.93096995259111,-21.069030047408894
+A.4,label_rare_5,changed_class_recall,clue,105,5.0,acquired_only minus random,-16.5,-49.321996850423496,16.321996850423496
+A.4,label_rare_5,changed_class_recall,clue,210,10.0,acquired_only minus random,-1.5,-13.238486813529695,10.238486813529695
+A.4,label_rare_5,changed_class_recall,clue,420,20.0,acquired_only minus random,0.5000000000000014,-8.388961473496911,9.388961473496915
+A.4,label_rare_5,changed_class_recall,clue,840,40.0,acquired_only minus random,1.0,-3.1646676577966977,5.164667657796698
+A.4,label_rare_5,changed_class_recall,clue,1260,60.0,acquired_only minus random,-1.0,-6.194253168417848,4.194253168417848
+A.4,label_rare_5,changed_class_recall,clue,1680,80.0,acquired_only minus random,-1.5,-6.2076917208711055,3.2076917208711055
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,21,1.0,acquired_only level,64.5,35.513062096570586,93.4869379034294
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,105,5.0,acquired_only level,80.0,66.64850301884321,93.35149698115679
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,210,10.0,acquired_only level,81.0,71.79157333504007,90.20842666495993
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,420,20.0,acquired_only level,84.0,76.52419276527398,91.47580723472602
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,840,40.0,acquired_only level,88.0,77.61149366316431,98.38850633683569
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,1260,60.0,acquired_only level,88.5,80.40534107645647,96.59465892354353
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,1680,80.0,acquired_only level,89.5,82.08891958733345,96.91108041266655
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,21,1.0,acquired_only minus random,-11.5,-44.97603051436885,21.97603051436885
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,105,5.0,acquired_only minus random,-5.0,-27.168136438676388,17.168136438676388
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,210,10.0,acquired_only minus random,-3.0,-11.613694412878358,5.613694412878358
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,420,20.0,acquired_only minus random,1.5000000000000013,-11.596465368313476,14.59646536831348
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,840,40.0,acquired_only minus random,0.5,-5.0528902103955975,6.0528902103955975
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,1260,60.0,acquired_only minus random,-1.0,-5.7076917208711055,3.7076917208711055
+A.4,label_rare_5,changed_class_recall,maxherding_conditioned,1680,80.0,acquired_only minus random,-0.5,-3.097126584208924,2.097126584208924
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,21,1.0,acquired_only level,84.5,67.3006004515845,101.6993995484155
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,105,5.0,acquired_only level,85.0,72.01436707895537,97.98563292104463
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,210,10.0,acquired_only level,87.0,75.93768659696097,98.06231340303903
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,420,20.0,acquired_only level,87.0,75.93768659696097,98.06231340303903
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,840,40.0,acquired_only level,87.5,78.99890774177179,96.00109225822821
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,1260,60.0,acquired_only level,88.5,78.5376290191277,98.4623709808723
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,1680,80.0,acquired_only level,88.5,77.39421957920881,99.60578042079119
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,21,1.0,acquired_only minus random,8.5,-5.657147769822746,22.657147769822746
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,105,5.0,acquired_only minus random,0.0,-7.279900481975396,7.279900481975396
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,210,10.0,acquired_only minus random,3.0,-7.842364741521861,13.84236474152186
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,420,20.0,acquired_only minus random,4.500000000000002,-5.653972585723034,14.653972585723038
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,840,40.0,acquired_only minus random,0.0,-2.1949725827127113,2.1949725827127113
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,1260,60.0,acquired_only minus random,-1.0,-5.7076917208711055,3.7076917208711055
+A.4,label_rare_5,changed_class_recall,maxherding_unconditioned,1680,80.0,acquired_only minus random,-1.5,-5.0392869424556865,2.0392869424556865
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,21,1.0,acquired_only level,43.5,4.014889627414483,82.98511037258552
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,105,5.0,acquired_only level,70.5,51.06488426361541,89.93511573638459
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,210,10.0,acquired_only level,78.5,62.43016214634002,94.56983785365998
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,420,20.0,acquired_only level,83.0,75.27070394396293,90.72929605603707
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,840,40.0,acquired_only level,87.0,78.6706646844066,95.3293353155934
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,1260,60.0,acquired_only level,88.0,78.33214863612943,97.66785136387057
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,1680,80.0,acquired_only level,89.0,78.56521946381969,99.43478053618031
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,21,1.0,acquired_only minus random,-32.5,-68.09647342111735,3.096473421117352
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,105,5.0,acquired_only minus random,-14.5,-31.6993995484155,2.6993995484154993
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,210,10.0,acquired_only minus random,-5.5,-13.829335315593395,2.8293353155933954
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,420,20.0,acquired_only minus random,0.5000000000000014,-13.960188841316914,14.960188841316917
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,840,40.0,acquired_only minus random,-0.5,-1.8882225525988994,0.8882225525988994
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,1260,60.0,acquired_only minus random,-1.5,-6.2076917208711055,3.2076917208711055
+A.4,label_rare_5,changed_class_recall,uherding_pool_bw,1680,80.0,acquired_only minus random,-1.0,-5.7076917208711055,3.7076917208711055
+A.4,label_rare_10,changed_class_recall,random,21,1.024,SPA minus AO,18.0,-6.283976770630591,42.28397677063059
+A.4,label_rare_10,changed_class_recall,random,21,1.024,source_plus_acquired minus f0,0.0,0.0,0.0
+A.4,label_rare_10,changed_class_recall,random,21,1.024,"source_plus_acquired minus f0, shifted minus control",-0.2439024390243901,-1.8138836999567562,1.3260788219079762
+A.4,label_rare_10,changed_class_recall,random,21,1.024,acquired_only minus f0,-18.0,-42.28397677063059,6.283976770630591
+A.4,label_rare_10,changed_class_recall,random,21,1.024,"acquired_only minus f0, shifted minus control",-15.804878048780484,-38.2612902987771,6.65153420121613
+A.4,label_rare_10,changed_class_recall,random,103,5.024,SPA minus AO,8.0,-8.189317847087064,24.189317847087064
+A.4,label_rare_10,changed_class_recall,random,103,5.024,source_plus_acquired minus f0,0.0,0.0,0.0
+A.4,label_rare_10,changed_class_recall,random,103,5.024,"source_plus_acquired minus f0, shifted minus control",-0.36585365853658514,-2.7359897239493387,2.004282406876168
+A.4,label_rare_10,changed_class_recall,random,103,5.024,acquired_only minus f0,-8.0,-24.189317847087064,8.189317847087064
+A.4,label_rare_10,changed_class_recall,random,103,5.024,"acquired_only minus f0, shifted minus control",-5.439024390243896,-20.222926819451672,9.34487803896388
+A.4,label_rare_10,changed_class_recall,random,205,10.0,SPA minus AO,11.0,-0.9419419404999232,22.941941940499923
+A.4,label_rare_10,changed_class_recall,random,205,10.0,source_plus_acquired minus f0,0.0,0.0,0.0
+A.4,label_rare_10,changed_class_recall,random,205,10.0,"source_plus_acquired minus f0, shifted minus control",0.0,-3.256462678330922,3.256462678330922
+A.4,label_rare_10,changed_class_recall,random,205,10.0,acquired_only minus f0,-11.0,-22.941941940499923,0.9419419404999232
+A.4,label_rare_10,changed_class_recall,random,205,10.0,"acquired_only minus f0, shifted minus control",-8.80487804878049,-20.4000210207155,2.7902649231545222
+A.4,label_rare_10,changed_class_recall,random,410,20.0,SPA minus AO,8.0,-3.2779733314952217,19.27797333149522
+A.4,label_rare_10,changed_class_recall,random,410,20.0,source_plus_acquired minus f0,-2.0,-5.4004369032912845,1.400436903291285
+A.4,label_rare_10,changed_class_recall,random,410,20.0,"source_plus_acquired minus f0, shifted minus control",-1.1463414634146347,-2.1484789129945407,-0.1442040138347287
+A.4,label_rare_10,changed_class_recall,random,410,20.0,acquired_only minus f0,-10.0,-22.416639982037665,2.4166399820376636
+A.4,label_rare_10,changed_class_recall,random,410,20.0,"acquired_only minus f0, shifted minus control",-7.682926829268294,-19.293187398726342,3.927333740189755
+A.4,label_rare_10,changed_class_recall,random,820,40.0,SPA minus AO,15.0,-2.5597806617016907,32.559780661701694
+A.4,label_rare_10,changed_class_recall,random,820,40.0,source_plus_acquired minus f0,-1.0,-3.7764451051977987,1.7764451051977987
+A.4,label_rare_10,changed_class_recall,random,820,40.0,"source_plus_acquired minus f0, shifted minus control",0.5853658536585357,-2.0052415231584177,3.1759732304754893
+A.4,label_rare_10,changed_class_recall,random,820,40.0,acquired_only minus f0,-16.0,-35.33570272774112,3.335702727741122
+A.4,label_rare_10,changed_class_recall,random,820,40.0,"acquired_only minus f0, shifted minus control",-15.75609756097561,-35.93520421439141,4.423009092440195
+A.4,label_rare_10,changed_class_recall,random,1230,60.0,SPA minus AO,10.0,-5.207216137916381,25.207216137916383
+A.4,label_rare_10,changed_class_recall,random,1230,60.0,source_plus_acquired minus f0,-3.0,-8.552890210395597,2.5528902103955975
+A.4,label_rare_10,changed_class_recall,random,1230,60.0,"source_plus_acquired minus f0, shifted minus control",-3.8536585365853653,-9.628196471202607,1.9208793980318766
+A.4,label_rare_10,changed_class_recall,random,1230,60.0,acquired_only minus f0,-13.0,-31.41685332991985,5.416853329919849
+A.4,label_rare_10,changed_class_recall,random,1230,60.0,"acquired_only minus f0, shifted minus control",-12.390243902439021,-30.459896623307223,5.679408818429181
+A.4,label_rare_10,changed_class_recall,random,1640,80.0,SPA minus AO,13.0,3.584616558257789,22.41538344174221
+A.4,label_rare_10,changed_class_recall,random,1640,80.0,source_plus_acquired minus f0,0.0,-4.389945165425423,4.389945165425423
+A.4,label_rare_10,changed_class_recall,random,1640,80.0,"source_plus_acquired minus f0, shifted minus control",0.12195121951219505,-3.494795206839517,3.7386976458639074
+A.4,label_rare_10,changed_class_recall,random,1640,80.0,acquired_only minus f0,-13.0,-25.87384633964541,-0.1261536603545892
+A.4,label_rare_10,changed_class_recall,random,1640,80.0,"acquired_only minus f0, shifted minus control",-12.390243902439025,-25.3616772320258,0.581189427147752
+A.4,label_rare_10,changed_class_recall,random,2050,100.0,SPA minus AO,14.0,0.5406829883104702,27.459317011689528
+A.4,label_rare_10,changed_class_recall,random,2050,100.0,source_plus_acquired minus f0,-1.0,-3.7764451051977987,1.7764451051977987
+A.4,label_rare_10,changed_class_recall,random,2050,100.0,"source_plus_acquired minus f0, shifted minus control",-0.7560975609756071,-2.429983416639912,0.9177882946886975
+A.4,label_rare_10,changed_class_recall,random,2050,100.0,acquired_only minus f0,-15.0,-29.559800963950792,-0.44019903604920785
+A.4,label_rare_10,changed_class_recall,random,2050,100.0,"acquired_only minus f0, shifted minus control",-14.390243902439021,-29.149465989939777,0.3689781850617351
+A.4,label_rare_10,target_accuracy,random,21,1.024,SPA minus AO,4.707317073170733,-0.03730637165961159,9.451940518001077
+A.4,label_rare_10,target_accuracy,random,21,1.024,source_plus_acquired minus f0,0.46341463414634065,-0.18257556742204506,1.1094048357147264
+A.4,label_rare_10,target_accuracy,random,21,1.024,"source_plus_acquired minus f0, shifted minus control",0.1707317073170742,-0.440610018783983,0.7820734334181314
+A.4,label_rare_10,target_accuracy,random,21,1.024,acquired_only minus f0,-4.243902439024393,-9.21484995788003,0.7270450798312451
+A.4,label_rare_10,target_accuracy,random,21,1.024,"acquired_only minus f0, shifted minus control",-1.560975609756099,-6.278702016938387,3.156750797426189
+A.4,label_rare_10,target_accuracy,random,103,5.024,SPA minus AO,1.0487804878048792,0.20162641050928154,1.8959345651004769
+A.4,label_rare_10,target_accuracy,random,103,5.024,source_plus_acquired minus f0,0.682926829268294,-0.03213347302429437,1.3979871315608823
+A.4,label_rare_10,target_accuracy,random,103,5.024,"source_plus_acquired minus f0, shifted minus control",0.34146341463415125,-0.3474670811030796,1.0303939103713822
+A.4,label_rare_10,target_accuracy,random,103,5.024,acquired_only minus f0,-0.36585365853658514,-1.5866603890611786,0.8549530719880084
+A.4,label_rare_10,target_accuracy,random,103,5.024,"acquired_only minus f0, shifted minus control",0.365853658536588,-0.005054052144295218,0.7367613692174713
+A.4,label_rare_10,target_accuracy,random,205,10.0,SPA minus AO,0.19512195121951378,-1.0654186945675586,1.455662597006586
+A.4,label_rare_10,target_accuracy,random,205,10.0,source_plus_acquired minus f0,0.39024390243902474,-0.19031849568388226,0.9708063005619317
+A.4,label_rare_10,target_accuracy,random,205,10.0,"source_plus_acquired minus f0, shifted minus control",0.2439024390243958,-0.6390345174496846,1.1268393954984761
+A.4,label_rare_10,target_accuracy,random,205,10.0,acquired_only minus f0,0.19512195121951095,-1.3733981821176504,1.7636420845566725
+A.4,label_rare_10,target_accuracy,random,205,10.0,"acquired_only minus f0, shifted minus control",0.8780487804878107,-0.4394134586345574,2.1955110196101786
+A.4,label_rare_10,target_accuracy,random,410,20.0,SPA minus AO,0.2439024390243844,-1.6013401232429088,2.0891450012916777
+A.4,label_rare_10,target_accuracy,random,410,20.0,source_plus_acquired minus f0,1.1219512195121921,0.8306843429146378,1.4132180961097465
+A.4,label_rare_10,target_accuracy,random,410,20.0,"source_plus_acquired minus f0, shifted minus control",0.7804878048780524,-0.23866507880091659,1.7996406885570213
+A.4,label_rare_10,target_accuracy,random,410,20.0,acquired_only minus f0,0.8780487804878078,-0.9116850181073123,2.6677825790829277
+A.4,label_rare_10,target_accuracy,random,410,20.0,"acquired_only minus f0, shifted minus control",1.219512195121959,-1.11160661969212,3.550631009936038
+A.4,label_rare_10,target_accuracy,random,820,40.0,SPA minus AO,-0.07317073170731873,-0.6845124578083819,0.5381709943937445
+A.4,label_rare_10,target_accuracy,random,820,40.0,source_plus_acquired minus f0,1.3658536585365852,0.7470562699983596,1.9846510470748109
+A.4,label_rare_10,target_accuracy,random,820,40.0,"source_plus_acquired minus f0, shifted minus control",1.1463414634146347,0.3408082451316742,1.9518746816975954
+A.4,label_rare_10,target_accuracy,random,820,40.0,acquired_only minus f0,1.439024390243904,1.371306216946397,1.506742563541411
+A.4,label_rare_10,target_accuracy,random,820,40.0,"acquired_only minus f0, shifted minus control",1.121951219512195,0.10957019078492092,2.134332248239469
+A.4,label_rare_10,target_accuracy,random,1230,60.0,SPA minus AO,-0.2926829268292721,-1.139837004124867,0.5544711504663228
+A.4,label_rare_10,target_accuracy,random,1230,60.0,source_plus_acquired minus f0,1.634146341463412,1.184954796831223,2.083337886095601
+A.4,label_rare_10,target_accuracy,random,1230,60.0,"source_plus_acquired minus f0, shifted minus control",0.2439024390243901,-0.8374700701793379,1.325274948228118
+A.4,label_rare_10,target_accuracy,random,1230,60.0,acquired_only minus f0,1.9268292682926842,0.9970905617140023,2.856567974871366
+A.4,label_rare_10,target_accuracy,random,1230,60.0,"acquired_only minus f0, shifted minus control",1.292682926829275,0.0975003320493093,2.4878655216092405
+A.4,label_rare_10,target_accuracy,random,1640,80.0,SPA minus AO,0.3414634146341456,-0.6065910115309485,1.2895178407992398
+A.4,label_rare_10,target_accuracy,random,1640,80.0,source_plus_acquired minus f0,2.0243902439024337,1.262748923571118,2.7860315642337494
+A.4,label_rare_10,target_accuracy,random,1640,80.0,"source_plus_acquired minus f0, shifted minus control",0.8048780487804891,-0.0006551695024614723,1.6104112670634396
+A.4,label_rare_10,target_accuracy,random,1640,80.0,acquired_only minus f0,1.6829268292682884,1.3916599526707296,1.9741937058658472
+A.4,label_rare_10,target_accuracy,random,1640,80.0,"acquired_only minus f0, shifted minus control",0.7317073170731732,-0.0023401894843113613,1.4657548236306577
+A.4,label_rare_10,target_accuracy,random,2050,100.0,SPA minus AO,1.8536585365853653,-1.1962916093765084,4.9036086825472385
+A.4,label_rare_10,target_accuracy,random,2050,100.0,source_plus_acquired minus f0,2.073170731707313,1.631702253470279,2.514639209944347
+A.4,label_rare_10,target_accuracy,random,2050,100.0,"source_plus_acquired minus f0, shifted minus control",0.8780487804878078,0.31758116934470015,1.4385163916309154
+A.4,label_rare_10,target_accuracy,random,2050,100.0,acquired_only minus f0,0.2195121951219477,-2.6262629640799653,3.065287354323861
+A.4,label_rare_10,target_accuracy,random,2050,100.0,"acquired_only minus f0, shifted minus control",-0.2682926829268297,-3.4326231487662042,2.896037782912545
+A.4,label_rare_10,changed_class_recall,random,21,1.024,acquired_only level,77.0,52.71602322936941,101.28397677063059
+A.4,label_rare_10,changed_class_recall,random,103,5.024,acquired_only level,87.0,70.81068215291293,103.18931784708707
+A.4,label_rare_10,changed_class_recall,random,205,10.0,acquired_only level,84.0,72.05805805950007,95.94194194049993
+A.4,label_rare_10,changed_class_recall,random,410,20.0,acquired_only level,85.0,72.58336001796233,97.41663998203767
+A.4,label_rare_10,changed_class_recall,random,820,40.0,acquired_only level,79.0,59.66429727225888,98.33570272774112
+A.4,label_rare_10,changed_class_recall,random,1230,60.0,acquired_only level,82.0,63.583146670080154,100.41685332991985
+A.4,label_rare_10,changed_class_recall,random,1640,80.0,acquired_only level,82.0,69.12615366035459,94.87384633964541
+A.4,label_rare_10,changed_class_recall,entropy,21,1.024,acquired_only level,43.0,4.578573928771725,81.42142607122827
+A.4,label_rare_10,changed_class_recall,entropy,103,5.024,acquired_only level,61.0,58.2235548948022,63.7764451051978
+A.4,label_rare_10,changed_class_recall,entropy,205,10.0,acquired_only level,67.0,52.04838553054796,81.95161446945204
+A.4,label_rare_10,changed_class_recall,entropy,410,20.0,acquired_only level,72.0,58.39825238683487,85.60174761316513
+A.4,label_rare_10,changed_class_recall,entropy,820,40.0,acquired_only level,76.0,59.341329368813206,92.6586706311868
+A.4,label_rare_10,changed_class_recall,entropy,1230,60.0,acquired_only level,81.0,70.79868929012615,91.20131070987385
+A.4,label_rare_10,changed_class_recall,entropy,1640,80.0,acquired_only level,83.0,71.72202666850478,94.27797333149522
+A.4,label_rare_10,changed_class_recall,entropy,21,1.024,acquired_only minus random,-34.0,-77.10201884766667,9.102018847666663
+A.4,label_rare_10,changed_class_recall,entropy,103,5.024,acquired_only minus random,-26.0,-41.45859211207416,-10.541407887925844
+A.4,label_rare_10,changed_class_recall,entropy,205,10.0,acquired_only minus random,-17.0,-25.329335315593397,-8.670664684406605
+A.4,label_rare_10,changed_class_recall,entropy,410,20.0,acquired_only minus random,-13.0,-21.32933531559339,-4.670664684406608
+A.4,label_rare_10,changed_class_recall,entropy,820,40.0,acquired_only minus random,-3.0,-12.415383441742211,6.415383441742211
+A.4,label_rare_10,changed_class_recall,entropy,1230,60.0,acquired_only minus random,-1.0,-12.941941940499923,10.941941940499923
+A.4,label_rare_10,changed_class_recall,entropy,1640,80.0,acquired_only minus random,1.0,-4.194253168417848,6.194253168417848
+A.4,label_rare_10,changed_class_recall,badge,21,1.024,acquired_only level,29.0,-1.540896157175787,59.54089615717579
+A.4,label_rare_10,changed_class_recall,badge,103,5.024,acquired_only level,69.0,54.84285223017726,83.15714776982274
+A.4,label_rare_10,changed_class_recall,badge,205,10.0,acquired_only level,70.0,59.24687434590983,80.75312565409017
+A.4,label_rare_10,changed_class_recall,badge,410,20.0,acquired_only level,71.0,52.68808685951434,89.31191314048566
+A.4,label_rare_10,changed_class_recall,badge,820,40.0,acquired_only level,78.0,63.70737404506486,92.29262595493513
+A.4,label_rare_10,changed_class_recall,badge,1230,60.0,acquired_only level,81.0,68.27673014254145,93.72326985745855
+A.4,label_rare_10,changed_class_recall,badge,1640,80.0,acquired_only level,83.0,72.61149366316431,93.38850633683569
+A.4,label_rare_10,changed_class_recall,badge,21,1.024,acquired_only minus random,-48.0,-73.8224321476172,-22.177567852382793
+A.4,label_rare_10,changed_class_recall,badge,103,5.024,acquired_only minus random,-18.0,-41.062885164918114,5.062885164918118
+A.4,label_rare_10,changed_class_recall,badge,205,10.0,acquired_only minus random,-14.0,-22.094658923543534,-5.905341076456468
+A.4,label_rare_10,changed_class_recall,badge,410,20.0,acquired_only minus random,-14.0,-25.941941940499923,-2.058058059500077
+A.4,label_rare_10,changed_class_recall,badge,820,40.0,acquired_only minus random,-1.0,-9.094658923543532,7.094658923543532
+A.4,label_rare_10,changed_class_recall,badge,1230,60.0,acquired_only minus random,-1.0,-7.80087380658257,5.80087380658257
+A.4,label_rare_10,changed_class_recall,badge,1640,80.0,acquired_only minus random,1.0,-9.201310709873855,11.201310709873855
+A.4,label_rare_10,changed_class_recall,clue,21,1.024,acquired_only level,43.0,5.85369616543727,80.14630383456273
+A.4,label_rare_10,changed_class_recall,clue,103,5.024,acquired_only level,51.0,37.54068298831047,64.45931701168954
+A.4,label_rare_10,changed_class_recall,clue,205,10.0,acquired_only level,64.0,53.79868929012615,74.20131070987385
+A.4,label_rare_10,changed_class_recall,clue,410,20.0,acquired_only level,76.0,64.05805805950007,87.94194194049993
+A.4,label_rare_10,changed_class_recall,clue,820,40.0,acquired_only level,79.0,67.89421957920881,90.10578042079119
+A.4,label_rare_10,changed_class_recall,clue,1230,60.0,acquired_only level,84.0,75.90534107645647,92.09465892354353
+A.4,label_rare_10,changed_class_recall,clue,1640,80.0,acquired_only level,87.0,78.6706646844066,95.3293353155934
+A.4,label_rare_10,changed_class_recall,clue,21,1.024,acquired_only minus random,-34.0,-62.92037768263382,-5.07962231736618
+A.4,label_rare_10,changed_class_recall,clue,103,5.024,acquired_only minus random,-36.0,-50.8221608253331,-21.1778391746669
+A.4,label_rare_10,changed_class_recall,clue,205,10.0,acquired_only minus random,-20.0,-26.208319991018833,-13.791680008981167
+A.4,label_rare_10,changed_class_recall,clue,410,20.0,acquired_only minus random,-9.0,-19.201310709873855,1.2013107098738551
+A.4,label_rare_10,changed_class_recall,clue,820,40.0,acquired_only minus random,0.0,-9.816215807387803,9.816215807387803
+A.4,label_rare_10,changed_class_recall,clue,1230,60.0,acquired_only minus random,2.0,-8.388506336835697,12.388506336835697
+A.4,label_rare_10,changed_class_recall,clue,1640,80.0,acquired_only minus random,5.0,-4.8162158073878025,14.816215807387803
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,21,1.024,acquired_only level,60.0,18.818664022655852,101.18133597734415
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,103,5.024,acquired_only level,76.0,62.54068298831047,89.45931701168954
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,205,10.0,acquired_only level,77.0,61.41724049474646,92.58275950525353
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,410,20.0,acquired_only level,73.0,58.04838553054796,87.95161446945204
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,820,40.0,acquired_only level,78.0,70.92142611508862,85.07857388491138
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,1230,60.0,acquired_only level,79.0,66.27673014254145,91.72326985745855
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,1640,80.0,acquired_only level,83.0,70.89775636415465,95.10224363584535
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,21,1.024,acquired_only minus random,-17.0,-45.986937903429414,11.986937903429414
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,103,5.024,acquired_only minus random,-11.0,-33.124626806078055,11.124626806078059
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,205,10.0,acquired_only minus random,-7.0,-14.078573884911373,0.07857388491137307
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,410,20.0,acquired_only minus random,-12.0,-17.552890210395596,-6.4471097896044025
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,820,40.0,acquired_only minus random,-1.0,-17.65867063118679,15.65867063118679
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,1230,60.0,acquired_only minus random,-3.0,-14.277973331495222,8.277973331495222
+A.4,label_rare_10,changed_class_recall,maxherding_conditioned,1640,80.0,acquired_only minus random,1.0,-4.194253168417848,6.194253168417848
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,21,1.024,acquired_only level,79.0,53.62930706993276,104.37069293006724
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,103,5.024,acquired_only level,77.0,50.44173877812821,103.55826122187179
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,205,10.0,acquired_only level,81.0,69.05805805950007,92.94194194049993
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,410,20.0,acquired_only level,83.0,71.72202666850478,94.27797333149522
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,820,40.0,acquired_only level,85.0,73.38529682307403,96.61470317692597
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,1230,60.0,acquired_only level,84.0,70.54068298831046,97.45931701168954
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,1640,80.0,acquired_only level,81.0,69.89421957920881,92.10578042079119
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,21,1.024,acquired_only minus random,2.0,-7.415383441742211,11.415383441742211
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,103,5.024,acquired_only minus random,-10.0,-38.10936428973668,18.109364289736682
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,205,10.0,acquired_only minus random,-3.0,-10.078573884911373,4.078573884911373
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,410,20.0,acquired_only minus random,-2.0,-5.4004369032912845,1.400436903291285
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,820,40.0,acquired_only minus random,6.0,-2.0946589235435322,14.094658923543532
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,1230,60.0,acquired_only minus random,2.0,-5.078573884911373,9.078573884911373
+A.4,label_rare_10,changed_class_recall,maxherding_unconditioned,1640,80.0,acquired_only minus random,-1.0,-3.7764451051977987,1.7764451051977987
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,21,1.024,acquired_only level,41.0,0.6698052809150425,81.33019471908496
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,103,5.024,acquired_only level,53.0,47.447109789604404,58.552890210395596
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,205,10.0,acquired_only level,70.0,54.171827609583396,85.8281723904166
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,410,20.0,acquired_only level,72.0,55.22604307536669,88.77395692463331
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,820,40.0,acquired_only level,80.0,66.83016450372374,93.16983549627626
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,1230,60.0,acquired_only level,82.0,71.61149366316431,92.38850633683569
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,1640,80.0,acquired_only level,82.0,69.12615366035459,94.87384633964541
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,21,1.024,acquired_only minus random,-36.0,-85.9374352672842,13.937435267284194
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,103,5.024,acquired_only minus random,-34.0,-51.777922946993826,-16.222077053006174
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,205,10.0,acquired_only minus random,-14.0,-34.77701267367139,6.777012673671393
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,410,20.0,acquired_only minus random,-13.0,-24.27797333149522,-1.7220266685047783
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,820,40.0,acquired_only minus random,1.0,-5.80087380658257,7.80087380658257
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,1230,60.0,acquired_only minus random,0.0,-8.779890330850845,8.779890330850845
+A.4,label_rare_10,changed_class_recall,uherding_pool_bw,1640,80.0,acquired_only minus random,0.0,-7.603608068958191,7.603608068958191

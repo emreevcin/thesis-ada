@@ -29,31 +29,31 @@ a,input_rho_0,target_accuracy,random,SPA_mis_split,1500,5,94.74,93.2458700546932
 a,input_rho_0,target_accuracy,random,SPA_mis_split,2000,5,94.64,92.5929482813824,96.6870517186176
 b,input_rho_0,target_accuracy,random,SPA_mis minus SPA_equal,250,5,-5.684341886080802e-15,-0.3165634478083336,0.3165634478083223
 b,input_rho_0,target_accuracy,random,SPA_mis_split minus SPA_equal,250,5,0.01999999999999602,-0.20211560841582807,0.2421156084158201
-c,input_rho_0,alpha/beta,random,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.0135927315603142,0.9982659204140488,1.0336608449813462
+c,input_rho_0,alpha/beta,random,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.0135927315603142,0.9975181631344477,1.0296672999861807
 c,input_rho_0,ess_share,random,SPA_mis ESS share of the update set (%),250,5,96.18672167963175,94.49908713313111,97.87435622613238
 b,input_rho_0,target_accuracy,entropy,SPA_mis minus SPA_equal,250,5,-0.08000000000000114,-0.5395834411373481,0.3795834411373459
 b,input_rho_0,target_accuracy,entropy,SPA_mis_split minus SPA_equal,250,5,2.842170943040401e-15,-0.2633967099255221,0.26339670992552777
-c,input_rho_0,alpha/beta,entropy,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.12267778667121,1.0790337685693954,1.1495362939284008
+c,input_rho_0,alpha/beta,entropy,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.12267778667121,1.0899651427455923,1.1553904305968279
 c,input_rho_0,ess_share,entropy,SPA_mis ESS share of the update set (%),250,5,96.32033555810611,94.64441763786152,97.9962534783507
 b,input_rho_0,target_accuracy,badge,SPA_mis minus SPA_equal,250,5,0.08000000000000114,-0.25317341262374105,0.4131734126237433
 b,input_rho_0,target_accuracy,badge,SPA_mis_split minus SPA_equal,250,5,0.12000000000000455,-0.11883883880999455,0.35883883881000367
-c,input_rho_0,alpha/beta,badge,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1050259675515914,1.0699036009620055,1.128159425144837
+c,input_rho_0,alpha/beta,badge,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1050259675515914,1.0773798684876952,1.1326720666154877
 c,input_rho_0,ess_share,badge,SPA_mis ESS share of the update set (%),250,5,96.31641145834041,94.63008962047415,98.00273329620667
 b,input_rho_0,target_accuracy,clue,SPA_mis minus SPA_equal,250,5,-0.04000000000000057,-0.4754683990665148,0.3954683990665136
 b,input_rho_0,target_accuracy,clue,SPA_mis_split minus SPA_equal,250,5,0.0,-0.3926486322955135,0.3926486322955135
-c,input_rho_0,alpha/beta,clue,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1099636383310427,1.0676110006450643,1.1381955917191595
+c,input_rho_0,alpha/beta,clue,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1099636383310427,1.0770567061846474,1.142870570477438
 c,input_rho_0,ess_share,clue,SPA_mis ESS share of the update set (%),250,5,96.31689922970631,94.62584927433089,98.00794918508173
 b,input_rho_0,target_accuracy,maxherding_conditioned,SPA_mis minus SPA_equal,250,5,0.08000000000000114,-0.456938929105921,0.6169389291059233
 b,input_rho_0,target_accuracy,maxherding_conditioned,SPA_mis_split minus SPA_equal,250,5,0.020000000000001704,-0.24918634023378536,0.28918634023378875
-c,input_rho_0,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,0.9326446593860961,0.8803832533340119,0.9983643237469011
+c,input_rho_0,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,0.9326446593860961,0.8664904602098786,0.9987988585623135
 c,input_rho_0,ess_share,maxherding_conditioned,SPA_mis ESS share of the update set (%),250,5,95.9414659912898,93.99765673674264,97.88527524583697
 b,input_rho_0,target_accuracy,maxherding_unconditioned,SPA_mis minus SPA_equal,250,5,-0.21999999999999886,-0.5413967570731941,0.10139675707319645
 b,input_rho_0,target_accuracy,maxherding_unconditioned,SPA_mis_split minus SPA_equal,250,5,0.04000000000000057,-0.028008738065826093,0.10800873806582723
-c,input_rho_0,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,0.9759837702509943,0.9573596090585581,1.0089791072389065
+c,input_rho_0,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,0.9759837702509943,0.9457091488198809,1.0062583916821075
 c,input_rho_0,ess_share,maxherding_unconditioned,SPA_mis ESS share of the update set (%),250,5,96.06736237424646,94.22453599469395,97.91018875379896
 b,input_rho_0,target_accuracy,uherding_pool_bw,SPA_mis minus SPA_equal,250,5,0.02000000000000455,-0.509711965286069,0.5497119652860781
 b,input_rho_0,target_accuracy,uherding_pool_bw,SPA_mis_split minus SPA_equal,250,5,0.180000000000004,-0.1862382628097124,0.5462382628097204
-c,input_rho_0,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1081335174670994,1.0677436863689016,1.1307843370987032
+c,input_rho_0,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1081335174670994,1.0784673046575626,1.1377997302766363
 c,input_rho_0,ess_share,uherding_pool_bw,SPA_mis ESS share of the update set (%),250,5,96.32304329929732,94.63932397743694,98.0067626211577
 a,input_rho_0.6,target_accuracy,random,SPA_equal,25,5,80.44000000000001,77.68384152928212,83.1961584707179
 a,input_rho_0.6,target_accuracy,random,SPA_equal,125,5,81.84,79.85178612868428,83.82821387131573
@@ -85,31 +85,31 @@ a,input_rho_0.6,target_accuracy,random,SPA_mis_split,1500,5,87.8,87.351623456489
 a,input_rho_0.6,target_accuracy,random,SPA_mis_split,2000,5,88.344,87.51842882167605,89.16957117832393
 b,input_rho_0.6,target_accuracy,random,SPA_mis minus SPA_equal,250,5,0.2719999999999999,-0.07460000205886558,0.6186000020588653
 b,input_rho_0.6,target_accuracy,random,SPA_mis_split minus SPA_equal,250,5,0.39999999999999714,-0.11734344346670111,0.9173434434666954
-c,input_rho_0.6,alpha/beta,random,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.3567071166858589,1.2867768735963396,1.4174950356840426
+c,input_rho_0.6,alpha/beta,random,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.3567071166858589,1.294619066830673,1.4187951665410448
 c,input_rho_0.6,ess_share,random,SPA_mis ESS share of the update set (%),250,5,73.50055309912054,70.26551526771497,76.7355909305261
 b,input_rho_0.6,target_accuracy,entropy,SPA_mis minus SPA_equal,250,5,0.43199999999999933,-0.025094278820773308,0.889094278820772
 b,input_rho_0.6,target_accuracy,entropy,SPA_mis_split minus SPA_equal,250,5,0.3359999999999957,-0.43391178207358444,1.1059117820735758
-c,input_rho_0.6,alpha/beta,entropy,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.818469633293215,1.6271528555120245,1.9912444380031036
+c,input_rho_0.6,alpha/beta,entropy,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.818469633293215,1.637733057011563,1.9992062095748673
 c,input_rho_0.6,ess_share,entropy,SPA_mis ESS share of the update set (%),250,5,73.03323556531008,69.61254014442652,76.45393098619364
 b,input_rho_0.6,target_accuracy,badge,SPA_mis minus SPA_equal,250,5,0.20800000000000124,-0.44752333436867303,0.8635233343686755
 b,input_rho_0.6,target_accuracy,badge,SPA_mis_split minus SPA_equal,250,5,0.19999999999999432,-0.2878965386194311,0.6878965386194197
-c,input_rho_0.6,alpha/beta,badge,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.6607049774444484,1.509798368296555,1.8117575194078819
+c,input_rho_0.6,alpha/beta,badge,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.6607049774444484,1.509554891891243,1.811855062997654
 c,input_rho_0.6,ess_share,badge,SPA_mis ESS share of the update set (%),250,5,73.33817431187705,70.02033879752443,76.65600982622968
 b,input_rho_0.6,target_accuracy,clue,SPA_mis minus SPA_equal,250,5,0.1759999999999991,-0.4267891877694305,0.7787891877694286
 b,input_rho_0.6,target_accuracy,clue,SPA_mis_split minus SPA_equal,250,5,0.0,-0.2556742656976928,0.2556742656976928
-c,input_rho_0.6,alpha/beta,clue,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.6972064984329367,1.5337383944794605,1.8947173704407227
+c,input_rho_0.6,alpha/beta,clue,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.6972064984329367,1.5194652851889041,1.8749477116769693
 c,input_rho_0.6,ess_share,clue,SPA_mis ESS share of the update set (%),250,5,73.2345365201518,69.89608592601186,76.57298711429175
 b,input_rho_0.6,target_accuracy,maxherding_conditioned,SPA_mis minus SPA_equal,250,5,-0.007999999999998408,-0.4513975009573182,0.4353975009573214
 b,input_rho_0.6,target_accuracy,maxherding_conditioned,SPA_mis_split minus SPA_equal,250,5,-0.1200000000000017,-0.41383133108703835,0.1738313310870349
-c,input_rho_0.6,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.270371643389347,1.1681902487709364,1.3798619829332284
+c,input_rho_0.6,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.270371643389347,1.1690833186025926,1.3716599681761015
 c,input_rho_0.6,ess_share,maxherding_conditioned,SPA_mis ESS share of the update set (%),250,5,73.12381556165299,69.92089649359191,76.32673462971407
 b,input_rho_0.6,target_accuracy,maxherding_unconditioned,SPA_mis minus SPA_equal,250,5,0.19200000000000444,-0.8224630429198927,1.2064630429199015
 b,input_rho_0.6,target_accuracy,maxherding_unconditioned,SPA_mis_split minus SPA_equal,250,5,0.25600000000000306,-0.14688122334175613,0.6588812233417622
-c,input_rho_0.6,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1912183404969192,1.13732745203751,1.2798157318524779
+c,input_rho_0.6,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1912183404969192,1.1070848381222702,1.2753518428715682
 c,input_rho_0.6,ess_share,maxherding_unconditioned,SPA_mis ESS share of the update set (%),250,5,72.895699697038,69.5626005452282,76.2287988488478
 b,input_rho_0.6,target_accuracy,uherding_pool_bw,SPA_mis minus SPA_equal,250,5,0.2560000000000002,-0.38640964220165075,0.8984096422016512
 b,input_rho_0.6,target_accuracy,uherding_pool_bw,SPA_mis_split minus SPA_equal,250,5,0.5279999999999972,-0.22063175338876384,1.2766317533887583
-c,input_rho_0.6,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.691085030924297,1.5220430125353344,1.8422629575398306
+c,input_rho_0.6,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.691085030924297,1.5311797083932313,1.850990353455363
 c,input_rho_0.6,ess_share,uherding_pool_bw,SPA_mis ESS share of the update set (%),250,5,73.33854405118538,69.9929954138336,76.68409268853716
 a,input_class_dependent,target_accuracy,random,SPA_equal,25,5,80.78,74.26132313655543,87.29867686344457
 a,input_class_dependent,target_accuracy,random,SPA_equal,125,5,83.03999999999999,77.3699307818219,88.71006921817808
@@ -141,31 +141,31 @@ a,input_class_dependent,target_accuracy,random,SPA_mis_split,1500,5,90.640000000
 a,input_class_dependent,target_accuracy,random,SPA_mis_split,2000,5,90.7,88.45125085682106,92.94874914317894
 b,input_class_dependent,target_accuracy,random,SPA_mis minus SPA_equal,250,5,0.059999999999993746,-0.5645458826716907,0.6845458826716782
 b,input_class_dependent,target_accuracy,random,SPA_mis_split minus SPA_equal,250,5,0.5599999999999937,0.10717550703400991,1.0128244929659775
-c,input_class_dependent,alpha/beta,random,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.323470692275114,1.2132941186159867,1.45272589024338
+c,input_class_dependent,alpha/beta,random,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.323470692275114,1.2055025380444135,1.4414388465058146
 c,input_class_dependent,ess_share,random,SPA_mis ESS share of the update set (%),250,5,73.55514143527691,67.31419014043858,79.79609273011523
 b,input_class_dependent,target_accuracy,entropy,SPA_mis minus SPA_equal,250,5,0.5400000000000006,-0.13781663181256865,1.2178166318125698
 b,input_class_dependent,target_accuracy,entropy,SPA_mis_split minus SPA_equal,250,5,0.6400000000000006,0.41444053337009734,0.8655594666299038
-c,input_class_dependent,alpha/beta,entropy,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.7367867538191593,1.5362428416306702,1.9608642085468742
+c,input_class_dependent,alpha/beta,entropy,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.7367867538191593,1.541070799743187,1.9325027078951316
 c,input_class_dependent,ess_share,entropy,SPA_mis ESS share of the update set (%),250,5,73.39849568856027,67.1471702708699,79.64982110625064
 b,input_class_dependent,target_accuracy,badge,SPA_mis minus SPA_equal,250,5,0.4600000000000051,-0.001257703298368329,0.9212577032983786
 b,input_class_dependent,target_accuracy,badge,SPA_mis_split minus SPA_equal,250,5,0.21999999999999603,-0.19554025347344828,0.6355402534734403
-c,input_class_dependent,alpha/beta,badge,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.5788775934954309,1.4212195640507668,1.7444724259288167
+c,input_class_dependent,alpha/beta,badge,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.5788775934954309,1.432824889240594,1.7249302977502678
 c,input_class_dependent,ess_share,badge,SPA_mis ESS share of the update set (%),250,5,73.63078910399638,67.33627127038547,79.92530693760729
 b,input_class_dependent,target_accuracy,clue,SPA_mis minus SPA_equal,250,5,0.46000000000000796,-0.31839558540828383,1.2383955854082997
 b,input_class_dependent,target_accuracy,clue,SPA_mis_split minus SPA_equal,250,5,0.2200000000000017,-0.39709576457428647,0.8370957645742898
-c,input_class_dependent,alpha/beta,clue,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.6486471688766848,1.4363763675483368,1.8722160970865471
+c,input_class_dependent,alpha/beta,clue,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.6486471688766848,1.4469533547582039,1.8503409829951658
 c,input_class_dependent,ess_share,clue,SPA_mis ESS share of the update set (%),250,5,73.52361799525521,67.34151860365407,79.70571738685635
 b,input_class_dependent,target_accuracy,maxherding_conditioned,SPA_mis minus SPA_equal,250,5,0.11999999999999318,-0.38741385860134453,0.6274138586013309
 b,input_class_dependent,target_accuracy,maxherding_conditioned,SPA_mis_split minus SPA_equal,250,5,0.2799999999999983,-0.053173412623743255,0.6131734126237398
-c,input_class_dependent,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.27338487619939,1.129128962669795,1.4409615869706152
+c,input_class_dependent,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.27338487619939,1.1289466422990428,1.4178231100997372
 c,input_class_dependent,ess_share,maxherding_conditioned,SPA_mis ESS share of the update set (%),250,5,73.3108302551667,67.10560904178107,79.51605146855235
 b,input_class_dependent,target_accuracy,maxherding_unconditioned,SPA_mis minus SPA_equal,250,5,-0.2799999999999983,-1.0114233596892408,0.45142335968924413
 b,input_class_dependent,target_accuracy,maxherding_unconditioned,SPA_mis_split minus SPA_equal,250,5,-0.2799999999999983,-0.549186340233798,-0.010813659766198636
-c,input_class_dependent,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.2268184644749656,1.1070234933350562,1.3482592745215665
+c,input_class_dependent,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.2268184644749656,1.1158638598228445,1.3377730691270866
 c,input_class_dependent,ess_share,maxherding_unconditioned,SPA_mis ESS share of the update set (%),250,5,73.23326384676619,66.90277162105075,79.56375607248164
 b,input_class_dependent,target_accuracy,uherding_pool_bw,SPA_mis minus SPA_equal,250,5,0.1600000000000051,-0.4645458826716701,0.7845458826716804
 b,input_class_dependent,target_accuracy,uherding_pool_bw,SPA_mis_split minus SPA_equal,250,5,0.11999999999999603,-0.2566153376696809,0.4966153376696729
-c,input_class_dependent,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.610281010251883,1.4494528902544608,1.7943637302688202
+c,input_class_dependent,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.610281010251883,1.4447644050657769,1.775797615437989
 c,input_class_dependent,ess_share,uherding_pool_bw,SPA_mis ESS share of the update set (%),250,5,73.65888437580183,67.49634158555878,79.82142716604488
 a,posterior_swap,target_accuracy,random,SPA_equal,25,5,76.8,74.52907835330315,79.07092164669685
 a,posterior_swap,target_accuracy,random,SPA_equal,125,5,76.9,75.15061924481714,78.64938075518288
@@ -197,29 +197,29 @@ a,posterior_swap,target_accuracy,random,SPA_mis_split,1500,5,82.05999999999999,7
 a,posterior_swap,target_accuracy,random,SPA_mis_split,2000,5,84.24000000000001,81.4488785256009,87.03112147439911
 b,posterior_swap,target_accuracy,random,SPA_mis minus SPA_equal,250,5,0.12000000000000455,-0.3311189332598069,0.571118933259816
 b,posterior_swap,target_accuracy,random,SPA_mis_split minus SPA_equal,250,5,-0.019999999999998862,-0.37555845893987666,0.33555845893987896
-c,posterior_swap,alpha/beta,random,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.0135927315603142,0.9982659204140488,1.0336608449813462
+c,posterior_swap,alpha/beta,random,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.0135927315603142,0.9975181631344477,1.0296672999861807
 c,posterior_swap,ess_share,random,SPA_mis ESS share of the update set (%),250,5,96.18672167963175,94.49908713313111,97.87435622613238
 b,posterior_swap,target_accuracy,entropy,SPA_mis minus SPA_equal,250,5,0.2,-0.18270654687548693,0.582706546875487
 b,posterior_swap,target_accuracy,entropy,SPA_mis_split minus SPA_equal,250,5,0.2,0.04792783862083763,0.3520721613791624
-c,posterior_swap,alpha/beta,entropy,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.12267778667121,1.0790337685693954,1.1495362939284008
+c,posterior_swap,alpha/beta,entropy,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.12267778667121,1.0899651427455923,1.1553904305968279
 c,posterior_swap,ess_share,entropy,SPA_mis ESS share of the update set (%),250,5,96.32033555810611,94.64441763786152,97.9962534783507
 b,posterior_swap,target_accuracy,badge,SPA_mis minus SPA_equal,250,5,0.07999999999999545,-0.43495385358581934,0.5949538535858102
 b,posterior_swap,target_accuracy,badge,SPA_mis_split minus SPA_equal,250,5,0.21999999999999603,-0.11317341262373959,0.5531734126237317
-c,posterior_swap,alpha/beta,badge,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1050259675515914,1.0699036009620055,1.128159425144837
+c,posterior_swap,alpha/beta,badge,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1050259675515914,1.0773798684876952,1.1326720666154877
 c,posterior_swap,ess_share,badge,SPA_mis ESS share of the update set (%),250,5,96.31641145834041,94.63008962047415,98.00273329620667
 b,posterior_swap,target_accuracy,clue,SPA_mis minus SPA_equal,250,5,0.0799999999999983,-0.4119873261135375,0.5719873261135341
 b,posterior_swap,target_accuracy,clue,SPA_mis_split minus SPA_equal,250,5,0.18000000000000113,0.01810682152912682,0.3418931784708754
-c,posterior_swap,alpha/beta,clue,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1099636383310427,1.0676110006450643,1.1381955917191595
+c,posterior_swap,alpha/beta,clue,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1099636383310427,1.0770567061846474,1.142870570477438
 c,posterior_swap,ess_share,clue,SPA_mis ESS share of the update set (%),250,5,96.31689922970631,94.62584927433089,98.00794918508173
 b,posterior_swap,target_accuracy,maxherding_conditioned,SPA_mis minus SPA_equal,250,5,-0.1,-0.5118133597734447,0.3118133597734447
 b,posterior_swap,target_accuracy,maxherding_conditioned,SPA_mis_split minus SPA_equal,250,5,-0.3,-0.8889729484432682,0.2889729484432682
-c,posterior_swap,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,0.9326446593860961,0.8803832533340119,0.9983643237469011
+c,posterior_swap,alpha/beta,maxherding_conditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,0.9326446593860961,0.8664904602098786,0.9987988585623135
 c,posterior_swap,ess_share,maxherding_conditioned,SPA_mis ESS share of the update set (%),250,5,95.9414659912898,93.99765673674264,97.88527524583697
 b,posterior_swap,target_accuracy,maxherding_unconditioned,SPA_mis minus SPA_equal,250,5,0.04000000000000057,-0.21747692679291555,0.2974769267929167
 b,posterior_swap,target_accuracy,maxherding_unconditioned,SPA_mis_split minus SPA_equal,250,5,-0.0799999999999983,-0.3188388388099951,0.1588388388099985
-c,posterior_swap,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, seed min-max)",250,5,0.9759837702509943,0.9573596090585581,1.0089791072389065
+c,posterior_swap,alpha/beta,maxherding_unconditioned,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,0.9759837702509943,0.9457091488198809,1.0062583916821075
 c,posterior_swap,ess_share,maxherding_unconditioned,SPA_mis ESS share of the update set (%),250,5,96.06736237424646,94.22453599469395,97.91018875379896
 b,posterior_swap,target_accuracy,uherding_pool_bw,SPA_mis minus SPA_equal,250,5,-0.019999999999998862,-0.18189317847086028,0.14189317847086258
 b,posterior_swap,target_accuracy,uherding_pool_bw,SPA_mis_split minus SPA_equal,250,5,0.04000000000000057,-0.2716551901050712,0.3516551901050724
-c,posterior_swap,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, seed min-max)",250,5,1.1081335174670994,1.0677436863689016,1.1307843370987032
+c,posterior_swap,alpha/beta,uherding_pool_bw,"SPA_mis alpha over beta (mean, 95% t interval)",250,5,1.1081335174670994,1.0784673046575626,1.1377997302766363
 c,posterior_swap,ess_share,uherding_pool_bw,SPA_mis ESS share of the update set (%),250,5,96.32304329929732,94.63932397743694,98.0067626211577

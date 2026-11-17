@@ -106,7 +106,7 @@ def x_axis(axis, last, labels):
     axis.set_xscale("log")
     axis.set_xticks(ticks)
     axis.minorticks_off()
-    axis.set_xticklabels([f"{t}%" if (t in shown and labels) else "" for t in ticks])
+    axis.set_xticklabels([f"{t}%\n{round(POOL * t / 100):,}" if (t in shown and labels) else "" for t in ticks])
     axis.set_xlim(0.8, last * 1.18)
     axis.grid(axis="x", visible=False)
 
@@ -151,7 +151,7 @@ def record(out, **fields):
 PROFILE_ABS = [("aff_share", "detail", 100, "Relabelled share of the batch (%)", (0, 50)),
                ("affected_accuracy", "score", 1, "Accuracy on relabelled fine types (%)", (0, 100)),
                ("unaffected_accuracy", "score", 1, "Accuracy on unchanged fine types (%)", (40, 100)),
-               ("cov_1nn_dist_all", "detail", 1, "Cosine distance to nearest acquired relabelled image", (0, 0.65))]
+               ("cov_1nn_dist_all", "detail", 1, "Distance to nearest acquired\nrelabelled image (cosine)", (0, 0.65))]
 PROFILE = [("aff_share", "detail", 100, 1, "Affected share\nof the batch (pp)", "pp", (-12, 30)),
            ("affected_accuracy", "score", 1, 1, "Affected-type\naccuracy (pp)", "pp", (-35, 30)),
            ("unaffected_accuracy", "score", 1, 1, "Unaffected-type\naccuracy (pp)", "pp", (-45, 12)),
@@ -162,7 +162,7 @@ PROFILE = [("aff_share", "detail", 100, 1, "Affected share\nof the batch (pp)", 
 def figure_7_3(out):
     EDGE.clear()
     fig = plt.figure(figsize=(TEXT_WIDTH, 7.2), layout="constrained")
-    top, bottom, legend = fig.subfigures(3, 1, height_ratios=[0.95, 1.55, 0.22])
+    top, bottom = fig.subfigures(2, 1, height_ratios=[1.1, 1.75])
     # (a) Random, SPA and AO, swap and its original-label control
     budgets_full = BUDGETS + [POOL]
     x_full = np.array([100 * b / POOL for b in budgets_full])
@@ -216,18 +216,20 @@ def figure_7_3(out):
         axis.set_title(title, fontsize=8)
         x_axis(axis, 80, True)
     for axis in axes[1]:
-        axis.set_xlabel("Labelling budget: % of target pool", fontsize=7)
+        axis.set_xlabel("Budget: % of pool and labels", fontsize=7)
     bottom.suptitle("(b) All acquisition functions under AO with equal weights, label swap",
                     fontsize=8.5, x=0.01, ha="left")
-    handles = [Line2D([], [], color=BLACK, marker="o", markersize=3),
-               Line2D([], [], color=ORANGE, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
-               Line2D([], [], color=CONTROL_SPA, linewidth=0.9)]
-    labels = ["(a) SPA", "(a) AO", "(a) original labels"]
-    handles += [Line2D([], [], color=fg.ACQUISITION[f], marker="o", markersize=3,
-                       linewidth=1.6 if f == "random" else 1.1) for f in ALL_FUNCTIONS]
-    labels += [f"(b) {SHORT[f]}" for f in ALL_FUNCTIONS]
-    legend.legend(handles, labels, loc="center", ncol=5, frameon=False, fontsize=6.8, columnspacing=1.0,
-                  handletextpad=0.4)
+    top.legend([Line2D([], [], color=BLACK, marker="o", markersize=3),
+                Line2D([], [], color=ORANGE, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
+                Line2D([], [], color=CONTROL_SPA, linewidth=0.9),
+                Line2D([], [], color=CONTROL_AO, linestyle="--", linewidth=0.9),
+                Line2D([], [], color=REF, linestyle=":")],
+               ["SPA", "AO", "SPA, original labels", "AO, original labels", r"no-update model $f_0$"],
+               loc="outside lower center", ncol=5, frameon=False, fontsize=7, columnspacing=1.0)
+    bottom.legend([Line2D([], [], color=fg.ACQUISITION[f], marker="o", markersize=3,
+                          linewidth=1.6 if f == "random" else 1.1) for f in ALL_FUNCTIONS],
+                  [SHORT[f] for f in ALL_FUNCTIONS], loc="outside lower center", ncol=7, frameon=False,
+                  fontsize=6.8, columnspacing=0.8, handletextpad=0.3)
     return fig
 
 

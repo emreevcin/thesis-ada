@@ -48,6 +48,9 @@ SHORT = {"random": "Random", "entropy": "Entropy", "badge": "BADGE", "clue": "CL
 TITLES = {"input_rho_0": r"No shift ($\rho=0$)", "input_rho_0.6": r"$\rho=0.6$",
           "input_rho_1": r"Unseen subpopulations ($\rho=1$)", "input_class_dependent": "Class-dependent",
           "posterior_swap": "Label swap", "label_common_10": "Common label shift (ratio 10)"}
+SHORT_TITLE = {"input_rho_0": r"No shift", "input_rho_0.6": r"$\rho=0.6$", "input_rho_1": r"$\rho=1$",
+               "input_class_dependent": "Class-dependent", "posterior_swap": "Label swap",
+               "label_common_10": "Common label shift"}
 ARM_COLOUR = {"SPA_equal": "#E69F00", "SPA_iw": "#009E73", "SPA_mis": "#0072B2", "SPA_mis_split": "#56B4E9"}
 ARM_NAME = {"SPA_equal": "Equal", "SPA_iw": "IW", "SPA_mis": "MIS", "SPA_mis_split": "MIS split"}
 SHARE_COLOUR = {"SPA_share_010": "#CBC9E2", "SPA_share_025": "#9E9AC8", "SPA_share_050": "#756BB1",
@@ -87,12 +90,18 @@ def pool(condition):
     return int(OBS[OBS.trained_condition == condition].pool_size.iloc[0])
 
 
-def x_axis(axis, labels=True, last=80):
+def x_axis(axis, labels=True, last=80, grid=None, pool_size=None):
+    """Budget axis in % of the pool; with grid and pool_size, the label count of each labelled tick beneath."""
     ticks = [t for t in (1, 5, 10, 20, 40, 60, 80) if t <= last]
     axis.set_xscale("log")
     axis.set_xticks(ticks)
     axis.minorticks_off()
-    axis.set_xticklabels([f"{t}%" if (t in (1, 10, last) and labels) else "" for t in ticks])
+
+    def text(t):
+        if grid is None:
+            return f"{t}%"
+        return f"{t}%\n{min(grid, key=lambda b: abs(100 * b / pool_size - t)):,}"
+    axis.set_xticklabels([text(t) if (t in (1, 10, last) and labels) else "" for t in ticks])
     axis.set_xlim(0.8, last * 1.18)
     axis.grid(axis="x", visible=False)
 
@@ -140,13 +149,13 @@ def acquisition_absolute(out):
                     out.append(dict(figure="acquisition_absolute", condition=condition, regime=regime,
                                     method=function, budget=b, n=r[0], mean=r[1], low=r[2], high=r[3]))
             axis.set_title(f"{TITLES[condition]}: {regime}", fontsize=8.5)
-            x_axis(axis, labels=i == 2)
+            x_axis(axis, labels=i == 2, grid=grid, pool_size=pool(condition))
         span = (np.floor(min(lows)) - 0.5, np.ceil(max(highs)) + 0.5)
         for j in (0, 1):
             axes[i, j].set_ylim(*span)
         axes[i, 0].set_ylabel("Test accuracy (%)")
     for j in (0, 1):
-        axes[2, j].set_xlabel("Labelling budget: % of target pool", fontsize=7.5)
+        axes[2, j].set_xlabel("Labelling budget: % of target pool and labels", fontsize=7.5)
     handles = [Line2D([], [], color=fg.ACQUISITION[f], marker="o", markersize=3,
                       linewidth=1.6 if f == "random" else 1.1) for f in FUNCTIONS]
     fig.legend(handles, [SHORT[f] for f in FUNCTIONS], loc="outside lower center", ncol=4, frameon=False,
@@ -157,8 +166,8 @@ def acquisition_absolute(out):
 # ----------------------------------------------------------------------------------------- Figure 7.4
 def weighting_by_function(out, panels):
     """panels: list of (condition, metric, metric label)."""
-    fig = plt.figure(figsize=(TEXT_WIDTH, 2.3 + 2.35 * 2), layout="constrained")
-    top, middle, bottom = fig.subfigures(3, 1, height_ratios=[1.0, 1.15, 1.0])
+    fig = plt.figure(figsize=(TEXT_WIDTH, 7.3), layout="constrained")
+    top, middle, bottom = fig.subfigures(3, 1, height_ratios=[1.0, 1.1, 1.0])
     axes_a = top.subplots(1, len(panels))
     axes_b = middle.subplots(1, len(panels), sharey=True)
     axes_c = bottom.subplots(1, len(panels), sharey=True)
@@ -170,7 +179,7 @@ def weighting_by_function(out, panels):
         lo_all, hi_all = [], []
         for arm in ("SPA_equal", "SPA_iw", "SPA_mis", "SPA_mis_split"):
             rows = [summary(scores("core", condition, "random", arm, b, metric).values()) for b in grid]
-            line(axes_a[k], x, rows, ARM_COLOUR[arm], band=arm in ("SPA_equal", "SPA_mis"),
+            line(axes_a[k], x, rows, ARM_COLOUR[arm], band=arm == "SPA_equal",
                  style="--" if arm == "SPA_mis_split" else "-")
             lo_all += [r[2] for r in rows]
             hi_all += [r[3] for r in rows]
@@ -180,7 +189,7 @@ def weighting_by_function(out, panels):
         axes_a[k].set_ylim(np.floor(min(lo_all)) - 0.5, np.ceil(max(hi_all)) + 0.5)
         axes_a[k].set_title(TITLES[condition], fontsize=8.5)
         axes_a[k].set_ylabel(f"{label} (%)", fontsize=7.5)
-        x_axis(axes_a[k])
+        x_axis(axes_a[k], grid=grid, pool_size=pool(condition))
         # (b) and (c) at the 10% budget
         b10 = [b for b in grid if round(100 * b / pool(condition)) == 10][0]
         for i, function in enumerate(FUNCTIONS):
@@ -198,24 +207,27 @@ def weighting_by_function(out, panels):
             ess = field("core", condition, function, "SPA_mis", b10, "ess_share")
             ratio = [alpha[s] / beta[s] for s in alpha]
             n, m, lo, hi = summary(ratio)
-            axes_c[k].plot([min(ratio), max(ratio)], [ypos[i]] * 2, color=ARM_COLOUR["SPA_mis"], linewidth=1.2)
+            axes_c[k].plot([lo, hi], [ypos[i]] * 2, color=ARM_COLOUR["SPA_mis"], linewidth=1.2)
             axes_c[k].plot(m, ypos[i], marker="o", markersize=3.4, color=ARM_COLOUR["SPA_mis"])
             e = summary(100 * v for v in ess.values())
             axes_c[k].text(1.02, ypos[i], f"{e[1]:.0f}%", transform=axes_c[k].get_yaxis_transform(),
                            va="center", fontsize=6.8, color="#333333")
             out.append(dict(panel="c", condition=condition, metric="alpha/beta", method=function,
-                            quantity="SPA_mis alpha over beta (mean, seed min-max)", budget=b10, n=n, mean=m,
-                            low=min(ratio), high=max(ratio)))
+                            quantity="SPA_mis alpha over beta (mean, 95% t interval)", budget=b10, n=n, mean=m,
+                            low=lo, high=hi))
             out.append(dict(panel="c", condition=condition, metric="ess_share", method=function,
                             quantity="SPA_mis ESS share of the update set (%)", budget=b10, n=e[0], mean=e[1],
                             low=e[2], high=e[3]))
         axes_b[k].axvline(0, color=REF, linewidth=0.8)
         wide = len(panels) <= 2
-        axes_b[k].set_title(f"{label}, {b10} labels: minus Equal (pp)" if wide else f"{TITLES[condition]}: minus Equal (pp)",
-                            fontsize=7.5 if wide else 6.8)
+        head = f"{SHORT_TITLE[condition]}, {b10} labels"
+        axes_b[k].set_title(head, fontsize=7.5 if wide else 6.8)
         axes_c[k].axvline(1, color=REF, linewidth=0.8, linestyle=":")
-        axes_c[k].set_title(r"MIS share $\alpha/\beta$; ESS share at right" if wide else r"$\alpha/\beta$; ESS share at right",
-                            fontsize=7.5 if wide else 6.8)
+        axes_c[k].set_title(head, fontsize=7.5 if wide else 6.8)
+        axes_c[k].text(1.02, 1.0, "ESS", transform=axes_c[k].transAxes, ha="left", va="bottom",
+                       fontsize=6.8, fontweight="bold", color="#333333")
+        axes_c[k].set_xlabel(r"$\alpha/\beta$ of MIS (log scale)" if wide else r"$\alpha/\beta$", fontsize=7)
+        axes_b[k].set_xlabel(f"{label} minus Equal (pp)" if wide else "minus Equal (pp)", fontsize=7)
         axes_c[k].set_xscale("log")
         axes_c[k].set_xticks([0.5, 1, 2, 4])
         axes_c[k].set_xticklabels(["0.5", "1", "2", "4"])
@@ -225,26 +237,36 @@ def weighting_by_function(out, panels):
             ax.set_yticklabels([SHORT[f] for f in FUNCTIONS], fontsize=7)
             ax.grid(axis="y", visible=False)
     top.suptitle("(a) Random acquisition under each weighting rule", fontsize=8.2, x=0.01, ha="left")
-    middle.suptitle("(b) Each acquisition function at the 10% budget, paired within seed", fontsize=8.2,
-                    x=0.01, ha="left")
-    bottom.suptitle("(c) MIS at the same budget: acquired weight share over count share and ESS share",
+    middle.suptitle("(b) Each acquisition function at 10% of the pool: weighting rule minus Equal on the same batch",
                     fontsize=8.2, x=0.01, ha="left")
+    bottom.suptitle(r"(c) MIS at the same budget: acquired weight share over count share, and ESS share of the update set",
+                    fontsize=8.2, x=0.01, ha="left")
+    bottom.legend([Line2D([], [], color=ARM_COLOUR["SPA_mis"], marker="o", markersize=3.4),
+                   Line2D([], [], color=REF, linestyle=":", linewidth=0.8)],
+                  [r"MIS $\alpha/\beta$, mean and 95% interval", r"$\alpha/\beta=1$: share equals count share (Equal)"],
+                  loc="outside lower center", ncol=2, frameon=False, fontsize=7)
     for ax in axes_a:
-        ax.set_xlabel("Labelling budget: % of target pool" if len(panels) <= 2 else "Budget: % of pool", fontsize=7)
-    handles = [Line2D([], [], color=ARM_COLOUR[a], marker="o", markersize=3, linestyle="--" if a == "SPA_mis_split" else "-")
-               for a in ("SPA_equal", "SPA_iw", "SPA_mis", "SPA_mis_split")]
-    handles += [Line2D([], [], color=ARM_COLOUR["SPA_mis"], marker="o", linestyle="", markersize=3.4),
-                Line2D([], [], color=ARM_COLOUR["SPA_mis_split"], marker="D", markerfacecolor="white",
-                       linestyle="", markersize=3.4)]
-    labels = ["Equal", "IW", "MIS", "MIS split", "(b) MIS minus Equal", "(b) MIS split minus Equal"]
-    fig.legend(handles, labels, loc="outside lower center", ncol=6, frameon=False, fontsize=7,
-               columnspacing=1.0, handletextpad=0.4)
+        ax.set_xlabel("Budget: % of pool and labels" if len(panels) <= 2 else "Budget", fontsize=7)
+    top.legend([Line2D([], [], color=ARM_COLOUR[a], marker="o", markersize=3,
+                       linestyle="--" if a == "SPA_mis_split" else "-")
+                for a in ("SPA_equal", "SPA_iw", "SPA_mis", "SPA_mis_split")],
+               ["Equal (band: 95% interval)", "IW", "MIS", "MIS split"], loc="outside lower center", ncol=4,
+               frameon=False, fontsize=7)
+    middle.legend([Line2D([], [], color=ARM_COLOUR["SPA_mis"], marker="o", markersize=3.4),
+                   Line2D([], [], color=ARM_COLOUR["SPA_mis_split"], marker="D", markerfacecolor="white",
+                          markersize=3.4)],
+                  ["MIS minus Equal (paired 95% interval)", "MIS split minus Equal (paired 95% interval)"],
+                  loc="outside lower center", ncol=2, frameon=False,
+                  fontsize=7)
     return fig
 
 
 # ----------------------------------------------------------------------------------------- Figure 7.5
 def fixed_share_absolute(out, conditions):
-    fig, axes = plt.subplots(2, len(conditions), figsize=(TEXT_WIDTH, 4.6), layout="constrained", sharex=True)
+    fig = plt.figure(figsize=(TEXT_WIDTH, 6.3), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=[2.0, 1.05])
+    axes = top.subplots(2, len(conditions), sharex=True)
+    axes_e = np.atleast_1d(bottom.subplots(1, len(conditions), sharey=True))
     arms = ["SPA_equal", "SPA_share_010", "SPA_share_025", "SPA_share_050", "SPA_share_075", "SPA_mis_split"]
     for j, condition in enumerate(conditions):
         grid = budgets("d33", condition)
@@ -261,24 +283,42 @@ def fixed_share_absolute(out, conditions):
                     line(axis, x, rows, ARM_COLOUR[arm], style="--" if arm == "SPA_mis_split" else "-",
                          band=arm == "SPA_equal", width=1.4, size=2.4)
                 for b, r in zip(grid, rows):
-                    out.append(dict(condition=condition, method=selector, quantity=arm, budget=b, n=r[0],
-                                    mean=r[1], low=r[2], high=r[3]))
+                    out.append(dict(panel="accuracy", condition=condition, method=selector, quantity=arm, budget=b,
+                                    n=r[0], mean=r[1], low=r[2], high=r[3]))
             if i == 0:
                 axis.set_title(TITLES[condition], fontsize=8.5)
-            x_axis(axis, labels=i == 1, last=60)
+            x_axis(axis, labels=i == 1, last=60, grid=grid, pool_size=pool(condition))
         axes[0, j].set_ylim(*_limits(axes[:, j]))
         axes[1, j].set_ylim(*_limits(axes[:, j]))
+        # ESS share of the SPA update set, Random batches
+        axis = axes_e[j]
+        axis.axhline(100, color=REF, linewidth=0.8, linestyle=":")
+        for arm in ["SPA_share_010", "SPA_share_025", "SPA_share_050", "SPA_share_075", "SPA_mis_split", "SPA_mis"]:
+            rows = [summary(100 * v for v in field("d33", condition, "random", arm, b, "ess_share").values())
+                    for b in grid]
+            colour = SHARE_COLOUR.get(arm, ARM_COLOUR.get(arm))
+            line(axis, x, rows, colour, style="--" if arm == "SPA_mis_split" else "-", width=1.2, size=2.2)
+            for b, r in zip(grid, rows):
+                out.append(dict(panel="ess", condition=condition, method="random", quantity=arm, budget=b, n=r[0],
+                                mean=r[1], low=r[2], high=r[3]))
+        axis.set_ylim(0, 105)
+        x_axis(axis, last=60, grid=grid, pool_size=pool(condition))
+        axis.set_xlabel("Budget: % of pool and labels", fontsize=7)
     axes[0, 0].set_ylabel("Random\ntest accuracy (%)", fontsize=7.5)
     axes[1, 0].set_ylabel("UHerding-PB\ntest accuracy (%)", fontsize=7.5)
-    for j in range(len(conditions)):
-        axes[1, j].set_xlabel("Labelling budget: % of target pool", fontsize=7)
+    axes_e[0].set_ylabel("ESS share of the\nupdate set (%)", fontsize=7.5)
+    top.suptitle("(a) Test accuracy", fontsize=8.2, x=0.01, ha="left")
+    bottom.suptitle("(b) Effective sample size of the SPA update set, Random batches (Equal and AO: 100%)",
+                    fontsize=8.2, x=0.01, ha="left")
     handles = [Line2D([], [], color=ARM_COLOUR["SPA_equal"], marker="o", markersize=3)]
     handles += [Line2D([], [], color=SHARE_COLOUR[a], marker="o", markersize=3) for a in SHARE_COLOUR]
     handles += [Line2D([], [], color=ARM_COLOUR["SPA_mis_split"], marker="o", markersize=3, linestyle="--"),
                 Line2D([], [], color=AO_REF, linestyle=":")]
-    labels = ["Equal"] + [SHARE_NAME[a] for a in SHARE_COLOUR] + ["MIS split (own share)", "AO (reference)"]
-    fig.legend(handles, labels, loc="outside lower center", ncol=7, frameon=False, fontsize=7,
+    labels = ["Equal"] + [SHARE_NAME[a] for a in SHARE_COLOUR] + ["MIS split (own share)", "AO"]
+    top.legend(handles, labels, loc="outside lower center", ncol=7, frameon=False, fontsize=7,
                columnspacing=0.9, handletextpad=0.4)
+    bottom.legend([Line2D([], [], color=ARM_COLOUR["SPA_mis"], marker="o", markersize=3)],
+                  ["MIS (other lines as in (a))"], loc="outside lower center", ncol=1, frameon=False, fontsize=7)
     return fig
 
 
@@ -324,7 +364,6 @@ def ess_table():
 
 
 def main():
-    ess_table()
     fg.apply_style()
     plt.rcParams.update({"axes.grid": True, "grid.alpha": 0.35, "grid.linewidth": 0.3})
     jobs = [("fig7_3_acquisition_absolute", acquisition_absolute, ()),

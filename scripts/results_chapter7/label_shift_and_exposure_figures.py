@@ -108,10 +108,30 @@ def f0_line(axis, value):
     axis.text(1.0, value, r" $f_0$", transform=axis.get_yaxis_transform(), va="center", fontsize=7, color="#444444")
 
 
-# --------------------------------------------------------------------------- Figure 7.7
+# --------------------------------------------------------------------------- Figure 7.7 (Appendix A.4)
 RARE = [("label_rare_2", 2), ("label_rare_5", 5), ("label_rare_10", 10)]
 METRICS = [("changed_class_recall", "Recall of the\nrare class (%)", (40, 101)),
            ("target_accuracy", "Overall test\naccuracy (%)", (80, 100))]
+FUNCTION_ORDER = ["random"] + OTHERS
+SHORT = {"random": "Random", "entropy": "Entropy", "badge": "BADGE", "clue": "CLUE",
+         "maxherding_conditioned": "MaxHerding-C", "maxherding_unconditioned": "MaxHerding-U",
+         "uherding_pool_bw": "UHerding-PB"}
+
+
+def count_axis(axis, pool, last=100, labels=True, budgets=None):
+    """Budget axis in % of the pool, with the actual label count of the labelled ticks beneath."""
+    ticks = [t for t in (1, 5, 10, 20, 40, 60, 80, 100) if t <= last]
+
+    def count(t):
+        if budgets:
+            return min(budgets, key=lambda b: abs(100 * b / pool - t))
+        return round(pool * t / 100)
+    axis.set_xscale("log")
+    axis.set_xticks(ticks)
+    axis.minorticks_off()
+    axis.set_xticklabels([f"{t}%\n{count(t):,}" if labels and t in (1, 10, last) else "" for t in ticks])
+    axis.set_xlim(0.8, last * 1.18)
+    axis.grid(axis="x", visible=False)
 
 
 def figure_7_7(out):
@@ -131,7 +151,10 @@ def figure_7_7(out):
     def f0_score(condition, metric):
         return {s: 100 * float(f0[(condition, 0, s)][metric]) for s in SEEDS}
 
-    fig, axes = plt.subplots(3, 3, figsize=(TEXT_WIDTH, 6.55), layout="constrained", sharex="col")
+    fig = plt.figure(figsize=(TEXT_WIDTH, 7.0), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=[2.15, 1.25])
+    axes = top.subplots(2, 3, sharex="col")
+    axes3 = bottom.subplots(1, 3, sharey=True)
     for j, (condition, ratio) in enumerate(RARE):
         control = condition + "_control"
         budgets = sorted({k[2] for k in scores if k[0] == condition})
@@ -149,62 +172,73 @@ def figure_7_7(out):
                     curves[(cond, regime)] = values
                     draw_curve(axis, x, [t_interval(v.values()) for v in values], colour, style, open_marker, band,
                                width, size)
-            span = limits[1] - limits[0]
             for k, b in enumerate(budgets):
                 spa, ao = curves[(condition, "source_plus_acquired")][k], curves[(condition, "acquired_only")][k]
                 m, lo, hi = t_interval(spa[s] - ao[s] for s in SEEDS)
-                out.append(dict(figure="7.7", condition=condition, metric=metric, method="random", budget=b,
+                out.append(dict(figure="A.4", condition=condition, metric=metric, method="random", budget=b,
                                 budget_percent=round(x[k], 3), quantity="SPA minus AO", mean=m, low=lo, high=hi))
-                for regime, colour, offset in [("source_plus_acquired", SPA, 0.11), ("acquired_only", AO, 0.16)]:
+                for regime in ("source_plus_acquired", "acquired_only"):
                     shifted, ctl = curves[(condition, regime)][k], curves[(control, regime)][k]
                     for name, d in [("minus f0", {s: shifted[s] - base[s] for s in SEEDS}),
                                     ("minus f0, shifted minus control",
                                      {s: (shifted[s] - base[s]) - (ctl[s] - base_ctl[s]) for s in SEEDS})]:
                         m, lo, hi = t_interval(d.values())
-                        out.append(dict(figure="7.7", condition=condition, metric=metric, method="random", budget=b,
+                        out.append(dict(figure="A.4", condition=condition, metric=metric, method="random", budget=b,
                                         budget_percent=round(x[k], 3), quantity=f"{regime} {name}", mean=m, low=lo,
                                         high=hi))
             f0_line(axis, np.mean(list(base.values())))
             axis.set_ylim(*limits)
-            budget_axis(axis, labels=False)
+            count_axis(axis, pool, labels=i == 1, budgets=budgets)
             if j == 0:
                 axis.set_ylabel(ylabel, fontsize=7.5)
             if i == 0:
-                n_test = 200 // ratio
-                axis.set_title(f"Rare class, ratio {ratio}\n({n_test} rare-class test images)", fontsize=8)
-        axis = axes[2, j]
-        axis.axhline(0, color=REF, linewidth=0.8)
-        for regime, colour, style, open_marker in [("source_plus_acquired", SPA, "-", False),
-                                                   ("acquired_only", AO, "--", True)]:
-            rows = []
-            for b in budgets[:-1]:
-                random = score(condition, "random", b, regime, "changed_class_recall")
-                per_seed = {s: np.mean([score(condition, m, b, regime, "changed_class_recall")[s] - random[s]
-                                        for m in OTHERS]) for s in SEEDS}
-                m, lo, hi = t_interval(per_seed.values())
-                rows.append((m, lo, hi))
-                out.append(dict(figure="7.7", condition=condition, metric="changed_class_recall",
-                                method="mean of 6 functions", budget=b, budget_percent=round(100 * b / pool, 3),
-                                quantity=f"{regime} minus random", mean=m, low=lo, high=hi))
-            draw_curve(axis, x[:-1], rows, colour, style, open_marker)
-        axis.set_ylim(-55, 15)
-        budget_axis(axis)
-    axes[2, 0].set_ylabel("Rare-class recall:\nmean of 6 functions\nminus Random (pp)", fontsize=7.5)
-    axes[2, 1].set_xlabel("Labelling budget: % of target pool", fontsize=7.5)
+                axis.set_title(f"Rare class, ratio {ratio}\n({200 // ratio} rare-class test images)", fontsize=7.8)
+        # bottom row: rare-class recall under AO for every acquisition function (absolute)
+        axis = axes3[j]
+        grid = budgets[:-1]
+        for function in FUNCTION_ORDER:
+            rows = [t_interval(score(condition, function, b, "acquired_only", "changed_class_recall").values())
+                    for b in grid]
+            draw_curve(axis, x[:-1], rows, fg.ACQUISITION[function], "-", False, band=function == "random",
+                       width=1.6 if function == "random" else 1.1, size=2.6 if function == "random" else 2.0)
+            for b, r in zip(grid, rows):
+                out.append(dict(figure="A.4", condition=condition, metric="changed_class_recall", method=function,
+                                budget=b, budget_percent=round(100 * b / pool, 3), quantity="acquired_only level",
+                                mean=r[0], low=r[1], high=r[2]))
+            if function != "random":  # paired difference from Random, recorded for the text
+                for b in grid:
+                    a, r = score(condition, function, b, "acquired_only", "changed_class_recall"), \
+                        score(condition, "random", b, "acquired_only", "changed_class_recall")
+                    m, lo, hi = t_interval(a[s] - r[s] for s in SEEDS)
+                    out.append(dict(figure="A.4", condition=condition, metric="changed_class_recall", method=function,
+                                    budget=b, budget_percent=round(100 * b / pool, 3),
+                                    quantity="acquired_only minus random", mean=m, low=lo, high=hi))
+        f0_line(axis, np.mean(list(f0_score(condition, "changed_class_recall").values())))
+        axis.set_ylim(20, 101)
+        count_axis(axis, pool, last=80, budgets=budgets)
+        axis.set_xlabel("Budget: % of pool and labels", fontsize=7)
+    axes3[0].set_ylabel("Rare-class recall\nunder AO (%)", fontsize=7.5)
+    top.suptitle("(a) Random acquisition under SPA and AO, with the balanced control of the same size",
+                 fontsize=8.2, x=0.01, ha="left")
+    bottom.suptitle("(b) All acquisition functions under AO", fontsize=8.2, x=0.01, ha="left")
     handles = [Line2D([], [], color=SPA, marker="o", markersize=3),
                Line2D([], [], color=AO, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
                Line2D([], [], color=CTL_SPA, linewidth=0.9),
                Line2D([], [], color=CTL_AO, linestyle="--", linewidth=0.9),
                Line2D([], [], color=REF, linestyle=":")]
-    labels = ["SPA (Random in rows 1–2)", "AO", "SPA, equal-class control", "AO, equal-class control",
-              r"no-update model $f_0$"]
-    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=7,
+    labels = ["SPA", "AO", "SPA, balanced control", "AO, balanced control", r"no-update model $f_0$"]
+    top.legend(handles, labels, loc="outside lower center", ncol=5, frameon=False, fontsize=7,
                columnspacing=1.0, handletextpad=0.4)
+    handles = [Line2D([], [], color=fg.ACQUISITION[f], marker="o", markersize=3,
+                      linewidth=1.6 if f == "random" else 1.1) for f in FUNCTION_ORDER]
+    bottom.legend(handles, [SHORT[f] for f in FUNCTION_ORDER], loc="outside lower center", ncol=7, frameon=False,
+                  fontsize=6.8, columnspacing=0.8, handletextpad=0.3)
     return fig
 
 
-# --------------------------------------------------------------------------- Figure 7.8
+# --------------------------------------------------------------------------- Figure 7.2 (source exposure)
 FUNCTIONS = ["random"] + OTHERS
+LEVEL_COLOUR = {0: "#A1D99B", 10: "#41AB5D", 20: "#006D2C"}
 
 
 def figure_7_8(out):
@@ -222,10 +256,9 @@ def figure_7_8(out):
         method = "shared_full_pool" if budget == 2500 else method
         return {s: 100 * float(scores[(level, method, budget, regime, arm, s)]["target_accuracy"]) for s in SEEDS}
 
-    fig = plt.figure(figsize=(TEXT_WIDTH, 5.2), layout="constrained")
-    top, bottom = fig.subfigures(2, 1, height_ratios=[1, 1.02])
-    top.suptitle(r"(a) Random acquisition, $\rho=1$, with $n_{\mathrm{exp}}$ source images per unseen fine type." "\n"
-                 r"Each level has its own source training, validation and $f_0$",
+    fig = plt.figure(figsize=(TEXT_WIDTH, 5.4), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=[1, 1])
+    top.suptitle(r"(a) Test accuracy, Random acquisition, with $n_{\mathrm{exp}}$ source images per unseen fine type",
                  fontsize=8.2, x=0.01, ha="left")
     axes = top.subplots(1, 3, sharey=True)
     for axis, level in zip(axes, (0, 10, 20)):
@@ -235,26 +268,27 @@ def figure_7_8(out):
         draw_curve(axis, x, [t_interval(v.values()) for v in ao], AO, "--", True)
         base = {s: 100 * float(f0[("input_rho_1", level, s)]["target_accuracy"]) for s in SEEDS}
         f0_line(axis, np.mean(list(base.values())))
-        out.append(dict(figure="7.8", panel="a", exposure=level, budget=0, quantity="f0 accuracy",
+        out.append(dict(figure="7.2", panel="a", exposure=level, budget=0, quantity="f0 accuracy",
                         **dict(zip(("mean", "low", "high"), t_interval(base.values())))))
-        for b, xi, s_, a_ in zip(budgets, x, spa, ao):
+        for b, s_, a_ in zip(budgets, spa, ao):
             for name, v in [("SPA accuracy", s_), ("AO accuracy", a_)]:
-                out.append(dict(figure="7.8", panel="a", exposure=level, budget=b, quantity=name,
+                out.append(dict(figure="7.2", panel="a", exposure=level, budget=b, quantity=name,
                                 **dict(zip(("mean", "low", "high"), t_interval(v.values())))))
-            m, lo, hi = t_interval(s_[s] - a_[s] for s in SEEDS)
-            out.append(dict(figure="7.8", panel="a", exposure=level, budget=b, quantity="SPA minus AO", mean=m,
-                            low=lo, high=hi))
         axis.set_ylim(60, 95)
-        budget_axis(axis)
+        count_axis(axis, 2500)
         axis.set_title(rf"$n_{{\mathrm{{exp}}}}={level}$", fontsize=7.8)
     axes[0].set_ylabel("Test accuracy (%)", fontsize=7.5)
+    top.legend([Line2D([], [], color=SPA, marker="o", markersize=3),
+                Line2D([], [], color=AO, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
+                Line2D([], [], color=REF, linestyle=":")],
+               ["SPA", "AO", r"$f_0$ of that level"], loc="outside lower center", ncol=3, frameon=False, fontsize=7)
 
-    bottom.suptitle(r"(b) Change of each contrast from $n_{\mathrm{exp}}=0$, mean of the seven acquisition functions within seed",
+    bottom.suptitle("(b) The two gaps at each exposure level, Random acquisition, paired within seed",
                     fontsize=8.2, x=0.01, ha="left")
     panels = bottom.subplots(1, 2)
-    contrasts = [("SPA minus AO", ("source_plus_acquired", "equal"), ("acquired_only", "equal"), (-3, 6)),
-                 ("MIS split minus Equal (SPA)", ("source_plus_acquired", "mis_split"), ("source_plus_acquired", "equal"),
-                  (-1.5, 1))]
+    contrasts = [("SPA minus AO (pp)", ("source_plus_acquired", "equal"), ("acquired_only", "equal"), (-8, 8)),
+                 ("MIS split minus Equal under SPA (pp)", ("source_plus_acquired", "mis_split"),
+                  ("source_plus_acquired", "equal"), (-2, 3))]
 
     def function_mean(level, budget, first, second):
         methods = FUNCTIONS if budget < 2500 else ["shared_full_pool"]
@@ -263,31 +297,60 @@ def figure_7_8(out):
 
     for axis, (name, first, second, limits) in zip(panels, contrasts):
         axis.axhline(0, color=REF, linewidth=0.8)
-        for level in (10, 20):
+        for level in (0, 10, 20):
             rows = []
+            for b in budgets:
+                a, c = acc(level, "random", b, *first), acc(level, "random", b, *second)
+                m, lo, hi = t_interval(a[s] - c[s] for s in SEEDS)
+                rows.append((m, lo, hi))
+                out.append(dict(figure="7.2", panel="b", exposure=level, budget=b, quantity=f"{name}, Random",
+                                mean=m, low=lo, high=hi))
+            draw_curve(axis, x, rows, LEVEL_COLOUR[level], "-", False)
+        for level in (10, 20):  # planned exposure contrast: change from n_exp = 0, mean of seven functions
             for b in budgets:
                 now, ref = function_mean(level, b, first, second), function_mean(0, b, first, second)
                 m, lo, hi = t_interval(now[s] - ref[s] for s in SEEDS)
-                rows.append((m, lo, hi))
-                out.append(dict(figure="7.8", panel="b", exposure=level, budget=b,
+                out.append(dict(figure="7.2", panel="table", exposure=level, budget=b,
                                 quantity=f"{name}, mean of 7 functions, minus n_exp=0", mean=m, low=lo, high=hi))
-            draw_curve(axis, x, rows, EXPOSURE[level], "-", False)
         axis.set_ylim(*limits)
-        budget_axis(axis)
-        axis.set_ylabel(r"Change from $n_{\mathrm{exp}}=0$ (pp)", fontsize=7.5)
+        count_axis(axis, 2500)
         axis.set_title(name, fontsize=7.8)
-    panels[0].set_xlabel("Labelling budget: % of target pool", fontsize=7.5)
-    panels[1].set_xlabel("Labelling budget: % of target pool", fontsize=7.5)
-    handles = [Line2D([], [], color=SPA, marker="o", markersize=3),
-               Line2D([], [], color=AO, linestyle="--", marker="o", markerfacecolor="white", markersize=3),
-               Line2D([], [], color=REF, linestyle=":"),
-               Line2D([], [], color=EXPOSURE[10], marker="o", markersize=3),
-               Line2D([], [], color=EXPOSURE[20], marker="o", markersize=3)]
-    labels = ["SPA", "AO", r"$f_0$ of that level",
-              r"(b) $n_{\mathrm{exp}}=10$, change from $0$", r"(b) $n_{\mathrm{exp}}=20$, change from $0$"]
-    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=False, fontsize=7,
-               columnspacing=1.0, handletextpad=0.4)
+        axis.set_xlabel("Budget: % of pool and labels", fontsize=7)
+    bottom.legend([Line2D([], [], color=LEVEL_COLOUR[l], marker="o", markersize=3) for l in (0, 10, 20)],
+                  [rf"$n_{{\mathrm{{exp}}}}={l}$" for l in (0, 10, 20)], loc="outside lower center", ncol=3,
+                  frameon=False, fontsize=7)
     return fig
+
+
+def exposure_table(rows):
+    """Appendix table: planned exposure contrasts (change from n_exp = 0, mean of seven functions within seed)."""
+    sel = [r for r in rows if r.get("panel") == "table"]
+    budgets = sorted({r["budget"] for r in sel})
+    lines = [r"\begin{table}[tbp]", r"\centering\scriptsize", r"\renewcommand{\arraystretch}{1.05}",
+             r"\setlength{\tabcolsep}{1.5pt}",
+             r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l " + "r " * len(budgets) + "@{}}", r"\toprule",
+             "Contrast, $n_{\\mathrm{exp}}$ & " + " & ".join(f"{round(100 * b / 2500)}\\%" for b in budgets)
+             + r" \\", r"\midrule"]
+    for name, label in [("SPA minus AO (pp)", "SPA $-$ AO"), ("MIS split minus Equal under SPA (pp)",
+                                                             "MIS split $-$ Equal")]:
+        for level in (10, 20):
+            cells = [next(r for r in sel if r["quantity"].startswith(name) and r["exposure"] == level
+                          and r["budget"] == b) for b in budgets]
+            means = []
+            for c in cells:
+                t = f"{c['mean']:+.2f}".replace("+", "{+}").replace("-", "$-$")
+                means.append(rf"\textbf{{{t}}}" if (c["low"] > 0 or c["high"] < 0) else t)
+            lines.append(f"{label}, {level} & " + " & ".join(means) + r" \\")
+            lines.append(" & " + " & ".join(rf"{{\tiny$[{c['low']:.2f}, {c['high']:.2f}]$}}" for c in cells)
+                         + r" \\[2pt]")
+    lines += [r"\bottomrule", r"\end{tabular*}",
+              r"\caption[Planned source-exposure contrasts]{Planned source-exposure contrasts at $\rho=1$: change "
+              r"from $n_{\mathrm{exp}}=0$ of SPA $-$ AO and of MIS split $-$ Equal under SPA, each averaged within "
+              r"seed over the seven acquisition functions (the full pool is one shared batch), in percentage points "
+              r"by budget as a percentage of the pool. Each exposure level has its own source training, validation "
+              r"and $f_0$. Means with nominal 95\% intervals over five seeds; bold: the interval excludes zero.}",
+              r"\label{tab:exposure_change}", r"\end{table}"]
+    return "% Generated by scripts/results_chapter7/label_shift_and_exposure_figures.py.\n" + "\n".join(lines) + "\n"
 
 
 def main():
@@ -302,6 +365,8 @@ def main():
         fig.savefig(out_dir / f"{stem}.png", dpi=300)
         plt.close(fig)
         write(rows, values)
+        if stem == "fig7_8_source_exposure":
+            (ROOT / "results/summary/results_chapter7/tableA_exposure_change.tex").write_text(exposure_table(rows))
     print("done")
 
 
