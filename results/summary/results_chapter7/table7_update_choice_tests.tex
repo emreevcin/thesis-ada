@@ -1,5 +1,5 @@
-\begin{table}[tbp]
-\centering\footnotesize
+\begin{table}[p]
+\centering\footnotesize\singlespacing
 \renewcommand{\arraystretch}{1.05}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}
@@ -8,40 +8,44 @@
 \cmidrule(lr){2-5}\cmidrule(l){6-6}
  & \multicolumn{2}{c}{Random} & \multicolumn{2}{c}{UHerding-PB} & Random \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
-Comparison & primary & secondary & primary & secondary & primary \\
+Comparison & Conf. error & Excess error & Conf. error & Excess error & Conf. error \\
 \midrule
-\multicolumn{6}{@{}l}{\emph{Mean accuracy (prespecified)}} \\
+\multicolumn{6}{@{}l}{\emph{Mean accuracy (H1a--H1c)}} \\
 H1a: rule $-$ MIS split & ${+}5.40$ & ${+}5.44$ & ${+}1.66$ & ${+}3.02$ & ${+}5.28$ \\
- & {\scriptsize$[4.53, 6.26]$} & {\scriptsize$[4.59, 6.29]$} & {\scriptsize$[1.17, 2.15]$} & {\scriptsize$[2.06, 3.97]$} & {\scriptsize$[3.77, 6.79]$} \\[2pt]
+ & {\scriptsize$[4.53, 6.26]$} & {\scriptsize$[4.59, 6.29]$} & {\scriptsize$[1.17, 2.15]$} & {\scriptsize$[2.06, 3.97]$} & {\scriptsize$[3.77, 6.79]$} \\[1pt]
 H1a: rule $-$ AO & $-0.04$ & ${+}0.00$ & $-2.57$ & $-1.22$ & $-0.07$ \\
- & {\scriptsize$[-0.38, 0.30]$} & {\scriptsize$[-0.01, 0.02]$} & {\scriptsize$[-3.81, -1.33]$} & {\scriptsize$[-2.67, 0.24]$} & {\scriptsize$[-0.28, 0.15]$} \\[2pt]
+ & {\scriptsize$[-0.38, 0.30]$} & {\scriptsize$[-0.01, 0.02]$} & {\scriptsize$[-3.81, -1.33]$} & {\scriptsize$[-2.67, 0.24]$} & {\scriptsize$[-0.28, 0.15]$} \\[1pt]
 H1b: rule $-$ MIS split & ${+}0.00$ & ${+}0.00$ & $-0.01$ & $-0.01$ & ${+}0.00$ \\
- &  &  & {\scriptsize$[-0.06, 0.05]$} & {\scriptsize$[-0.02, 0.01]$} &  \\[2pt]
+ &  &  & {\scriptsize$[-0.06, 0.05]$} & {\scriptsize$[-0.02, 0.01]$} &  \\[1pt]
+H1b: rule $-$ $\alpha=0.75$ & ${+}2.55$ & ${+}2.55$ & ${+}11.07$ & ${+}11.07$ & ${+}5.30$ \\
+ & {\scriptsize$[0.06, 5.05]$} & {\scriptsize$[0.06, 5.05]$} & {\scriptsize$[6.84, 15.31]$} & {\scriptsize$[6.78, 15.36]$} & {\scriptsize$[0.72, 9.88]$} \\[1pt]
+H1b: rule $-$ AO & ${+}1.39$ & ${+}1.39$ & ${+}5.21$ & ${+}5.21$ & ${+}1.82$ \\
+ & {\scriptsize$[-0.24, 3.01]$} & {\scriptsize$[-0.24, 3.01]$} & {\scriptsize$[2.82, 7.59]$} & {\scriptsize$[2.80, 7.61]$} & {\scriptsize$[0.45, 3.18]$} \\[1pt]
 H1c: rule $-$ Equal & ${+}2.23$ & ${+}2.25$ & ${+}0.98$ & ${+}1.49$ & ${+}2.17$ \\
- & {\scriptsize$[1.90, 2.56]$} & {\scriptsize$[1.91, 2.58]$} & {\scriptsize$[0.69, 1.27]$} & {\scriptsize$[1.02, 1.96]$} & {\scriptsize$[1.56, 2.78]$} \\[2pt]
+ & {\scriptsize$[1.90, 2.56]$} & {\scriptsize$[1.91, 2.58]$} & {\scriptsize$[0.69, 1.27]$} & {\scriptsize$[1.02, 1.96]$} & {\scriptsize$[1.56, 2.78]$} \\[1pt]
 H1c: rule $-$ MIS split & ${+}2.02$ & ${+}2.04$ & ${+}0.62$ & ${+}1.13$ & ${+}1.98$ \\
- & {\scriptsize$[1.70, 2.35]$} & {\scriptsize$[1.72, 2.36]$} & {\scriptsize$[0.41, 0.83]$} & {\scriptsize$[0.76, 1.49]$} & {\scriptsize$[1.42, 2.55]$} \\[2pt]
+ & {\scriptsize$[1.70, 2.35]$} & {\scriptsize$[1.72, 2.36]$} & {\scriptsize$[0.41, 0.83]$} & {\scriptsize$[0.76, 1.49]$} & {\scriptsize$[1.42, 2.55]$} \\[1pt]
 H1c: rule $-$ $\alpha=0.50$ & ${+}1.62$ & ${+}1.63$ & ${+}1.31$ & ${+}1.81$ & ${+}1.83$ \\
- & {\scriptsize$[1.23, 2.00]$} & {\scriptsize$[1.24, 2.03]$} & {\scriptsize$[-0.41, 3.02]$} & {\scriptsize$[0.01, 3.62]$} & {\scriptsize$[1.13, 2.52]$} \\[2pt]
+ & {\scriptsize$[1.23, 2.00]$} & {\scriptsize$[1.24, 2.03]$} & {\scriptsize$[-0.41, 3.02]$} & {\scriptsize$[0.01, 3.62]$} & {\scriptsize$[1.13, 2.52]$} \\[1pt]
 H1c: rule $-$ $\alpha=0.75$ & ${+}2.67$ & ${+}2.69$ & ${+}6.77$ & ${+}7.28$ & ${+}4.45$ \\
- & {\scriptsize$[0.92, 4.42]$} & {\scriptsize$[0.97, 4.41]$} & {\scriptsize$[4.10, 9.44]$} & {\scriptsize$[4.73, 9.83]$} & {\scriptsize$[1.48, 7.42]$} \\[2pt]
+ & {\scriptsize$[0.92, 4.42]$} & {\scriptsize$[0.97, 4.41]$} & {\scriptsize$[4.10, 9.44]$} & {\scriptsize$[4.73, 9.83]$} & {\scriptsize$[1.48, 7.42]$} \\[1pt]
 H1c: rule $-$ AO & ${+}0.85$ & ${+}0.87$ & ${+}2.29$ & ${+}2.80$ & ${+}1.11$ \\
- & {\scriptsize$[-0.26, 1.97]$} & {\scriptsize$[-0.15, 1.88]$} & {\scriptsize$[0.74, 3.84]$} & {\scriptsize$[1.37, 4.23]$} & {\scriptsize$[0.23, 1.99]$} \\[2pt]
+ & {\scriptsize$[-0.26, 1.97]$} & {\scriptsize$[-0.15, 1.88]$} & {\scriptsize$[0.74, 3.84]$} & {\scriptsize$[1.37, 4.23]$} & {\scriptsize$[0.23, 1.99]$} \\[1pt]
 \multicolumn{6}{@{}l}{\emph{Worst-condition regret (prespecified, H1c)}} \\
 Regret of the rule & ${+}0.44$ & ${+}0.44$ & ${+}1.87$ & ${+}1.02$ & ${+}0.39$ \\
- & {\scriptsize$[0.04, 0.83]$} & {\scriptsize$[0.04, 0.83]$} & {\scriptsize$[1.18, 2.57]$} & {\scriptsize$[0.44, 1.60]$} & {\scriptsize$[0.25, 0.53]$} \\[2pt]
+ & {\scriptsize$[0.04, 0.83]$} & {\scriptsize$[0.04, 0.83]$} & {\scriptsize$[1.18, 2.57]$} & {\scriptsize$[0.44, 1.60]$} & {\scriptsize$[0.25, 0.53]$} \\[1pt]
 Rule $-$ Equal & $-4.99$ & $-4.99$ & $-1.60$ & $-2.45$ & $-4.80$ \\
- & {\scriptsize$[-5.81, -4.17]$} & {\scriptsize$[-5.81, -4.17]$} & {\scriptsize$[-2.44, -0.75]$} & {\scriptsize$[-3.92, -0.98]$} & {\scriptsize$[-7.73, -1.86]$} \\[2pt]
+ & {\scriptsize$[-5.81, -4.17]$} & {\scriptsize$[-5.81, -4.17]$} & {\scriptsize$[-2.44, -0.75]$} & {\scriptsize$[-3.92, -0.98]$} & {\scriptsize$[-7.73, -1.86]$} \\[1pt]
 Rule $-$ MIS split & $-5.01$ & $-5.01$ & $-0.65$ & $-1.50$ & $-4.76$ \\
- & {\scriptsize$[-5.86, -4.16]$} & {\scriptsize$[-5.86, -4.16]$} & {\scriptsize$[-1.93, 0.64]$} & {\scriptsize$[-3.28, 0.28]$} & {\scriptsize$[-7.62, -1.89]$} \\[2pt]
+ & {\scriptsize$[-5.86, -4.16]$} & {\scriptsize$[-5.86, -4.16]$} & {\scriptsize$[-1.93, 0.64]$} & {\scriptsize$[-3.28, 0.28]$} & {\scriptsize$[-7.62, -1.89]$} \\[1pt]
 Rule $-$ $\alpha=0.50$ & $-4.10$ & $-4.10$ & $-2.51$ & $-3.37$ & $-4.41$ \\
- & {\scriptsize$[-5.09, -3.12]$} & {\scriptsize$[-5.09, -3.12]$} & {\scriptsize$[-8.58, 3.55]$} & {\scriptsize$[-9.76, 3.03]$} & {\scriptsize$[-6.75, -2.07]$} \\[2pt]
+ & {\scriptsize$[-5.09, -3.12]$} & {\scriptsize$[-5.09, -3.12]$} & {\scriptsize$[-8.58, 3.55]$} & {\scriptsize$[-9.76, 3.03]$} & {\scriptsize$[-6.75, -2.07]$} \\[1pt]
 Rule $-$ $\alpha=0.75$ & $-5.30$ & $-5.30$ & $-11.01$ & $-11.86$ & $-10.72$ \\
- & {\scriptsize$[-10.34, -0.27]$} & {\scriptsize$[-10.34, -0.27]$} & {\scriptsize$[-14.61, -7.41]$} & {\scriptsize$[-15.69, -8.04]$} & {\scriptsize$[-17.94, -3.50]$} \\[2pt]
+ & {\scriptsize$[-10.34, -0.27]$} & {\scriptsize$[-10.34, -0.27]$} & {\scriptsize$[-14.61, -7.41]$} & {\scriptsize$[-15.69, -8.04]$} & {\scriptsize$[-17.94, -3.50]$} \\[1pt]
 Rule $-$ AO & $-2.02$ & $-2.02$ & $-3.88$ & $-4.73$ & $-2.36$ \\
- & {\scriptsize$[-4.23, 0.18]$} & {\scriptsize$[-4.23, 0.18]$} & {\scriptsize$[-7.30, -0.47]$} & {\scriptsize$[-8.18, -1.29]$} & {\scriptsize$[-4.43, -0.28]$} \\[2pt]
+ & {\scriptsize$[-4.23, 0.18]$} & {\scriptsize$[-4.23, 0.18]$} & {\scriptsize$[-7.30, -0.47]$} & {\scriptsize$[-8.18, -1.29]$} & {\scriptsize$[-4.43, -0.28]$} \\[1pt]
 \bottomrule
 \end{tabularx}
-\caption[Prespecified tests of the update-choice rules]{Prespecified tests of the update-choice rules: mean accuracy differences and worst-condition regret. ``Primary'' and ``secondary'' are the confident-error and excess-error rules. H1a averages the label swap and $\rho=1$ at 5--20\%; H1b averages $\rho=0$, the common label shift and every 1\% budget, where the guard keeps MIS split; H1c averages all 16 condition--budget cells; the regret of an action is, for each seed, its largest shortfall over the four conditions from the best fixed arm of that seed and condition, with budgets averaged, and negative differences favour the rule. Only the primary rule with Random tests the prespecified hypotheses; the other second-block columns are secondary. The core-block column applies the rules retrospectively to runs whose outcomes were known when the rules were designed and is a consistency check only. Means in percentage points with nominal 95\% intervals over five seeds; a difference that is zero in every seed is shown without an interval.}
+\caption[Prespecified tests of the update-choice rules]{Paired accuracy and regret in percentage points. H1a averages the label swap and $\rho=1$ at 5--20\%; H1b averages $\rho=0$, the common label shift and all 1\% cells; H1c averages all 16 cells. Negative regret differences favour the rule (definition in \cref{sec:update_choice_design}). Prespecified inference uses only the confident-error rule with Random on the second block. Other second-block columns are secondary, and the core-block column is retrospective. Pointwise 95\% intervals over five seeds. Exact zeros across seeds are shown without an interval.}
 \label{tab:update_choice_tests}
 \end{table}

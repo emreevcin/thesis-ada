@@ -1,0 +1,17 @@
+budget,metric,n,mean,low,high
+25,seen_accuracy,5,8.08,3.2428,12.9172
+125,seen_accuracy,5,3.78,2.3907,5.1693
+250,seen_accuracy,5,3.1,1.8677,4.3323
+500,seen_accuracy,5,2.72,2.3333,3.1067
+1000,seen_accuracy,5,3.22,2.5665,3.8735
+1500,seen_accuracy,5,2.5,1.0925,3.9075
+2000,seen_accuracy,5,1.86,0.7132,3.0068
+2500,seen_accuracy,5,1.48,0.5533,2.4067
+25,unseen_accuracy,5,1.4933,-2.3147,5.3014
+125,unseen_accuracy,5,-2.8267,-5.7419,0.0886
+250,unseen_accuracy,5,-3.4,-4.2047,-2.5953
+500,unseen_accuracy,5,-3.8667,-5.9278,-1.8055
+1000,unseen_accuracy,5,-2.8,-4.0676,-1.5324
+1500,unseen_accuracy,5,-2.9067,-4.1042,-1.7091
+2000,unseen_accuracy,5,-2.28,-3.0727,-1.4873
+2500,unseen_accuracy,5,-2.2933,-3.2668,-1.3199

@@ -179,6 +179,8 @@ def table_b():
         out = {"H1a: rule minus MIS split": mean_diff(h1a, arm(f"{SPA}:mis_split")),
                "H1a: rule minus AO": mean_diff(h1a, arm(f"{AO}:equal")),
                "H1b: rule minus MIS split": mean_diff(h1b, arm(f"{SPA}:mis_split"))}
+        for a in (f"{SPA}:share_075", f"{AO}:equal"):
+            out[f"H1b: rule minus {ARM_NAMES[a]}"] = mean_diff(h1b, arm(a))
         for a in ARMS:
             out[f"H1c mean: rule minus {ARM_NAMES[a]}"] = mean_diff(all16, arm(a))
         # worst-condition regret against the best fixed arm of the same seed and condition (Ch6, H1c)
@@ -240,6 +242,8 @@ def verify(rq1, rq2, b_rows):
     mapping = {"H1a: rule minus MIS split": ("H1a_drift_5_20", f"{SPA}:mis_split"),
                "H1a: rule minus AO": ("H1a_drift_5_20", f"{AO}:equal"),
                "H1b: rule minus MIS split": ("H1b_benign_or_1pct", f"{SPA}:mis_split")}
+    for a in (f"{SPA}:share_075", f"{AO}:equal"):
+        mapping[f"H1b: rule minus {ARM_NAMES[a]}"] = ("H1b_benign_or_1pct", a)
     for a in ARMS[1:]:
         mapping[f"H1c mean: rule minus {ARM_NAMES[a]}"] = ("H1c_all_16_cells", a)
     for split in ("primary", "replication"):
@@ -309,8 +313,8 @@ def write_csv(rows, name, interval_keys):
         writer.writerows(flat)
 
 
-def tex_table(head, body_rows, columns, caption, label, short, size=r"\small"):
-    lines = [r"\begin{table}[tbp]", rf"\centering{size}", r"\renewcommand{\arraystretch}{1.05}",
+def tex_table(head, body_rows, columns, caption, label, short, size=r"\small", placement="tbp"):
+    lines = [rf"\begin{{table}}[{placement}]", rf"\centering{size}", r"\renewcommand{\arraystretch}{1.05}",
              r"\setlength{\tabcolsep}{4pt}",
              rf"\begin{{tabularx}}{{\textwidth}}{{@{{}}Y {columns}@{{}}}}", r"\toprule", *head, r"\midrule",
              *body_rows, r"\bottomrule", r"\end{tabularx}", rf"\caption[{short}]{{{caption}}}", rf"\label{{{label}}}",
@@ -318,14 +322,14 @@ def tex_table(head, body_rows, columns, caption, label, short, size=r"\small"):
     return "\n".join(lines)
 
 
-def pair_lines(label, cells):
+def pair_lines(label, cells, spacing="2pt"):
     """Two table lines: means, then intervals in a smaller font."""
     # a cell is a (mean, low, high) tuple, a plain string, or a [main, second-line] list of strings
     means = " & ".join(tex_number(c[0]) if isinstance(c, tuple) else c[0] if isinstance(c, list) else c
                        for c in cells)
     intervals = " & ".join(tex_interval(c[1], c[2]) if isinstance(c, tuple) and c[1] != c[2] else
                            rf"{{\scriptsize {c[1]}}}" if isinstance(c, list) else "" for c in cells)
-    return [rf"{label} & {means} \\", rf" & {intervals} \\[2pt]"]
+    return [rf"{label} & {means} \\", rf" & {intervals} \\[{spacing}]"]
 
 
 def inline_line(label, cells):
@@ -394,43 +398,37 @@ def write_tables(rq1, rq2, b_rows):
     index = {(r["split"], r["method"], r["rule"], r["quantity"]): (r["mean"], r["low"], r["high"]) for r in b_rows}
     tables = [
         ("table7_update_choice_tests.tex", "tab:update_choice_tests", "Prespecified tests of the update-choice rules",
-         [("Mean accuracy (prespecified)", [
+         [("Mean accuracy (H1a--H1c)", [
              ("H1a: rule $-$ MIS split", "H1a: rule minus MIS split"),
              ("H1a: rule $-$ AO", "H1a: rule minus AO"),
-             ("H1b: rule $-$ MIS split", "H1b: rule minus MIS split")] +
+             ("H1b: rule $-$ MIS split", "H1b: rule minus MIS split"),
+             ("H1b: rule $-$ $\\alpha=0.75$", "H1b: rule minus " + ARM_NAMES[f"{SPA}:share_075"]),
+             ("H1b: rule $-$ AO", "H1b: rule minus AO")] +
              [(f"H1c: rule $-$ {ARM_NAMES[a]}", f"H1c mean: rule minus {ARM_NAMES[a]}") for a in ARMS]),
           ("Worst-condition regret (prespecified, H1c)", [
              ("Regret of the rule", "H1c regret: rule")] +
              [(f"Rule $-$ {ARM_NAMES[a]}", f"H1c regret: rule minus {ARM_NAMES[a]}") for a in ARMS])],
-         r"Prespecified tests of the update-choice rules: mean accuracy differences and worst-condition regret. "
-         r"``Primary'' and ``secondary'' "
-         r"are the confident-error and excess-error rules. H1a averages the label swap and $\rho=1$ at 5--20\%; "
-         r"H1b averages $\rho=0$, the common label shift and every 1\% budget, where the guard keeps MIS split; "
-         r"H1c averages all 16 condition--budget cells; the regret of an action is, for each seed, its largest "
-         r"shortfall over the four conditions from the best fixed arm of that seed and condition, with budgets "
-         r"averaged, and negative differences favour the rule. Only the primary rule with Random tests the prespecified "
-         r"hypotheses; the other second-block columns are secondary. The core-block column applies the rules "
-         r"retrospectively to runs whose outcomes were known when the rules were designed and is a consistency "
-         r"check only. Means in percentage points with nominal 95\% intervals over five seeds; a difference that "
-         r"is zero in every seed is shown without an interval."),
+         r"Paired accuracy and regret in percentage points. H1a averages the label swap and $\rho=1$ at 5--20\%; "
+         r"H1b averages $\rho=0$, the common label shift and all 1\% cells; H1c averages all 16 cells. "
+         r"Negative regret differences favour the rule (definition in \cref{sec:update_choice_design}). "
+         r"Prespecified inference uses only the confident-error rule with Random on the second block. "
+         r"Other second-block columns are secondary, and the core-block column is retrospective. "
+         r"Pointwise 95\% intervals over five seeds. Exact zeros across seeds are shown without an interval."),
         ("table7_update_choice_exploratory.tex", "tab:update_choice_exploratory",
          "Exploratory comparisons of the update-choice rules",
          [("Input-identical pair, $B\\ge B_{\\min}$ (exploratory)", [
               ("Rule $-$ AO over the pair", "Pair: rule minus AO")]),
           ("Budget-only rule (post hoc)", [
               ("Rule $-$ budget-only rule", "Budget-only rule: rule minus it, all 16 cells")])],
-         r"Exploratory comparisons of the update-choice rules, with the columns of "
-         r"\cref{tab:update_choice_tests}. The input-identical pair (no shift and label swap) uses the budgets at "
-         r"which the guard permits a switch; a rule that ignores the labels must act identically in both "
-                  r"conditions. The budget-only rule is compared over all 16 cells; it selects MIS split below $B_{\min}$ and AO otherwise; it was defined "
-         r"after the second block was scored. Means in percentage points with nominal 95\% intervals over five "
-         r"seeds."),
+         r"The input-identical pair averages the label swap and its original-label control where $B\ge B_{\min}$. "
+         r"The budget-only comparator was defined after scoring and evaluated over all 16 cells. "
+         r"Columns and paired 95\% intervals are as in \cref{tab:update_choice_tests}."),
     ]
     head = [r" & \multicolumn{4}{c}{Second block} & Core block \\",
             r"\cmidrule(lr){2-5}\cmidrule(l){6-6}",
             r" & \multicolumn{2}{c}{Random} & \multicolumn{2}{c}{UHerding-PB} & Random \\",
             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}",
-            r"Comparison & primary & secondary & primary & secondary & primary \\"]
+            r"Comparison & Conf. error & Excess error & Conf. error & Excess error & Conf. error \\"]
     update_choice = []
     for name, label, short, groups, caption in tables:
         body = []
@@ -438,8 +436,9 @@ def write_tables(rq1, rq2, b_rows):
             body.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
             for row_label, quantity in items:
                 cells = [index[(split, method, rule, quantity)] for split, method, rule in COLUMNS]
-                body += pair_lines(row_label, [tuple(float(x) for x in c) for c in cells])
-        update_choice.append((name, tex_table(head, body, "r r r r r", caption, label, short, size=r"\footnotesize")))
+                body += pair_lines(row_label, [tuple(float(x) for x in c) for c in cells], spacing="1pt")
+        update_choice.append((name, tex_table(head, body, "r r r r r", caption, label, short,
+                                               size=r"\footnotesize\singlespacing", placement="p")))
     # Compact main-text table: the four comparisons that carry the findings of Section 7.5.
     main_rows = [("Rule $-$ MIS split, label swap and $\\rho=1$ at 5--20\\%", "H1a: rule minus MIS split"),
                  ("Rule $-$ AO, the same cells", "H1a: rule minus AO"),

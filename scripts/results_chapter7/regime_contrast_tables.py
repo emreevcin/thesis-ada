@@ -2,13 +2,14 @@
 
 Table A (per budget): for each core condition (zero exposure) and each budget, including the full pool,
     Delta_s = acc(Random, SPA Equal) - acc(Random, AO), paired within seed,
-plus the accuracy of the no-update model f0 averaged over seeds.
+plus the accuracy of the no-update model f0 averaged over seeds and paired update-minus-f0 contrasts at 1%.
 Table B (label shift): for each label-shift condition, Delta_s averaged within seed over the budgets below the
 full pool, and the same average minus that of its balanced control of equal size.
 
 Means with nominal 95 % Student-t intervals over five seeds (Section 6.4.3). Reads the canonical read-only score
 database through the shared loader of the independent reassessment. Writes
-results/summary/results_chapter7/tableA_regime_{by_budget,label_shift}.{csv,tex}.
+results/summary/results_chapter7/tableA_regime_{by_budget,label_shift}.{csv,tex}
+and tableA_regime_vs_f0_at_one_percent.csv.
 Run from the repository root:  python scripts/results_chapter7/regime_contrast_tables.py
 """
 import sys
@@ -53,6 +54,20 @@ def by_budget(p, f0):
     return pd.DataFrame(rows)
 
 
+def smallest_budget_vs_f0(p, f0):
+    rows = []
+    for cond, _ in CORE:
+        g = p[p.trained_condition == cond]
+        updates = g[g.label_budget == g.label_budget.min()].set_index("seed")
+        baseline = f0[(f0.source_exposure_k == 0) & (f0.evaluated_condition == cond)].set_index("seed")
+        paired = updates.join(baseline[["target_accuracy"]], how="inner", validate="one_to_one")
+        assert len(paired) == len(updates) == len(baseline) == 5, cond
+        for arm in ("AO", "SPA_equal"):
+            rows.append(dict(condition=cond, budget=int(updates.label_budget.iloc[0]), arm=arm,
+                             **summary(100 * (paired[arm] - paired.target_accuracy))))
+    return pd.DataFrame(rows)
+
+
 def label_shift(p):
     below = p[p.label_budget < p.pool_size]
     avg = below.groupby(["trained_condition", "seed"]).delta.mean()
@@ -74,7 +89,7 @@ def cell(m, lo, hi):
     return (f"\\textbf{{{num(m)}}}" if bold else num(m)), f"{{\\scriptsize$[{lo:.2f}, {hi:.2f}]$}}"
 
 
-def tex_by_budget(df):
+def tex_by_budget(df, vs_f0):
     pcts = sorted(x for x in df.pct.unique() if x > 0)
     lines = [r"\begin{table}[tbp]", r"\centering\scriptsize", r"\renewcommand{\arraystretch}{1.05}",
              r"\setlength{\tabcolsep}{1.5pt}",
@@ -89,14 +104,25 @@ def tex_by_budget(df):
             cis.append(c.replace(r"\scriptsize", r"\tiny"))  # eight interval columns must fit the text width
         lines.append(f"{name} & " + " & ".join(means) + r" \\")
         lines.append(f"{{\\scriptsize $f_0$: {g.loc[-1, 'mean']:.1f}\\%}} & " + " & ".join(cis) + r" \\[2pt]")
+    lines += [
+        r"\bottomrule", r"\end{tabular*}", r"\par\medskip",
+        r"\begin{tabular*}{0.77\textwidth}{@{\extracolsep{\fill}}l r r@{}}",
+        r"\toprule",
+        r"At the 1\% budget & AO $- f_0$ & SPA $- f_0$ \\", r"\midrule",
+    ]
+    for key, name in CORE:
+        g = vs_f0[vs_f0.condition == key].set_index("arm")
+        values = [" ".join(cell(g.loc[arm, "mean"], g.loc[arm, "lo"], g.loc[arm, "hi"]))
+                  for arm in ("AO", "SPA_equal")]
+        lines.append(f"{name} & " + " & ".join(values) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular*}",
-              r"\caption[Regime contrast by budget]{SPA $-$ AO for Random acquisition and equal weights, test "
-              r"accuracy in percentage points, at every budget as a percentage of the pool (1\% is 25 labels, or 7 "
-              r"under the common label shift; at 100\% all functions acquire the whole pool), with the test accuracy "
-              r"of the no-update model $f_0$ below each condition. "
-              r"Positive values favour retaining the source examples. Class-dep.: class-dependent shift; Common, 10: "
-              r"common label shift with ratio 10. Bold: the paired nominal 95\% interval over five seeds excludes "
-              r"zero.}",
+              r"\caption[Regime and no-update contrasts by budget]{Random acquisition and equal weights. "
+              r"Top: SPA $-$ AO by budget as a percentage of the pool, with mean test accuracy of the no-update "
+              r"model $f_0$ below each condition. All functions acquire the same batch at 100\%. "
+              r"Bottom: AO and SPA against $f_0$ at 1\% (25 labels, or 7 under the common label shift). "
+              r"Contrasts are in percentage points. Class-dep. denotes class-dependent shift and Common, 10 "
+              r"the common label shift with ratio 10. Bold means the pointwise paired 95\% interval over "
+              r"five seeds excludes zero.}",
               r"\label{tab:regime_by_budget}", r"\end{table}"]
     return "\n".join(lines) + "\n"
 
@@ -124,11 +150,13 @@ if __name__ == "__main__":
     _, d, f0 = load()
     p = regime_pairs(d)
     a, b = by_budget(p, f0), label_shift(p)
+    vs_f0 = smallest_budget_vs_f0(p, f0)
     OUT.mkdir(parents=True, exist_ok=True)
     head = "% Generated by scripts/results_chapter7/regime_contrast_tables.py from the canonical test-set scores.\n"
     a.round(4).to_csv(OUT / "tableA_regime_by_budget.csv", index=False)
     b.round(4).to_csv(OUT / "tableA_regime_label_shift.csv", index=False)
-    (OUT / "tableA_regime_by_budget.tex").write_text(head + tex_by_budget(a))
+    vs_f0.round(4).to_csv(OUT / "tableA_regime_vs_f0_at_one_percent.csv", index=False)
+    (OUT / "tableA_regime_by_budget.tex").write_text(head + tex_by_budget(a, vs_f0))
     (OUT / "tableA_regime_label_shift.tex").write_text(head + tex_label_shift(b))
     print(a.round(2).to_string(index=False))
     print(b.round(2).to_string(index=False))

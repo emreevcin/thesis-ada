@@ -2,6 +2,8 @@ split,method,rule,quantity,mean,low,high
 primary,random,c80_lcb_tier,H1a: rule minus MIS split,5.395555555555553,4.530033597511229,6.2610775135998775
 primary,random,c80_lcb_tier,H1a: rule minus AO,-0.03777777777777848,-0.37790541914887893,0.302349863593322
 primary,random,c80_lcb_tier,H1b: rule minus MIS split,0.0,0.0,0.0
+primary,random,c80_lcb_tier,H1b: rule minus $\alpha=0.75$,2.5524761904761872,0.056991222886784154,5.04796115806559
+primary,random,c80_lcb_tier,H1b: rule minus AO,1.3865714285714275,-0.23520332093103558,3.0083461780738903
 primary,random,c80_lcb_tier,H1c mean: rule minus Equal,2.2292857142857128,1.8963613778378476,2.5622100507335777
 primary,random,c80_lcb_tier,H1c mean: rule minus MIS split,2.0233333333333325,1.6987625990667112,2.347904067599954
 primary,random,c80_lcb_tier,H1c mean: rule minus $\alpha=0.50$,1.6183928571428559,1.2349920632699651,2.001793651015747
@@ -19,6 +21,8 @@ primary,random,c80_lcb_tier,"Budget-only rule: rule minus it, all 16 cells",0.14
 primary,random,excess_t_lcb,H1a: rule minus MIS split,5.437777777777777,4.586809780671056,6.2887457748844975
 primary,random,excess_t_lcb,H1a: rule minus AO,0.004444444444444192,-0.007895311578656434,0.016784200467544818
 primary,random,excess_t_lcb,H1b: rule minus MIS split,0.0,0.0,0.0
+primary,random,excess_t_lcb,H1b: rule minus $\alpha=0.75$,2.5524761904761872,0.056991222886784154,5.04796115806559
+primary,random,excess_t_lcb,H1b: rule minus AO,1.3865714285714275,-0.23520332093103558,3.0083461780738903
 primary,random,excess_t_lcb,H1c mean: rule minus Equal,2.2451190476190463,1.9094438626910173,2.5807942325470754
 primary,random,excess_t_lcb,H1c mean: rule minus MIS split,2.039166666666666,1.720053667751646,2.3582796655816862
 primary,random,excess_t_lcb,H1c mean: rule minus $\alpha=0.50$,1.634226190476189,1.2422783854547805,2.0261739954975977
@@ -36,6 +40,8 @@ primary,random,excess_t_lcb,"Budget-only rule: rule minus it, all 16 cells",0.16
 primary,uherding_pool_bw,c80_lcb_tier,H1a: rule minus MIS split,1.659999999999999,1.1732194985479463,2.1467805014520516
 primary,uherding_pool_bw,c80_lcb_tier,H1a: rule minus AO,-2.57222222222222,-3.8143938958986303,-1.33005054854581
 primary,uherding_pool_bw,c80_lcb_tier,H1b: rule minus MIS split,-0.005999999999999941,-0.06397387580685863,0.05197387580685875
+primary,uherding_pool_bw,c80_lcb_tier,H1b: rule minus $\alpha=0.75$,11.071809523809524,6.83625311742911,15.307365930189938
+primary,uherding_pool_bw,c80_lcb_tier,H1b: rule minus AO,5.205809523809522,2.8195251162030273,7.592093931416017
 primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus Equal,0.9807142857142853,0.6919623082701503,1.2694662631584204
 primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus MIS split,0.6187499999999997,0.4067191704931401,0.8307808295068593
 primary,uherding_pool_bw,c80_lcb_tier,H1c mean: rule minus $\alpha=0.50$,1.305833333333332,-0.41038061923584634,3.0220472859025103
@@ -53,6 +59,8 @@ primary,uherding_pool_bw,c80_lcb_tier,"Budget-only rule: rule minus it, all 16 c
 primary,uherding_pool_bw,excess_t_lcb,H1a: rule minus MIS split,3.015555555555553,2.057032688124571,3.974078422986535
 primary,uherding_pool_bw,excess_t_lcb,H1a: rule minus AO,-1.2166666666666661,-2.671559682979571,0.2382263496462389
 primary,uherding_pool_bw,excess_t_lcb,H1b: rule minus MIS split,-0.005999999999999943,-0.022658670631186578,0.010658670631186692
+primary,uherding_pool_bw,excess_t_lcb,H1b: rule minus $\alpha=0.75$,11.071809523809522,6.780105647372849,15.363513400246195
+primary,uherding_pool_bw,excess_t_lcb,H1b: rule minus AO,5.205809523809522,2.8047456668977566,7.606873380721288
 primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus Equal,1.4890476190476183,1.0229678239907292,1.9551274141045074
 primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus MIS split,1.1270833333333325,0.7639119065168544,1.4902547601498108
 primary,uherding_pool_bw,excess_t_lcb,H1c mean: rule minus $\alpha=0.50$,1.8141666666666652,0.011504120228563952,3.6168292131047663
@@ -70,6 +78,8 @@ primary,uherding_pool_bw,excess_t_lcb,"Budget-only rule: rule minus it, all 16 c
 replication,random,c80_lcb_tier,H1a: rule minus MIS split,5.283333333333333,3.7747697707670596,6.791896895899606
 replication,random,c80_lcb_tier,H1a: rule minus AO,-0.06555555555555515,-0.28108220902355796,0.14997109791244764
 replication,random,c80_lcb_tier,H1b: rule minus MIS split,0.0,0.0,0.0
+replication,random,c80_lcb_tier,H1b: rule minus $\alpha=0.75$,5.301904761904763,0.7221847446072847,9.881624779202241
+replication,random,c80_lcb_tier,H1b: rule minus AO,1.8170476190476186,0.4513478694705082,3.182747368624729
 replication,random,c80_lcb_tier,H1c mean: rule minus Equal,2.1683928571428566,1.557396828794511,2.779388885491202
 replication,random,c80_lcb_tier,H1c mean: rule minus MIS split,1.98125,1.4155386640376473,2.5469613359623526
 replication,random,c80_lcb_tier,H1c mean: rule minus $\alpha=0.50$,1.8274404761904761,1.131344072797412,2.5235368795835402

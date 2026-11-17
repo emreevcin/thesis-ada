@@ -1,5 +1,5 @@
-\begin{table}[tbp]
-\centering\footnotesize
+\begin{table}[p]
+\centering\footnotesize\singlespacing
 \renewcommand{\arraystretch}{1.05}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}
@@ -8,16 +8,16 @@
 \cmidrule(lr){2-5}\cmidrule(l){6-6}
  & \multicolumn{2}{c}{Random} & \multicolumn{2}{c}{UHerding-PB} & Random \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
-Comparison & primary & secondary & primary & secondary & primary \\
+Comparison & Conf. error & Excess error & Conf. error & Excess error & Conf. error \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{Input-identical pair, $B\ge B_{\min}$ (exploratory)}} \\
 Rule $-$ AO over the pair & ${+}0.36$ & ${+}0.36$ & $-0.71$ & $-0.01$ & ${+}0.23$ \\
- & {\scriptsize$[0.10, 0.61]$} & {\scriptsize$[0.10, 0.61]$} & {\scriptsize$[-1.49, 0.07]$} & {\scriptsize$[-0.40, 0.38]$} & {\scriptsize$[-0.12, 0.58]$} \\[2pt]
+ & {\scriptsize$[0.10, 0.61]$} & {\scriptsize$[0.10, 0.61]$} & {\scriptsize$[-1.49, 0.07]$} & {\scriptsize$[-0.40, 0.38]$} & {\scriptsize$[-0.12, 0.58]$} \\[1pt]
 \multicolumn{6}{@{}l}{\emph{Budget-only rule (post hoc)}} \\
 Rule $-$ budget-only rule & ${+}0.15$ & ${+}0.16$ & $-0.57$ & $-0.06$ & ${+}0.17$ \\
- & {\scriptsize$[-0.27, 0.56]$} & {\scriptsize$[-0.15, 0.47]$} & {\scriptsize$[-1.09, -0.05]$} & {\scriptsize$[-0.61, 0.48]$} & {\scriptsize$[0.00, 0.35]$} \\[2pt]
+ & {\scriptsize$[-0.27, 0.56]$} & {\scriptsize$[-0.15, 0.47]$} & {\scriptsize$[-1.09, -0.05]$} & {\scriptsize$[-0.61, 0.48]$} & {\scriptsize$[0.00, 0.35]$} \\[1pt]
 \bottomrule
 \end{tabularx}
-\caption[Exploratory comparisons of the update-choice rules]{Exploratory comparisons of the update-choice rules, with the columns of \cref{tab:update_choice_tests}. The input-identical pair (no shift and label swap) uses the budgets at which the guard permits a switch; a rule that ignores the labels must act identically in both conditions. The budget-only rule is compared over all 16 cells; it selects MIS split below $B_{\min}$ and AO otherwise; it was defined after the second block was scored. Means in percentage points with nominal 95\% intervals over five seeds.}
+\caption[Exploratory comparisons of the update-choice rules]{The input-identical pair averages the label swap and its original-label control where $B\ge B_{\min}$. The budget-only comparator was defined after scoring and evaluated over all 16 cells. Columns and paired 95\% intervals are as in \cref{tab:update_choice_tests}.}
 \label{tab:update_choice_exploratory}
 \end{table}

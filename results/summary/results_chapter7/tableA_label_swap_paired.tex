@@ -2,25 +2,25 @@
 \begin{table}[tbp]
 \centering\footnotesize
 \renewcommand{\arraystretch}{1.05}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r r@{}}
 \toprule
- & Relabelled share & Relabelled acc. & Unchanged acc. & Distance \\
-Minus Random & (pp) & (pp) & (pp) & (cosine) \\
+ & Relabelled share & Relabelled acc. & Unchanged acc. & \multicolumn{2}{c}{Cosine distance} \\
+Minus Random & (pp) & (pp) & (pp) & All & $f_0$ correct \\
 \midrule
-Entropy & \textbf{{+}6.0} & \textbf{$-$19.9} & {+}1.43 & \textbf{{+}0.034} \\
- & {\scriptsize$[2.0, 10.0]$} & {\scriptsize$[-27.1, -12.7]$} & {\scriptsize$[-0.09, 2.94]$} & {\scriptsize$[0.014, 0.054]$} \\[2pt]
-BADGE & \textbf{{+}6.7} & \textbf{$-$13.7} & {+}0.55 & \textbf{{+}0.024} \\
- & {\scriptsize$[2.2, 11.2]$} & {\scriptsize$[-26.9, -0.5]$} & {\scriptsize$[-1.40, 2.50]$} & {\scriptsize$[0.003, 0.045]$} \\[2pt]
-CLUE & \textbf{{+}7.0} & \textbf{$-$16.1} & {+}0.78 & {+}0.021 \\
- & {\scriptsize$[3.7, 10.4]$} & {\scriptsize$[-25.1, -7.1]$} & {\scriptsize$[-0.61, 2.16]$} & {\scriptsize$[-0.000, 0.042]$} \\[2pt]
-MaxHerding-C & \textbf{{+}12.4} & {+}5.6 & \textbf{$-$5.80} & \textbf{$-$0.030} \\
- & {\scriptsize$[4.5, 20.3]$} & {\scriptsize$[-6.2, 17.4]$} & {\scriptsize$[-10.95, -0.65]$} & {\scriptsize$[-0.056, -0.004]$} \\[2pt]
-MaxHerding-U & \textbf{{+}8.3} & \textbf{{+}12.4} & \textbf{$-$3.27} & \textbf{$-$0.037} \\
- & {\scriptsize$[1.8, 14.9]$} & {\scriptsize$[2.8, 22.0]$} & {\scriptsize$[-5.18, -1.37]$} & {\scriptsize$[-0.058, -0.015]$} \\[2pt]
-UHerding-PB & \textbf{{+}6.9} & \textbf{$-$16.1} & {+}0.47 & \textbf{{+}0.028} \\
- & {\scriptsize$[3.1, 10.6]$} & {\scriptsize$[-26.7, -5.5]$} & {\scriptsize$[-1.63, 2.58]$} & {\scriptsize$[0.004, 0.052]$} \\[2pt]
+Entropy & \textbf{{+}6.0} & \textbf{$-$19.9} & {+}1.43 & \textbf{{+}0.034} & \textbf{{+}0.058} \\
+ & {\scriptsize$[2.0, 10.0]$} & {\scriptsize$[-27.1, -12.7]$} & {\scriptsize$[-0.09, 2.94]$} & {\scriptsize$[0.014, 0.054]$} & {\scriptsize$[0.039, 0.077]$} \\[2pt]
+BADGE & \textbf{{+}6.7} & \textbf{$-$13.7} & {+}0.55 & \textbf{{+}0.024} & \textbf{{+}0.043} \\
+ & {\scriptsize$[2.2, 11.2]$} & {\scriptsize$[-26.9, -0.5]$} & {\scriptsize$[-1.40, 2.50]$} & {\scriptsize$[0.003, 0.045]$} & {\scriptsize$[0.025, 0.061]$} \\[2pt]
+CLUE & \textbf{{+}7.0} & \textbf{$-$16.1} & {+}0.78 & {+}0.021 & \textbf{{+}0.044} \\
+ & {\scriptsize$[3.7, 10.4]$} & {\scriptsize$[-25.1, -7.1]$} & {\scriptsize$[-0.61, 2.16]$} & {\scriptsize$[-0.0001, 0.0423]$} & {\scriptsize$[0.022, 0.066]$} \\[2pt]
+MaxHerding-C & \textbf{{+}12.4} & {+}5.6 & \textbf{$-$5.80} & \textbf{$-$0.030} & \textbf{$-$0.023} \\
+ & {\scriptsize$[4.5, 20.3]$} & {\scriptsize$[-6.2, 17.4]$} & {\scriptsize$[-10.95, -0.65]$} & {\scriptsize$[-0.056, -0.004]$} & {\scriptsize$[-0.045, -0.001]$} \\[2pt]
+MaxHerding-U & \textbf{{+}8.3} & \textbf{{+}12.4} & \textbf{$-$3.27} & \textbf{$-$0.037} & \textbf{$-$0.033} \\
+ & {\scriptsize$[1.8, 14.9]$} & {\scriptsize$[2.8, 22.0]$} & {\scriptsize$[-5.18, -1.37]$} & {\scriptsize$[-0.058, -0.015]$} & {\scriptsize$[-0.051, -0.015]$} \\[2pt]
+UHerding-PB & \textbf{{+}6.9} & \textbf{$-$16.1} & {+}0.47 & \textbf{{+}0.028} & \textbf{{+}0.051} \\
+ & {\scriptsize$[3.1, 10.6]$} & {\scriptsize$[-26.7, -5.5]$} & {\scriptsize$[-1.63, 2.58]$} & {\scriptsize$[0.004, 0.052]$} & {\scriptsize$[0.028, 0.074]$} \\[2pt]
 \bottomrule
 \end{tabular*}
-\caption[Label swap: each acquisition function against Random under AO]{Label swap, AO with equal weights and 250 labels: each acquisition function minus Random, paired within seed. Share of relabelled images in the batch, accuracy on the relabelled and on the unchanged fine types, and the mean cosine distance from a relabelled pool image to the nearest acquired image of its fine type in the representation of $f_0$ (positive: covered less well; descriptive, computed after the updates). Means with nominal 95\% intervals over five seeds; bold: the interval excludes zero.}
+\caption[Label swap: each acquisition function against Random under AO]{Label swap, AO with equal weights and 250 labels: each acquisition function minus Random, paired within seed. Share of relabelled images in the batch, accuracy on the relabelled and on the unchanged fine types, and the mean cosine distance from a relabelled pool image to the nearest acquired image of its fine type in the representation of $f_0$. Positive distances indicate poorer coverage relative to Random. The second distance column restricts neighbours to images correctly classified by $f_0$ under the original labels. Coverage is a descriptive batch diagnostic. Means with nominal 95\% intervals over five seeds; bold: the interval excludes zero.}
 \label{tab:label_swap_paired}
 \end{table}

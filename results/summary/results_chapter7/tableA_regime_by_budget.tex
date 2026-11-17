@@ -21,6 +21,19 @@ Common, 10 & {+}6.36 & {+}1.79 & {+}0.79 & \textbf{{+}1.57} & {+}0.29 & {+}0.07 
 {\scriptsize $f_0$: 95.2\%} & {\tiny$[-2.91, 15.62]$} & {\tiny$[-0.27, 3.84]$} & {\tiny$[-0.63, 2.20]$} & {\tiny$[0.55, 2.59]$} & {\tiny$[-1.92, 2.49]$} & {\tiny$[-1.20, 1.34]$} & {\tiny$[-1.52, 0.94]$} & {\tiny$[-1.67, 1.10]$} \\[2pt]
 \bottomrule
 \end{tabular*}
-\caption[Regime contrast by budget]{SPA $-$ AO for Random acquisition and equal weights, test accuracy in percentage points, at every budget as a percentage of the pool (1\% is 25 labels, or 7 under the common label shift; at 100\% all functions acquire the whole pool), with the test accuracy of the no-update model $f_0$ below each condition. Positive values favour retaining the source examples. Class-dep.: class-dependent shift; Common, 10: common label shift with ratio 10. Bold: the paired nominal 95\% interval over five seeds excludes zero.}
+\par\medskip
+\begin{tabular*}{0.77\textwidth}{@{\extracolsep{\fill}}l r r@{}}
+\toprule
+At the 1\% budget & AO $- f_0$ & SPA $- f_0$ \\
+\midrule
+$\rho=0$ & \textbf{$-$1.86} {\scriptsize$[-3.30, -0.42]$} & {+}0.40 {\scriptsize$[-0.22, 1.02]$} \\
+$\rho=0.6$ & $-$3.28 {\scriptsize$[-7.47, 0.91]$} & \textbf{{+}0.85} {\scriptsize$[0.42, 1.27]$} \\
+$\rho=1$ & $-$1.68 {\scriptsize$[-4.61, 1.25]$} & {+}0.61 {\scriptsize$[-0.82, 2.05]$} \\
+Class-dep. & $-$0.64 {\scriptsize$[-3.08, 1.80]$} & {+}1.32 {\scriptsize$[-0.35, 2.99]$} \\
+Label swap & $-$1.38 {\scriptsize$[-6.70, 3.94]$} & {+}0.38 {\scriptsize$[-0.29, 1.05]$} \\
+Common, 10 & $-$5.86 {\scriptsize$[-13.92, 2.20]$} & {+}0.50 {\scriptsize$[-1.21, 2.21]$} \\
+\bottomrule
+\end{tabular*}
+\caption[Regime and no-update contrasts by budget]{Random acquisition and equal weights. Top: SPA $-$ AO by budget as a percentage of the pool, with mean test accuracy of the no-update model $f_0$ below each condition. All functions acquire the same batch at 100\%. Bottom: AO and SPA against $f_0$ at 1\% (25 labels, or 7 under the common label shift). Contrasts are in percentage points. Class-dep. denotes class-dependent shift and Common, 10 the common label shift with ratio 10. Bold means the pointwise paired 95\% interval over five seeds excludes zero.}
 \label{tab:regime_by_budget}
 \end{table}
