@@ -1,0 +1,27 @@
+# Runs static analysis (Ruff, Pyright) and synthetic-data unit/determinism tests.
+# Full CIFAR-100 GPU training and archived-artifact regression checks require
+# untracked `data/` and `results/` directories and are skipped in GitHub CI.
+name: Static Analysis and Unit Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-and-type-checks:
+    name: Lint, Type-Check & Synthetic Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: uv sync --dev --locked
+      - name: Lint with Ruff
+        run: uv run ruff check src scripts tests
+      - name: Type-check with Pyright
+        run: uv run pyright src scripts tests
+      - name: Run unit tests (synthetic data; artifact regressions skipped)
+        run: uv run pytest -v
