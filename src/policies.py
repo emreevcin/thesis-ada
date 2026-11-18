@@ -42,7 +42,7 @@ def contradiction_gate(
 
 def wilson_lower_bound(k: float, n: int, z: float = Z_95) -> float:
     """One-sided Wilson score lower confidence bound for binomial rate k / n."""
-    if n <= 0:
+    if n <= 0 or k <= 0:
         return 0.0
     p_hat = min(max(float(k) / float(n), 0.0), 1.0)
     z2 = z * z
