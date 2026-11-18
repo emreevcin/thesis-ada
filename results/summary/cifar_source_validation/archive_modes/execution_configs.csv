@@ -1,4 +1,0 @@
-variant,device,update_lr,bf16,bf16_autocast,tf32,cudnn_tf32,cudnn_benchmark,channels_last,device_preprocessing,rows
-B,cuda,0.001,True,True,False,True,True,True,True,6600
-A,cuda,0.001,False,False,False,True,False,False,False,6271
-A,cuda,0.001,False,not recorded,False,not recorded,False,not recorded,not recorded,329

@@ -1,0 +1,24 @@
+{
+  "status": "PASSED",
+  "trials": [
+    76965,
+    76966,
+    76967,
+    76968,
+    76969
+  ],
+  "conditions": [
+    "input_rho_0",
+    "label_common_10",
+    "input_rho_1",
+    "posterior_swap"
+  ],
+  "methods": [
+    "random",
+    "uherding_pool_bw"
+  ],
+  "trajectories_verified": 800,
+  "optimizer_steps_verified": 409600,
+  "max_inference_guard_abs_diff": 0.0,
+  "checkpoints_hashed": true
+}

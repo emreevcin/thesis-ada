@@ -1,3 +1,0 @@
-rate,selected_step,stop_step,source_train,source_validation,target_development,best_epoch,stop_epoch,val_loss,val_accuracy,target_loss,target_accuracy,target_seen_development,target_seen_loss,target_seen_accuracy
-0.001,560,720,2000,300,505,35,45,0.2540266418457031,0.93,0.9365760274452738,0.7148514851485148,100,0.27873409271240235,0.88
-0.003,112,272,2000,300,505,7,17,0.255294729868571,0.9266666666666666,0.9362883463944539,0.7287128712871287,100,0.23401212692260742,0.9

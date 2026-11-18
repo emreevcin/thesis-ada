@@ -1,0 +1,47 @@
+{
+  "part_a": {
+    "secondary_contrasts_rows": 19515,
+    "vs_f0_rows": 9650,
+    "label_shift_conditions": [
+      "label_common_10",
+      "label_common_10_control",
+      "label_common_2",
+      "label_common_2_control",
+      "label_common_5",
+      "label_common_5_control",
+      "label_rare_10",
+      "label_rare_10_control",
+      "label_rare_2",
+      "label_rare_2_control",
+      "label_rare_5",
+      "label_rare_5_control"
+    ]
+  },
+  "part_b": {
+    "scored_rows": 4100,
+    "max_parity_diff": 0.0,
+    "summary_rows": 6480,
+    "contrast_rows": 5184
+  },
+  "part_c": {
+    "completed_trajectories": 25749,
+    "failed_trajectories": 1,
+    "eval_rows": 128746,
+    "bn_buffer_violations": 0,
+    "failed_max_grad": 18950382.0
+  },
+  "part_d": {
+    "device": "mps",
+    "projection_rows": 8575,
+    "pca8_max_alpha_diff_vs_db": 1.4756274378108225e-07,
+    "pca8_max_ess_share_diff_vs_db": 3.765290252921716e-07,
+    "pca8_max_top1_share_diff_vs_db": 1.148561647124069e-06
+  },
+  "part_e": {
+    "cd_by_rho_rows": 620,
+    "ps_conflict_rows": 478,
+    "ls_priors_rows": 480,
+    "corr_swap_induced_err_vs_affected_acc_ao": 0.9352241387580316,
+    "corr_swap_induced_err_vs_affected_acc_spa": 0.9892040034629115
+  }
+}
