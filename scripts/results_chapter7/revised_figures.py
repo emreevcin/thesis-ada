@@ -265,7 +265,7 @@ def weighting_by_function(out, panels):
 def fixed_share_absolute(out, conditions):
     fig = plt.figure(figsize=(TEXT_WIDTH, 6.3), layout="constrained")
     top, bottom = fig.subfigures(2, 1, height_ratios=[2.0, 1.05])
-    axes = top.subplots(2, len(conditions), sharex=True)
+    axes = top.subplots(2, len(conditions), sharex="col")
     axes_e = np.atleast_1d(bottom.subplots(1, len(conditions), sharey=True))
     arms = ["SPA_equal", "SPA_share_010", "SPA_share_025", "SPA_share_050", "SPA_share_075", "SPA_mis_split"]
     for j, condition in enumerate(conditions):

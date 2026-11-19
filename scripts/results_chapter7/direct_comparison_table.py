@@ -75,7 +75,7 @@ MAIN_CAPTION = (r"Random "
               r"acquisition with the source examples removed (AO) minus the mean of the six other acquisition "
               r"functions with the source examples retained (SPA), equal weights, test accuracy in percentage "
               r"points (core block, zero exposure). Positive values favour Random without the source. Budgets "
-              r"are percentages of the pool (1\% is 25 labels, or 7 under the common label shift); the full "
+              r"are percentages of the pool (1\% is 25 labels); the full "
               r"pool is omitted because all functions then acquire the same batch. Bold: the nominal 95\% "
               r"interval over five seeds, paired within seed, excludes zero. This comparison of two practical "
               r"choices combines the regime and the acquisition contrasts and is descriptive.")
@@ -91,7 +91,7 @@ if __name__ == "__main__":
         "Random acquisition without the source against active selection with it", MAIN_CAPTION))
     (OUT / "tableA_direct_comparison.tex").write_text(head + to_tex(
         df, ["input_rho_0.6", "input_class_dependent", "label_common_10"], "tab:direct_comparison_other",
-        "Random without the source against active selection with it, other conditions",
+        "Random AO against active SPA, other core conditions",
         r"Partial shift ($\rho=0.6$), class-dependent shift (Class-dep.) and common label shift with ratio 10 "
         r"(Common, 10). The contrast and paired intervals are as in \cref{tab:direct_comparison}. "
         r"The 1\% budget is 7 labels under the common label shift and 25 in the two other conditions."))
