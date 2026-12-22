@@ -1,6 +1,16 @@
 # One-Shot Active Domain Adaptation on CIFAR-100
 
-Methods codebase for the thesis experiments on five-class CIFAR-100: one-shot batch acquisition, source retention vs. replacement (`SPA` vs. `AO`), density-based and fixed-share weighting (`equal`, `iw`, `mis`, `mis_split`, `share_*`), source-exposure ablations (`k=0, 10, 20`), and label-informed update choice.
+When labels change, does it still help to train on the original examples? This PyTorch study holds the newly labelled batch fixed and compares two updates on a five-class subset of CIFAR-100.
+
+## One result to inspect
+
+Under a simulated change to the labelling rule, updating on the newly labelled examples alone gave **6.51 percentage points higher target accuracy** than combining them with equally weighted source examples. In the matched control, retaining source examples instead gave a 0.62-point advantage.
+
+These are paired differences with random acquisition and zero prior target exposure, averaged over seven budgets below the full pool and five seeds. They apply to these conditions. They do not establish a universal update rule.
+
+To check the numbers, open [the budget-averaged contrasts](results/summary/core/budget_averaged.csv) and select `SPA - AO [equal]`, `target_accuracy`, `below_full_pool`, exposure `0` and method `random`. Compare `posterior_swap` with `posterior_control`. The table subtracts acquired-only accuracy from source-plus-acquired accuracy.
+
+The other experiments compare acquisition strategies, source exposure and loss weighting. A separate analysis uses the newly acquired labels to choose an update.
 
 ## Repository Structure
 
